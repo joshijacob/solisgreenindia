@@ -50,7 +50,16 @@ async function loadStaffAccess(user) {
     if (!staff || staff.status !== 'active') {
         throw refuse('not-authorised', 'Access Denied: your account is not active in Solis User Management. Please contact the Super Admin.');
     }
-    return { email, role: staff.role || 'sales', name: staff.name || email, permissions: staff.permissions || {} };
+    // The public website is open to everyone; User Management is for the super admin only.
+    const permissions = { ...(staff.permissions || {}), public_website: true, user_management: false };
+    return { email, role: staff.role === 'super_admin' ? 'admin' : (staff.role || 'sales'), name: staff.name || email, permissions };
+}
+
+// Note the time of a real sign-in, shown as "Last sign-in" in User Management.
+function recordStaffSignIn(email) {
+    return dbFirestore.collection('staff').doc(String(email).toLowerCase())
+        .update({ lastLogin: firebase.firestore.FieldValue.serverTimestamp() })
+        .catch(() => {});
 }
 
 function storeStaffSession(access) {

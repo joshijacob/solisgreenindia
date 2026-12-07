@@ -1200,7 +1200,7 @@
                 sessionStorage.setItem('solis_login_time', loginNow);
                 localStorage.setItem('solis_login_time', loginNow);
                 sessionStorage.removeItem('solis_hub_unlocked'); // Show Welcome Landing page on fresh login
-                await cacheTeamDirectory();
+                await Promise.all([cacheTeamDirectory(), recordStaffSignIn(access.email)]);
 
                     if (redirectTarget && redirectTarget !== '/Login/index.html') {
                         window.location.href = redirectTarget;

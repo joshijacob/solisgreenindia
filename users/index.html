@@ -4,1359 +4,936 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>User Management & Role Access Control | Solis EPC Admin</title>
+    <title>Team &amp; Access | Solis Admin</title>
 
-    <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.ico">
 
-    <!-- Firebase SDK Compat -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <script src="/projectcostcalculator/js/firebase-init.js"></script>
 
-    <!-- Bootstrap 5 & FontAwesome 6 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --solis-orange: #FF6A2A;
-            --solis-orange-hover: #FF824C;
-            --solis-dark: #0f172a;
-            --solis-purple: #6366f1;
-            --grid-border: #e2e8f0;
+            --solis-orange-dark: #e65618;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --soft: #f8fafc;
         }
+        body { background: var(--soft); font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #1e293b; min-height: 100vh; }
+        h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Outfit', 'Inter', sans-serif; }
 
-        body {
-            background-color: #f8fafc;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            color: #1e293b;
-            min-height: 100vh;
-        }
+        /* Top bar */
+        .admin-navbar { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1000; min-height: 60px; }
+        .brand-sub { font-size: 0.66rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+        .nav-user { border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.75rem 0.2rem 0.25rem; background: var(--soft); }
+        .nav-user .avatar { width: 30px; height: 30px; font-size: 0.8rem; }
 
-        h1, h2, h3, h4, h5, h6, .font-display {
-            font-family: 'Outfit', 'Inter', sans-serif;
-        }
+        /* Summary tiles */
+        .stat-card { background: #fff; border: 1px solid var(--line); border-radius: 0.85rem; padding: 1rem 1.15rem; height: 100%; }
+        .stat-card .label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+        .stat-card .value { font-family: 'Outfit', sans-serif; font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--ink); }
+        .stat-card .hint { font-size: 0.76rem; color: var(--muted); }
+        .stat-icon { width: 40px; height: 40px; border-radius: 0.7rem; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; }
 
-        .font-mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
+        /* Table */
+        .panel { background: #fff; border: 1px solid var(--line); border-radius: 0.85rem; overflow: hidden; }
+        .team-table thead th { background: var(--soft); color: #475569; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+        .team-table td { padding: 0.85rem 1rem; vertical-align: middle; font-size: 0.88rem; border-bottom: 1px solid #f1f5f9; }
+        .team-table tbody tr:hover { background: #fafbfd; }
+        .avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 0.9rem; flex-shrink: 0; }
+        .email { font-size: 0.8rem; color: var(--muted); word-break: break-all; }
+        .access-chip { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 999px; background: #f1f5f9; color: #334155; border: 1px solid var(--line); margin: 0 4px 4px 0; white-space: nowrap; }
+        .role-pill { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; white-space: nowrap; }
+        .role-owner { background: #fef3c7; color: #92400e; }
+        .role-admin { background: #fee2e2; color: #991b1b; }
+        .role-sales { background: #dbeafe; color: #1e40af; }
+        .role-engineering { background: #dcfce7; color: #166534; }
+        .role-operations { background: #e0f2fe; color: #075985; }
+        .role-viewer, .role-custom { background: #f1f5f9; color: #334155; }
+        .status { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 600; }
+        .status .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .status-active { color: #047857; } .status-active .dot { background: #10b981; }
+        .status-suspended { color: #b91c1c; } .status-suspended .dot { background: #ef4444; }
+        .never { font-size: 0.74rem; color: #b45309; font-weight: 600; }
 
-        /* Top Navbar */
-        .admin-navbar {
-            background: #ffffff;
-            border-bottom: 1px solid var(--grid-border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-            height: 56px;
-        }
+        .btn-solis { background: var(--solis-orange); border: none; color: #fff; font-weight: 600; }
+        .btn-solis:hover, .btn-solis:focus { background: var(--solis-orange-dark); color: #fff; }
 
-        /* Metric Cards */
-        .metric-card {
-            background: #ffffff;
-            border: 1px solid var(--grid-border);
-            border-radius: 0.85rem;
-            padding: 1.15rem 1.25rem;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-            transition: all 0.2s ease;
-            position: relative;
-            overflow: hidden;
-            height: 100%;
-        }
+        /* Permissions */
+        .perm-card { border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.6rem 0.8rem; background: #fff; height: 100%; }
+        .perm-card:hover { border-color: #cbd5e1; background: var(--soft); }
+        .perm-card .form-check-label { font-weight: 600; font-size: 0.86rem; color: var(--ink); }
+        .perm-card .desc { font-size: 0.74rem; color: var(--muted); }
+        .role-help { font-size: 0.78rem; color: var(--muted); min-height: 1.2em; }
 
-        .metric-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
-            border-color: #cbd5e1;
-        }
+        /* Activity */
+        .activity-item { padding: 0.7rem 1rem; border-bottom: 1px solid #f1f5f9; font-size: 0.85rem; }
+        .activity-item:last-child { border-bottom: 0; }
+        .activity-item .when { font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
 
-        .metric-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 0.75rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            color: white;
-            flex-shrink: 0;
-        }
-
-        /* Table View */
-        .table-card {
-            background: #ffffff;
-            border: 1px solid var(--grid-border);
-            border-radius: 0.85rem;
-            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-            overflow: hidden;
-        }
-
-        .table-header-custom th {
-            background: #f8fafc;
-            color: #475569;
-            font-size: 0.76rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 0.85rem 1rem;
-            border-bottom: 2px solid var(--grid-border);
-        }
-
-        .user-row td {
-            padding: 0.95rem 1rem;
-            vertical-align: middle;
-            font-size: 0.88rem;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .user-row:hover {
-            background-color: #fafbfd;
-        }
-
-        .user-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: white;
-            font-size: 0.95rem;
-            flex-shrink: 0;
-        }
-
-        .perm-badge {
-            font-size: 0.68rem;
-            font-weight: 600;
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            display: inline-block;
-            margin: 2px;
-            background: #f1f5f9;
-            color: #475569;
-            border: 1px solid #e2e8f0;
-        }
-
-        .perm-badge.active {
-            background: #ecfdf5;
-            color: #047857;
-            border-color: #a7f3d0;
-        }
-
-        .perm-badge.admin-perm {
-            background: #fff7ed;
-            color: #c2410c;
-            border-color: #fed7aa;
-        }
-
-        .live-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: #10b981;
-            display: inline-block;
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-            animation: pulse-green 1.8s infinite;
-        }
-
-        @keyframes pulse-green {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-
-        .btn-solis-orange {
-            background: linear-gradient(135deg, var(--solis-orange) 0%, var(--solis-orange-hover) 100%);
-            border: none;
-            color: white;
-            font-weight: 600;
-        }
-
-        .btn-solis-orange:hover {
-            background: linear-gradient(135deg, #e65618 0%, var(--solis-orange) 100%);
-            color: white;
-        }
-
-        .permission-checkbox-card {
-            border: 1px solid var(--grid-border);
-            border-radius: 0.65rem;
-            padding: 0.65rem 0.85rem;
-            background: #ffffff;
-            transition: all 0.15s ease;
-        }
-
-        .permission-checkbox-card:hover {
-            border-color: #cbd5e1;
-            background: #f8fafc;
+        /* Phones: show each person as a card instead of a wide table */
+        @media (max-width: 767.98px) {
+            .team-table thead { display: none; }
+            .team-table, .team-table tbody, .team-table tr, .team-table td { display: block; width: 100%; }
+            .team-table tr { border-bottom: 1px solid var(--line); padding: 0.75rem 0.25rem; }
+            .team-table td { border: 0; padding: 0.3rem 0.75rem; }
+            .team-table td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.15rem; }
+            .team-table td.actions { text-align: left !important; padding-top: 0.6rem; }
+            .page-actions { width: 100%; }
+            .page-actions .btn { flex: 1; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Access Denied Banner for Non-Super Admins -->
-    <div id="unauthorizedOverlay" class="d-none position-fixed top-0 start-0 w-100 h-100 bg-white d-flex align-items-center justify-content-center" style="z-index: 9999;">
-        <div class="text-center p-4" style="max-width: 500px;">
-            <div class="mb-3">
-                <i class="fa-solid fa-shield-halved text-danger" style="font-size: 4rem;"></i>
-            </div>
-            <h3 class="fw-bold font-display text-dark mb-2">Super Admin Access Required</h3>
-            <p class="text-muted mb-4">
-                The User Management & Role Access Control module is restricted exclusively to the Solis Super Admin (<strong>solisgreenenergysolutions@gmail.com</strong>).
-            </p>
-            <a href="/Login/index.html" class="btn btn-solis-orange rounded-pill px-4 py-2 fw-bold">
-                <i class="fa-solid fa-arrow-left me-2"></i> Return to Modules Hub
-            </a>
+    <!-- Shown to signed-in staff who are not the owner -->
+    <div id="unauthorizedOverlay" class="d-none position-fixed top-0 start-0 w-100 h-100 bg-white align-items-center justify-content-center" style="z-index: 9999;">
+        <div class="text-center p-4" style="max-width: 460px;">
+            <i class="fa-solid fa-lock text-secondary mb-3" style="font-size: 3rem;" aria-hidden="true"></i>
+            <h1 class="h4 fw-bold font-display mb-2">You don't have access to this page</h1>
+            <p class="text-muted mb-4">Team &amp; Access can only be opened by the account owner. Ask them if you need your access changed.</p>
+            <a href="/Login/index.html" class="btn btn-solis rounded-pill px-4">Back to Modules Hub</a>
         </div>
     </div>
 
-    <!-- Navigation Bar -->
-    <nav class="admin-navbar py-1 px-3 px-md-4">
-        <div class="container-fluid d-flex justify-content-between align-items-center h-100">
-            <a class="navbar-brand d-flex align-items-center text-dark text-decoration-none" href="/Login/index.html">
-                <img src="/images/logo/logo.png" alt="Solis Logo" style="height: 38px; width: auto; margin-right: 12px; object-fit: contain;">
+    <nav class="admin-navbar py-2 px-3 px-md-4">
+        <div class="container-fluid d-flex flex-wrap gap-2 justify-content-between align-items-center px-0">
+            <a class="d-flex align-items-center text-decoration-none" href="/Login/index.html">
+                <img src="/images/logo/logo.png" alt="Solis Green Energy" style="height: 36px; width: auto; margin-right: 10px; object-fit: contain;">
                 <div>
-                    <div class="fw-bold font-display fs-6 lh-1 text-dark">SOLIS <span style="color: #FF6A2A;">EPC</span></div>
-                    <small class="text-muted fw-semibold" style="font-size: 0.62rem; letter-spacing: 0.05em;">USER MANAGEMENT & ACCESS CONTROL</small>
+                    <div class="fw-bold font-display lh-1 text-dark">Solis Admin</div>
+                    <div class="brand-sub">Team &amp; Access</div>
                 </div>
             </a>
-
             <div class="d-flex align-items-center gap-2">
-                <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fw-semibold d-none d-md-inline-block">
-                    <span class="live-dot me-1"></span> Firestore Security Synced
-                </span>
-
-                                <!-- Logged In User Profile Pill -->
-                <div class="d-flex align-items-center gap-2 px-2 py-1 bg-light border rounded-pill shadow-sm nav-user-badge" id="navUserBadge" title="Active session">
-                    <div class="nav-user-avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; font-size: 0.8rem;">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-                    <div class="d-flex flex-column text-start lh-1 me-1">
-                        <span class="fw-bold text-dark nav-user-name" style="font-size: 0.82rem;">User</span>
-                        <span class="text-muted text-uppercase nav-user-role" style="font-size: 0.62rem; letter-spacing: 0.04em;">Role</span>
+                <div class="nav-user d-none d-sm-flex align-items-center gap-2" id="navUser">
+                    <div class="avatar" style="background: var(--solis-orange);" id="navUserInitials" aria-hidden="true">–</div>
+                    <div class="lh-1">
+                        <div class="fw-semibold text-dark small" id="navUserName">Signing in…</div>
+                        <div class="text-muted" style="font-size: 0.7rem;">Owner</div>
                     </div>
                 </div>
-
-                <a href="/Login/index.html" class="btn btn-outline-dark btn-sm fw-bold px-3 rounded-pill" title="Return to Modules Hub">
-                    <i class="fa-solid fa-grip me-1"></i> Modules Hub
+                <a href="/Login/index.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                    <i class="fa-solid fa-grip me-1" aria-hidden="true"></i> Modules Hub
                 </a>
-
-                <a href="/" target="_blank" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1 d-none d-sm-inline-block" title="Open Public Website">
-                    <i class="fa-solid fa-globe me-1"></i> Website
-                </a>
-
-                <button onclick="handleLogout()" class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1" title="Sign Out">
-                    <i class="fa-solid fa-right-from-bracket me-1"></i> Sign Out
+                <button type="button" onclick="handleLogout()" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                    <i class="fa-solid fa-right-from-bracket me-1" aria-hidden="true"></i> Sign out
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- Main Container -->
-    <div class="container-fluid px-3 px-md-4 py-4" id="mainAppContainer">
-        
-        <!-- Header Banner -->
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <main class="container-fluid px-3 px-md-4 py-4" style="max-width: 1400px;">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
             <div>
-                <div class="d-flex align-items-center gap-2 mb-1">
-                    <span class="badge bg-warning text-dark fw-bold px-2 py-1"><i class="fa-solid fa-crown me-1"></i> SUPER ADMIN CONTROL</span>
-                    <span class="badge bg-light text-muted border">Live Auth Guard</span>
-                </div>
-                <h3 class="fw-bold font-display text-dark mb-0">User Management & Card Role Permissions</h3>
-                <p class="text-muted small mb-0">Create team accounts, assign roles, and precisely control which Data Hub cards each user can access. Unauthorized users cannot access the Data Hub.</p>
-            </div>
-            
-            <div class="d-flex gap-2">
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-3" onclick="loadUsersFromCloud(true)">
-                    <i class="fa-solid fa-rotate me-1"></i> Refresh
-                </button>
-                <button type="button" class="btn btn-solis-orange rounded-pill px-4 shadow-sm" onclick="openAddUserModal()">
-                    <i class="fa-solid fa-user-plus me-2"></i> Add New User
-                </button>
-            </div>
-        </div>
-
-        <!-- Metric Cards -->
-        <div class="row g-3 mb-4">
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="metric-card">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <div class="text-muted small fw-semibold text-uppercase">Total Registered Users</div>
-                            <h2 class="fw-bold font-display text-dark mt-1 mb-0" id="statTotalUsers">0</h2>
-                            <small class="text-muted">In Solis Access Registry</small>
-                        </div>
-                        <div class="metric-icon" style="background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="metric-card">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <div class="text-muted small fw-semibold text-uppercase">Active Authorized</div>
-                            <h2 class="fw-bold font-display text-success mt-1 mb-0" id="statActiveUsers">0</h2>
-                            <small class="text-muted">Permitted to login</small>
-                        </div>
-                        <div class="metric-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
-                            <i class="fa-solid fa-user-check"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="metric-card">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <div class="text-muted small fw-semibold text-uppercase">Admin & Leadership</div>
-                            <h2 class="fw-bold font-display text-primary mt-1 mb-0" id="statAdminUsers">0</h2>
-                            <small class="text-muted">Master DB & Config Access</small>
-                        </div>
-                        <div class="metric-icon" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
-                            <i class="fa-solid fa-user-shield"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="metric-card">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <div class="text-muted small fw-semibold text-uppercase">Sales & Operations</div>
-                            <h2 class="fw-bold font-display text-warning mt-1 mb-0" id="statSalesUsers">0</h2>
-                            <small class="text-muted">Role-Restricted Cards</small>
-                        </div>
-                        <div class="metric-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
-                            <i class="fa-solid fa-user-tag"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Super Admin Security Notice Box -->
-        <div class="alert alert-warning border-warning-subtle d-flex align-items-start gap-3 rounded-3 mb-4 shadow-sm">
-            <div class="fs-4 text-warning flex-shrink-0 mt-1">
-                <i class="fa-solid fa-shield-cat"></i>
-            </div>
-            <div>
-                <strong class="text-dark">Super Admin Policy & Gateway Enforcement:</strong>
-                <p class="mb-0 small text-dark opacity-90">
-                    <strong>solisgreenenergysolutions@gmail.com</strong> is permanently hardcoded as the Super Admin with immutable full access. 
-                    Any user <strong>not explicitly listed below</strong> or marked as <strong>Inactive</strong> is strictly blocked from authenticating to the Solis Data Hub.
+                <h1 class="h3 fw-bold font-display text-dark mb-1">Team &amp; Access</h1>
+                <p class="text-muted mb-0" style="max-width: 720px;">
+                    Add staff, choose which modules each person can open, and suspend access when someone leaves.
+                    Only active people listed here can sign in, using their Google account.
                 </p>
             </div>
+            <div class="d-flex gap-2 page-actions">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-3" onclick="loadTeam()">
+                    <i class="fa-solid fa-rotate me-1" aria-hidden="true"></i> Refresh
+                </button>
+                <button type="button" class="btn btn-solis rounded-pill px-4" onclick="openAddModal()">
+                    <i class="fa-solid fa-user-plus me-2" aria-hidden="true"></i> Add person
+                </button>
+            </div>
         </div>
 
-        <!-- Search, Filter & Action Toolbar -->
-        <div class="card border-0 shadow-sm rounded-3 mb-4">
-            <div class="card-body p-3">
-                <div class="row g-2 align-items-center">
-                    <div class="col-12 col-md-5">
-                        <div class="input-group">
-                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
-                            <input type="text" id="searchInput" class="form-control bg-light border-start-0" placeholder="Search by name, email, or role..." oninput="filterUsers()">
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <select id="roleFilter" class="form-select bg-light" onchange="filterUsers()">
-                            <option value="all">All Roles</option>
-                            <option value="super_admin">Super Admin</option>
-                            <option value="admin">Admin</option>
-                            <option value="sales">Sales & Estimator</option>
-                            <option value="engineering">Engineering</option>
-                            <option value="operations">Operations & HR</option>
-                            <option value="custom">Custom Permissions</option>
-                        </select>
-                    </div>
-                    <div class="col-6 col-md-2">
-                        <select id="statusFilter" class="form-select bg-light" onchange="filterUsers()">
-                            <option value="all">All Statuses</option>
-                            <option value="active">Active Only</option>
-                            <option value="inactive">Inactive / Suspended</option>
-                        </select>
-                    </div>
-                    <div class="col-12 col-md-2 text-md-end text-muted small">
-                        Showing <strong id="visibleUsersCount">0</strong> users
-                    </div>
+        <!-- Summary -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="stat-card d-flex justify-content-between gap-2">
+                    <div><div class="label">Team members</div><div class="value" id="statTotal">–</div><div class="hint">Everyone listed</div></div>
+                    <div class="stat-icon" style="background:#eef2ff;color:#4338ca;" aria-hidden="true"><i class="fa-solid fa-users"></i></div>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card d-flex justify-content-between gap-2">
+                    <div><div class="label">Active</div><div class="value" id="statActive">–</div><div class="hint" id="statSuspendedHint">Can sign in</div></div>
+                    <div class="stat-icon" style="background:#ecfdf5;color:#047857;" aria-hidden="true"><i class="fa-solid fa-user-check"></i></div>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card d-flex justify-content-between gap-2">
+                    <div><div class="label">Admins</div><div class="value" id="statAdmins">–</div><div class="hint">Active, including owner</div></div>
+                    <div class="stat-icon" style="background:#fef2f2;color:#b91c1c;" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></div>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="stat-card d-flex justify-content-between gap-2">
+                    <div><div class="label">Not signed in yet</div><div class="value" id="statNever">–</div><div class="hint">Active, never signed in</div></div>
+                    <div class="stat-icon" style="background:#fffbeb;color:#b45309;" aria-hidden="true"><i class="fa-solid fa-hourglass-half"></i></div>
                 </div>
             </div>
         </div>
 
-        <!-- User Table -->
-        <div class="table-card">
+        <!-- Filters -->
+        <div class="panel p-3 mb-3">
+            <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-5">
+                    <label for="searchInput" class="visually-hidden">Search</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white" aria-hidden="true"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                        <input type="search" id="searchInput" class="form-control" placeholder="Search name, email or phone" oninput="renderTeam()">
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="roleFilter" class="visually-hidden">Role</label>
+                    <select id="roleFilter" class="form-select" onchange="renderTeam()">
+                        <option value="all">All roles</option>
+                        <option value="owner">Owner</option>
+                        <option value="admin">Admin</option>
+                        <option value="sales">Sales &amp; Estimator</option>
+                        <option value="engineering">Engineering / BOM</option>
+                        <option value="operations">Operations &amp; HR</option>
+                        <option value="viewer">Reports only</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <label for="statusFilter" class="visually-hidden">Status</label>
+                    <select id="statusFilter" class="form-select" onchange="renderTeam()">
+                        <option value="all">All statuses</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Suspended</option>
+                        <option value="never">Not signed in yet</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-2 text-md-end text-muted small" aria-live="polite">
+                    Showing <strong id="visibleCount">0</strong> of <strong id="totalCount">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team -->
+        <div class="panel mb-4">
             <div class="table-responsive">
-                <table class="table mb-0 align-middle">
-                    <thead class="table-header-custom">
+                <table class="table team-table mb-0">
+                    <thead>
                         <tr>
-                            <th style="width: 50px;">#</th>
-                            <th>Team Member & Email</th>
-                            <th>Assigned Role</th>
-                            <th>Account Status</th>
-                            <th>Permitted Cards / Modules</th>
-                            <th>Created / Last Active</th>
-                            <th class="text-end" style="min-width: 140px;">Actions</th>
+                            <th scope="col">Person</th>
+                            <th scope="col">Role</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Access</th>
+                            <th scope="col">Last sign-in</th>
+                            <th scope="col" class="text-end">Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="usersTableBody">
-                        <tr>
-                            <td colspan="7" class="text-center py-5 text-muted">
-                                <div class="spinner-border text-primary spinner-border-sm me-2"></div>
-                                Loading Solis user directory from Cloud Firestore...
-                            </td>
-                        </tr>
+                    <tbody id="teamBody">
+                        <tr><td colspan="6" class="text-center py-5 text-muted">
+                            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Loading team…
+                        </td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-    </div>
+        <!-- Activity -->
+        <div class="panel">
+            <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom" style="background: var(--soft);">
+                <h2 class="h6 fw-bold mb-0">Recent changes</h2>
+                <span class="text-muted small">Last 20 access changes</span>
+            </div>
+            <div id="activityList"><div class="activity-item text-muted">Loading…</div></div>
+        </div>
 
-    <!-- ======================================================== -->
-    <!-- MODAL: ADD / EDIT USER                                  -->
-    <!-- ======================================================== -->
-    <div class="modal fade" id="userFormModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
+        <p class="text-muted small mt-3 mb-0">
+            <i class="fa-solid fa-circle-info me-1" aria-hidden="true"></i>
+            Staff sign in with Google only; there are no passwords to manage. Use the exact Google account email for each person.
+        </p>
+    </main>
+
+    <!-- Add / edit person -->
+    <div class="modal fade" id="personModal" tabindex="-1" aria-labelledby="personModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg" style="border-radius: 1rem;">
-                <div class="modal-header border-bottom py-3 px-4" style="background: #f8fafc;">
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="metric-icon" style="background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%); width: 36px; height: 36px; font-size: 1rem;">
-                            <i class="fa-solid fa-user-shield"></i>
-                        </div>
-                        <h5 class="modal-title fw-bold font-display mb-0" id="userModalTitle">Add New Team User</h5>
+                <form id="personForm" novalidate>
+                    <div class="modal-header px-4">
+                        <h2 class="modal-title h5 fw-bold font-display mb-0" id="personModalTitle">Add person</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <form id="userForm" onsubmit="handleSaveUser(event)">
-                    <input type="hidden" id="userIdInput">
-                    
                     <div class="modal-body p-4">
-                        
-                        <!-- Alert Banner inside modal -->
-                        <div id="modalAlert" class="alert alert-danger d-none py-2 small"></div>
-
-                        <div class="row g-3 mb-3">
-                            <div class="col-12 col-md-6">
-                                <label class="form-label small fw-bold text-dark">Full Name <span class="text-danger">*</span></label>
-                                <input type="text" id="userNameInput" class="form-control" placeholder="e.g. Rajesh Kumar" required>
-                            </div>
-                            <div class="col-12 col-md-6">
-                                <label class="form-label small fw-bold text-dark">Google Account Email <span class="text-danger">*</span></label>
-                                <input type="email" id="userEmailInput" class="form-control" placeholder="user@solisgreenindia.in" required>
-                                <small class="text-muted" style="font-size: 0.75rem;">Must be unique. The person signs in with this Google account.</small>
-                            </div>
+                        <div id="formAlert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+                        <div id="ownerNote" class="alert alert-secondary d-none py-2 small">
+                            This is the owner account. It always has full access; you can change only the name and phone numbers.
                         </div>
 
-                        <!-- Mobile & WhatsApp Numbers -->
-                        <div class="row g-3 mb-3">
+                        <div class="row g-3">
                             <div class="col-12 col-md-6">
-                                <label class="form-label small fw-bold text-dark mb-1">
-                                    <i class="fa-solid fa-phone text-primary me-1"></i> Mobile Number (Calling)
-                                </label>
+                                <label for="nameInput" class="form-label small fw-semibold">Full name</label>
+                                <input type="text" id="nameInput" class="form-control" maxlength="80" required autocomplete="off">
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="emailInput" class="form-label small fw-semibold">Google account email</label>
+                                <input type="email" id="emailInput" class="form-control" maxlength="160" required autocomplete="off" placeholder="name@gmail.com">
+                                <div class="form-text">The Gmail or Google Workspace address they will sign in with.</div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="phoneInput" class="form-label small fw-semibold">Mobile number <span class="text-muted fw-normal">(optional)</span></label>
                                 <div class="input-group">
-                                    <span class="input-group-text bg-light text-muted font-mono small">+91</span>
-                                    <input type="tel" id="userPhoneInput" class="form-control font-mono" placeholder="10-digit calling mobile" maxlength="10" oninput="handleUserMobileInput()">
+                                    <span class="input-group-text">+91</span>
+                                    <input type="tel" id="phoneInput" class="form-control" inputmode="numeric" maxlength="10" placeholder="10 digits">
                                 </div>
                                 <div class="form-check mt-1">
-                                    <input class="form-check-input" type="checkbox" id="userSameWhatsAppCheck" checked onchange="toggleUserWhatsAppOption()">
-                                    <label class="form-check-label text-muted small" for="userSameWhatsAppCheck" style="cursor: pointer; font-size: 0.78rem;">
-                                        <i class="fa-brands fa-whatsapp text-success me-1"></i> WhatsApp number is same as Mobile Number
-                                    </label>
+                                    <input class="form-check-input" type="checkbox" id="sameWhatsApp" checked>
+                                    <label class="form-check-label small text-muted" for="sameWhatsApp">Same number on WhatsApp</label>
                                 </div>
                             </div>
-
-                            <div class="col-12 col-md-6" id="userWhatsAppGroup" style="display: none;">
-                                <label class="form-label small fw-bold text-dark mb-1">
-                                    <i class="fa-brands fa-whatsapp text-success me-1"></i> WhatsApp Number (Separate)
-                                </label>
+                            <div class="col-12 col-md-6" id="whatsAppGroup" hidden>
+                                <label for="whatsAppInput" class="form-label small fw-semibold">WhatsApp number</label>
                                 <div class="input-group">
-                                    <span class="input-group-text bg-light text-muted font-mono small">+91</span>
-                                    <input type="tel" id="userWhatsAppInput" class="form-control font-mono" placeholder="10-digit WhatsApp number" maxlength="10">
+                                    <span class="input-group-text">+91</span>
+                                    <input type="tel" id="whatsAppInput" class="form-control" inputmode="numeric" maxlength="10" placeholder="10 digits">
                                 </div>
-                                <small class="text-muted" style="font-size: 0.72rem;">Receives instant lead assignment dossiers via WhatsApp.</small>
+                                <div class="form-text">Used when leads are assigned to this person.</div>
                             </div>
                         </div>
 
-                        <div class="row g-3 mb-3">
+                        <hr class="my-4">
+
+                        <div class="row g-3">
                             <div class="col-12 col-md-6">
-                                <label class="form-label small fw-bold text-dark">Sign-in</label>
-                                <div class="form-text mt-0">Google only, with no password to set. Use the exact email of the person's Google account.</div>
+                                <label for="roleSelect" class="form-label small fw-semibold">Role</label>
+                                <select id="roleSelect" class="form-select"></select>
+                                <div class="role-help mt-1" id="roleHelp"></div>
                             </div>
-
-                            <div class="col-12 col-md-3">
-                                <label class="form-label small fw-bold text-dark">Role Preset <span class="text-danger">*</span></label>
-                                <select id="userRoleSelect" class="form-select" onchange="applyRolePreset(this.value)" required>
-                                    <option value="sales">Sales & Estimator</option>
-                                    <option value="admin">Admin</option>
-                                    <option value="engineering">Technical / BOM</option>
-                                    <option value="operations">Operations & HR</option>
-                                    <option value="viewer">Viewer (Read Only)</option>
-                                    <option value="super_admin">Super Admin</option>
-                                    <option value="custom">Custom Access</option>
-                                </select>
-                            </div>
-
-                            <div class="col-12 col-md-3">
-                                <label class="form-label small fw-bold text-dark">Account Status <span class="text-danger">*</span></label>
-                                <select id="userStatusSelect" class="form-select" required>
-                                    <option value="active">Active (Can Login)</option>
-                                    <option value="inactive">Suspended / Inactive</option>
+                            <div class="col-12 col-md-6">
+                                <label for="statusSelect" class="form-label small fw-semibold">Status</label>
+                                <select id="statusSelect" class="form-select">
+                                    <option value="active">Active – can sign in</option>
+                                    <option value="inactive">Suspended – cannot sign in</option>
                                 </select>
                             </div>
                         </div>
 
-                        <!-- Card Module Access Control Matrix -->
-                        <div class="mt-4 pt-3 border-top">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between align-items-end mb-2">
                                 <div>
-                                    <h6 class="fw-bold font-display text-dark mb-0">Data Hub Card Permissions (9 Operational Modules)</h6>
-                                    <small class="text-muted">Check or uncheck individual cards to grant or revoke access for this user.</small>
+                                    <h3 class="h6 fw-bold mb-0">Modules this person can open</h3>
+                                    <div class="small text-muted">Choosing a role fills these in. Change any of them to make a custom role.</div>
                                 </div>
-                                <div class="d-flex gap-2">
-                                    <button type="button" class="btn btn-link btn-sm text-decoration-none p-0" onclick="toggleAllPermissions(true)">Select All</button>
-                                    <span class="text-muted">&bull;</span>
-                                    <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 text-secondary" onclick="toggleAllPermissions(false)">Deselect All</button>
+                                <div class="text-nowrap small">
+                                    <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="setAllPerms(true)">All</button>
+                                    <span class="text-muted mx-1">·</span>
+                                    <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none text-secondary" onclick="setAllPerms(false)">None</button>
                                 </div>
                             </div>
-
-                            <div class="row g-2" id="permissionsGrid">
-                                
-                                <!-- 1. Cost Calculator -->
-                                <div class="col-12 col-md-6 col-lg-4">
-                                    <div class="permission-checkbox-card">
-                                        <div class="form-check form-switch m-0">
-                                            <input class="form-check-input perm-switch" type="checkbox" id="perm_cost_calculator" value="cost_calculator">
-                                            <label class="form-check-label small fw-bold text-dark" for="perm_cost_calculator">
-                                                <i class="fa-solid fa-calculator text-warning me-1"></i> Cost Calculator
-                                            </label>
-                                            <div class="text-muted" style="font-size: 0.72rem;">70:30 GST calculation engine</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 2. Saved Quotes Dashboard -->
-                                <div class="col-12 col-md-6 col-lg-4">
-                                    <div class="permission-checkbox-card">
-                                        <div class="form-check form-switch m-0">
-                                            <input class="form-check-input perm-switch" type="checkbox" id="perm_quotes_proposals" value="quotes_proposals">
-                                            <label class="form-check-label small fw-bold text-dark" for="perm_quotes_proposals">
-                                                <i class="fa-solid fa-file-invoice-dollar text-primary me-1"></i> Quotes & Proposals
-                                            </label>
-                                            <div class="text-muted" style="font-size: 0.72rem;">View & manage customer estimates</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 3. Submitted Forms Tracker -->
-                                <div class="col-12 col-md-6 col-lg-4">
-                                    <div class="permission-checkbox-card">
-                                        <div class="form-check form-switch m-0">
-                                            <input class="form-check-input perm-switch" type="checkbox" id="perm_leads_tracker" value="leads_tracker">
-                                            <label class="form-check-label small fw-bold text-dark" for="perm_leads_tracker">
-                                                <i class="fa-solid fa-file-excel text-success me-1"></i> Leads & Forms Tracker
-                                            </label>
-                                            <div class="text-muted" style="font-size: 0.72rem;">Excel tracker & KSEB numbers</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 4. Unified BOM & Engineering Master -->
-                                <div class="col-12 col-md-6 col-lg-4">
-                                    <div class="permission-checkbox-card" style="border-color: #a7f3d0; background: #f0fdf4;">
-                                        <div class="form-check form-switch m-0">
-                                            <input class="form-check-input perm-switch" type="checkbox" id="perm_bom_master" value="bom_master">
-                                            <label class="form-check-label small fw-bold text-dark" for="perm_bom_master">
-                                                <i class="fa-solid fa-sitemap text-success me-1"></i> BOM & Engineering Master
-                                            </label>
-                                            <div class="text-muted" style="font-size: 0.72rem;">BOM rules, panels, inverters & 70:30 GST</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 5. Website Analytics -->
-                                <div class="col-12 col-md-6 col-lg-4">
-                                    <div class="permission-checkbox-card">
-                                        <div class="form-check form-switch m-0">
-                                            <input class="form-check-input perm-switch" type="checkbox" id="perm_analytics" value="analytics">
-                                            <label class="form-check-label small fw-bold text-dark" for="perm_analytics">
-                                                <i class="fa-solid fa-chart-line text-info me-1"></i> Web Activity & Analytics
-                                            </label>
-                                            <div class="text-muted" style="font-size: 0.72rem;">Live visitor calls & chats</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 6. SEO Command Center -->
-                                <div class="col-12 col-md-6 col-lg-4">
-                                    <div class="permission-checkbox-card">
-                                        <div class="form-check form-switch m-0">
-                                            <input class="form-check-input perm-switch" type="checkbox" id="perm_seo_center" value="seo_center">
-                                            <label class="form-check-label small fw-bold text-dark" for="perm_seo_center">
-                                                <i class="fa-solid fa-magnifying-glass-chart text-success me-1"></i> SEO Command
-                                            </label>
-                                            <div class="text-muted" style="font-size: 0.72rem;">Kerala rankings & page health</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 7. User Management (Super Admin Exclusive) -->
-                                <div class="col-12 col-md-6 col-lg-4">
-                                    <div class="permission-checkbox-card" style="background: #faf5ff; border-color: #e9d5ff;">
-                                        <div class="form-check form-switch m-0">
-                                            <input class="form-check-input perm-switch" type="checkbox" id="perm_user_management" value="user_management">
-                                            <label class="form-check-label small fw-bold text-dark" for="perm_user_management">
-                                                <i class="fa-solid fa-crown text-warning me-1"></i> User Management
-                                            </label>
-                                            <div class="text-muted" style="font-size: 0.72rem;">Super Admin permission control</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 8. Careers & Hiring Admin -->
-                                <div class="col-12 col-md-6 col-lg-4">
-                                    <div class="permission-checkbox-card">
-                                        <div class="form-check form-switch m-0">
-                                            <input class="form-check-input perm-switch" type="checkbox" id="perm_careers_admin" value="careers_admin">
-                                            <label class="form-check-label small fw-bold text-dark" for="perm_careers_admin">
-                                                <i class="fa-solid fa-users-gear text-danger me-1"></i> Careers & Hiring
-                                            </label>
-                                            <div class="text-muted" style="font-size: 0.72rem;">HR resumes & candidate pipeline</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 9. Public Website Portal -->
-                                <div class="col-12 col-md-6 col-lg-4">
-                                    <div class="permission-checkbox-card">
-                                        <div class="form-check form-switch m-0">
-                                            <input class="form-check-input perm-switch" type="checkbox" id="perm_public_website" value="public_website">
-                                            <label class="form-check-label small fw-bold text-dark" for="perm_public_website">
-                                                <i class="fa-solid fa-globe text-primary me-1"></i> Public Website Portal
-                                            </label>
-                                            <div class="text-muted" style="font-size: 0.72rem;">Preview live customer web portal</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
+                            <div class="row g-2" id="permGrid"></div>
                         </div>
-
                     </div>
-
-                    <div class="modal-footer border-top py-3 px-4">
+                    <div class="modal-footer px-4">
                         <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-solis-orange rounded-pill px-4" id="saveUserSubmitBtn">
-                            <i class="fa-solid fa-floppy-disk me-1"></i> Save User Permissions
-                        </button>
+                        <button type="submit" class="btn btn-solis rounded-pill px-4" id="saveBtn">Save</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap JS Bundle -->
+    <!-- Confirmation -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 1rem;">
+                <div class="modal-body p-4">
+                    <h2 class="h5 fw-bold font-display mb-2" id="confirmTitle"></h2>
+                    <p class="text-muted mb-0" id="confirmBody"></p>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn rounded-pill px-4" id="confirmOk"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+        <div id="toast" class="toast align-items-center border-0" role="status" aria-live="polite" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="toastText"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
-        // ========================================================
-        // CONSTANTS & INITIAL DATA
-        // ========================================================
-        const SUPER_ADMIN_EMAIL = "solisgreenenergysolutions@gmail.com";
-        const DEFAULT_PERMISSIONS = {
-            cost_calculator: false,
-            quotes_proposals: false,
-            leads_tracker: false,
-            bom_master: false,
-            analytics: false,
-            seo_center: false,
-            user_management: false,
-            careers_admin: false,
-            public_website: true
+        const OWNER_EMAIL = 'solisgreenenergysolutions@gmail.com';
+
+        const MODULES = [
+            { key: 'cost_calculator',  name: 'Cost Calculator',      short: 'Calculator', icon: 'fa-calculator',            desc: 'Price solar systems for customers' },
+            { key: 'quotes_proposals', name: 'Quotes & Proposals',   short: 'Quotes',     icon: 'fa-file-invoice',          desc: 'Create and manage customer quotes' },
+            { key: 'leads_tracker',    name: 'Leads',                short: 'Leads',      icon: 'fa-address-book',          desc: 'Website enquiries and follow-ups' },
+            { key: 'bom_master',       name: 'BOM & Price Master',   short: 'BOM & Prices', icon: 'fa-sitemap',             desc: 'Panels, inverters, BOM rules and prices' },
+            { key: 'analytics',        name: 'Website Analytics',    short: 'Analytics',  icon: 'fa-chart-line',            desc: 'Visitor activity, calls and chats' },
+            { key: 'seo_center',       name: 'SEO',                  short: 'SEO',        icon: 'fa-magnifying-glass-chart', desc: 'Search rankings and page health' },
+            { key: 'careers_admin',    name: 'Careers & Hiring',     short: 'Careers',    icon: 'fa-briefcase',             desc: 'Job posts, applicants and resumes' }
+        ];
+
+        const ROLES = {
+            admin:       { label: 'Admin',              help: 'Every module except Team & Access. Sees all quotes.',
+                           perms: ['cost_calculator', 'quotes_proposals', 'leads_tracker', 'bom_master', 'analytics', 'seo_center', 'careers_admin'] },
+            sales:       { label: 'Sales & Estimator',  help: 'Calculator, quotes and leads. Sees only their own quotes.',
+                           perms: ['cost_calculator', 'quotes_proposals', 'leads_tracker'] },
+            engineering: { label: 'Engineering / BOM',  help: 'Calculator, quotes, and the BOM & price master.',
+                           perms: ['cost_calculator', 'quotes_proposals', 'bom_master'] },
+            operations:  { label: 'Operations & HR',    help: 'Leads, website analytics, and careers & hiring.',
+                           perms: ['leads_tracker', 'analytics', 'careers_admin'] },
+            viewer:      { label: 'Reports only',       help: 'Website analytics and SEO reports.',
+                           perms: ['analytics', 'seo_center'] },
+            custom:      { label: 'Custom',             help: 'Only the modules ticked below.', perms: null }
         };
 
-        const ROLE_PRESET_MAP = {
-            super_admin: {
-                label: "Super Admin",
-                perms: { cost_calculator: true, quotes_proposals: true, leads_tracker: true, bom_master: true, analytics: true, seo_center: true, user_management: true, careers_admin: true, public_website: true }
-            },
-            admin: {
-                label: "Admin",
-                perms: { cost_calculator: true, quotes_proposals: true, leads_tracker: true, bom_master: true, analytics: true, seo_center: true, user_management: false, careers_admin: true, public_website: true }
-            },
-            sales: {
-                label: "Sales & Estimator",
-                perms: { cost_calculator: true, quotes_proposals: true, leads_tracker: true, bom_master: false, analytics: true, seo_center: true, user_management: false, careers_admin: false, public_website: true }
-            },
-            engineering: {
-                label: "Technical / BOM",
-                perms: { cost_calculator: true, quotes_proposals: true, leads_tracker: false, bom_master: true, analytics: false, seo_center: false, user_management: false, careers_admin: false, public_website: true }
-            },
-            operations: {
-                label: "Operations & HR",
-                perms: { cost_calculator: false, quotes_proposals: false, leads_tracker: true, bom_master: false, analytics: true, seo_center: false, user_management: false, careers_admin: true, public_website: true }
-            },
-            viewer: {
-                label: "Viewer (Read Only)",
-                perms: { cost_calculator: false, quotes_proposals: false, leads_tracker: false, bom_master: false, analytics: true, seo_center: true, user_management: false, careers_admin: false, public_website: true }
-            },
-            custom: {
-                label: "Custom Access",
-                perms: null
-            }
-        };
+        let team = [];
+        let editingEmail = null;
+        let personModal, confirmModal, toast;
 
-        let currentUsers = [];
-        let userModalInstance = null;
-
-        const SOLIS_SESSION_TIMEOUT_MS = 4 * 60 * 60 * 1000; // 4 Hours
-
-        function hasActiveBrowserSession() {
-            return (typeof document !== 'undefined') && document.cookie.split(';').some(c => c.trim().startsWith('solis_session_active=true'));
+        // ---------- Helpers ----------
+        function esc(v) {
+            return String(v === undefined || v === null ? '' : v)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function isOwner(p) { return p.email === OWNER_EMAIL; }
+        function roleKey(p) {
+            if (isOwner(p)) return 'owner';
+            if (p.role === 'super_admin') return 'admin';
+            return ROLES[p.role] ? p.role : 'custom';
+        }
+        function roleLabel(p) { const k = roleKey(p); return k === 'owner' ? 'Owner' : ROLES[k].label; }
+        function permList(p) { return MODULES.filter(m => isOwner(p) || (p.permissions || {})[m.key] === true); }
+        function toDate(v) {
+            if (!v) return null;
+            if (typeof v.toDate === 'function') return v.toDate();
+            const d = new Date(v);
+            return isNaN(d) ? null : d;
+        }
+        function formatWhen(d) {
+            if (!d) return '';
+            const mins = Math.round((Date.now() - d.getTime()) / 60000);
+            if (mins < 1) return 'Just now';
+            if (mins < 60) return mins + ' min ago';
+            const hrs = Math.round(mins / 60);
+            if (hrs < 24) return hrs + (hrs === 1 ? ' hour ago' : ' hours ago');
+            const days = Math.round(hrs / 24);
+            if (days < 7) return days + (days === 1 ? ' day ago' : ' days ago');
+            return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+        function initials(name) {
+            return String(name || '?').trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || '?';
+        }
+        function avatarColour(email) {
+            const colours = ['#FF6A2A', '#0284c7', '#059669', '#7c3aed', '#db2777', '#d97706', '#0f766e'];
+            let h = 0;
+            for (const ch of email) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+            return colours[h % colours.length];
+        }
+        function digits(v) {
+            let d = String(v || '').replace(/\D/g, '');
+            if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+            return d;
+        }
+        function showToast(message, ok = true) {
+            const el = document.getElementById('toast');
+            el.classList.toggle('text-bg-success', ok);
+            el.classList.toggle('text-bg-danger', !ok);
+            document.getElementById('toastText').textContent = message;
+            toast.show();
+        }
+        function confirmAction({ title, body, okLabel, danger }) {
+            return new Promise(resolve => {
+                document.getElementById('confirmTitle').textContent = title;
+                document.getElementById('confirmBody').textContent = body;
+                const ok = document.getElementById('confirmOk');
+                ok.textContent = okLabel;
+                ok.className = 'btn rounded-pill px-4 ' + (danger ? 'btn-danger' : 'btn-solis');
+                const el = document.getElementById('confirmModal');
+                let answered = false;
+                const onOk = () => { answered = true; confirmModal.hide(); };
+                ok.addEventListener('click', onOk, { once: true });
+                el.addEventListener('hidden.bs.modal', () => {
+                    ok.removeEventListener('click', onOk);
+                    resolve(answered);
+                }, { once: true });
+                confirmModal.show();
+            });
         }
 
-        // ========================================================
-        // AUTHENTICATION & SUPER ADMIN GUARD (DUAL SECURITY)
-        // ========================================================
-        function verifySuperAdminAuth() {
-            const browserActive = hasActiveBrowserSession();
-            const rawLoginTime = sessionStorage.getItem('solis_login_time') || localStorage.getItem('solis_login_time');
-            const loginTime = rawLoginTime ? parseInt(rawLoginTime, 10) : 0;
-            const isWithin4Hours = (loginTime > 0) && ((Date.now() - loginTime) <= SOLIS_SESSION_TIMEOUT_MS);
+        // ---------- Loading ----------
+        function fromStaffDoc(doc) {
+            const d = doc.data();
+            return {
+                email: doc.id,
+                name: d.name || doc.id,
+                role: d.role || 'sales',
+                status: d.status === 'active' ? 'active' : 'inactive',
+                permissions: d.permissions || {},
+                phone: d.phone || '',
+                whatsapp: d.whatsapp || '',
+                isSameWhatsApp: d.isSameWhatsApp !== false,
+                createdAt: d.createdAt || null,
+                lastLogin: d.lastLogin || null
+            };
+        }
 
-            // If browser closed or 4 hours elapsed, purge and force login
-            if (!browserActive || !isWithin4Hours) {
-                sessionStorage.clear();
-                localStorage.removeItem('solis_auth_token');
-                localStorage.removeItem('solis_login_time');
-                localStorage.removeItem('solis_user_email');
-                localStorage.removeItem('solis_user_role');
-                localStorage.removeItem('solis_admin_logged_in');
-                document.cookie = "solis_session_active=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
-                window.location.href = '/Login/index.html?redirect=' + encodeURIComponent('/users/index.html') + (browserActive && !isWithin4Hours ? '&reason=expired' : '');
-                return false;
-            }
-
-            if (sessionStorage.getItem('solis_auth_token') !== 'true' && localStorage.getItem('solis_auth_token') === 'true') {
-                sessionStorage.setItem('solis_auth_token', 'true');
-                sessionStorage.setItem('solis_login_time', rawLoginTime);
-                sessionStorage.setItem('solis_user_email', localStorage.getItem('solis_user_email') || '');
-                sessionStorage.setItem('solis_user_role', localStorage.getItem('solis_user_role') || 'sales');
-            }
-
-            const isAuth = sessionStorage.getItem('solis_auth_token') === 'true';
-            const userEmail = (sessionStorage.getItem('solis_user_email') || '').toLowerCase().trim();
-
-            if (!isAuth) {
-                window.location.href = '/Login/index.html?redirect=' + encodeURIComponent('/users/index.html');
-                return false;
-            }
-
-            // Only Super Admin can access User Management
-            if (userEmail !== SUPER_ADMIN_EMAIL.toLowerCase()) {
-                document.getElementById('unauthorizedOverlay').classList.remove('d-none');
-                return false;
-            }
-
+        // Earlier versions kept the team as one list in solis/userManagement.
+        // Move phone numbers and dates into each person's record once, then retire that list.
+        async function migrateOldList(staffById) {
+            const legacyRef = dbFirestore.collection('solis').doc('userManagement');
+            const legacy = await legacyRef.get();
+            if (!legacy.exists || legacy.data().migratedToStaff || !legacy.data().usersJson) return false;
+            let users = [];
+            try { users = JSON.parse(legacy.data().usersJson) || []; } catch (e) { users = []; }
+            const batch = dbFirestore.batch();
+            users.forEach(u => {
+                const email = String(u.email || '').toLowerCase().trim();
+                if (!email) return;
+                const existing = staffById.get(email) || {};
+                const record = {
+                    email,
+                    name: existing.name || u.name || email,
+                    role: existing.role || u.role || 'sales',
+                    status: existing.status || (u.status === 'active' ? 'active' : 'inactive'),
+                    permissions: existing.permissions || u.permissions || {},
+                    phone: digits(u.phone),
+                    whatsapp: digits(u.whatsapp),
+                    isSameWhatsApp: u.isSameWhatsApp !== false,
+                    createdAt: u.createdAt || new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                batch.set(dbFirestore.collection('staff').doc(email), record, { merge: true });
+            });
+            batch.set(legacyRef, { migratedToStaff: true, lastUpdated: new Date().toISOString() });
+            await batch.commit();
             return true;
         }
 
-        // ========================================================
-        // LOAD USERS FROM CLOUD FIRESTORE
-        // ========================================================
-        async function loadUsersFromCloud(manualRefresh = false) {
-            const tableBody = document.getElementById('usersTableBody');
-            if (manualRefresh) {
-                tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm me-2"></div>Syncing with Cloud Firestore...</td></tr>`;
-            }
+        async function ensureOwnerRecord(staffById) {
+            if (staffById.has(OWNER_EMAIL)) return false;
+            await dbFirestore.collection('staff').doc(OWNER_EMAIL).set({
+                email: OWNER_EMAIL, name: 'Solis Owner', role: 'super_admin', status: 'active',
+                permissions: Object.fromEntries(MODULES.map(m => [m.key, true])),
+                createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
+            }, { merge: true });
+            return true;
+        }
 
+        async function loadTeam() {
             try {
-                // First try local cache for instantaneous rendering
-                const localData = localStorage.getItem('solis_users_db');
-                if (localData && !manualRefresh) {
-                    try {
-                        currentUsers = JSON.parse(localData);
-                        renderUsersTable();
-                    } catch (e) {}
+                let snap = await dbFirestore.collection('staff').get();
+                const byId = new Map(snap.docs.map(d => [d.id, d.data()]));
+                const changed = (await migrateOldList(byId)) | (await ensureOwnerRecord(byId));
+                if (changed) {
+                    snap = await dbFirestore.collection('staff').get();
+                    await rebuildDirectory(snap);
                 }
-
-                const snap = await dbFirestore.collection('solis').doc('userManagement').get();
-                const stored = snap.exists && snap.data().usersJson ? JSON.parse(snap.data().usersJson) : [];
-                const hadSecrets = stored.some(u => 'password' in u || 'passwordHash' in u);
-                currentUsers = stored;
-                ensureSuperAdminPresence();
-
-                // One-time upgrade: drop stored passwords and create the access records.
-                const staffSnap = await dbFirestore.collection('staff').get();
-                const staffIds = new Set(staffSnap.docs.map(d => d.id));
-                const missing = currentUsers.some(u => !staffIds.has(u.email.toLowerCase().trim()));
-                if (!snap.exists || hadSecrets || missing) {
-                    await syncUsersToCloud();
-                }
-                localStorage.setItem('solis_users_db', JSON.stringify(currentUsers.map(withoutSecrets)));
-                renderUsersTable();
-
+                team = snap.docs.map(fromStaffDoc).sort((a, b) =>
+                    (isOwner(b) - isOwner(a)) || a.name.localeCompare(b.name));
+                renderTeam();
             } catch (err) {
-                // Never save here: a failed read must not overwrite the real user list.
-                console.error('Could not load users:', err);
-                currentUsers = [];
-                renderUsersTable();
-                tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">Could not load users (${escapeHtml(err.code || err.message)}). Please sign in again or check your connection.</td></tr>`;
+                console.error('Could not load team:', err);
+                document.getElementById('teamBody').innerHTML =
+                    `<tr><td colspan="6" class="text-center py-5 text-danger">Could not load the team (${esc(err.code || err.message)}). Check your connection and press Refresh.</td></tr>`;
             }
+            loadActivity();
         }
 
-        function withoutSecrets(u) {
-            const { password, passwordHash, ...safe } = u;
-            return safe;
+        // Names and phone numbers that other modules use for lead and quote assignment.
+        async function rebuildDirectory(snap) {
+            snap = snap || await dbFirestore.collection('staff').get();
+            const people = snap.docs.map(fromStaffDoc);
+            const directory = people.map(p => ({
+                id: p.email, email: p.email, name: p.name, role: p.role, status: p.status,
+                phone: p.phone, whatsapp: p.whatsapp || p.phone, isSameWhatsApp: p.isSameWhatsApp
+            }));
+            await dbFirestore.collection('solis').doc('teamDirectory').set({
+                lastUpdated: new Date().toISOString(), usersJson: JSON.stringify(directory)
+            });
+            localStorage.setItem('solis_users_db', JSON.stringify(directory));
+            try {
+                const phoneMap = JSON.parse(localStorage.getItem('solis_rep_phones_map') || '{}');
+                people.forEach(p => { const wa = digits(p.whatsapp || p.phone); if (wa.length === 10) phoneMap[p.name] = wa; });
+                localStorage.setItem('solis_rep_phones_map', JSON.stringify(phoneMap));
+            } catch (e) {}
         }
 
-        // Ensure permanent Super Admin is always anchored in the array
-        function ensureSuperAdminPresence() {
-            // Normalize any legacy permissions (combine 4 engineering masters into bom_master)
-            currentUsers.forEach(u => {
-                if (u.permissions) {
-                    if (u.permissions.general_master || u.permissions.panel_master || u.permissions.inverter_master || u.permissions.bom_master) {
-                        u.permissions.bom_master = true;
-                    }
-                    delete u.permissions.general_master;
-                    delete u.permissions.panel_master;
-                    delete u.permissions.inverter_master;
+        async function loadActivity() {
+            const list = document.getElementById('activityList');
+            try {
+                const snap = await dbFirestore.collection('staff_audit').orderBy('at', 'desc').limit(20).get();
+                if (snap.empty) {
+                    list.innerHTML = '<div class="activity-item text-muted">No changes recorded yet. Changes you make from now on will appear here.</div>';
+                    return;
                 }
-            });
-            let superAdmin = currentUsers.find(u => u.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase());
-            if (!superAdmin) {
-                superAdmin = {
-                    id: 'usr_superadmin',
-                    email: SUPER_ADMIN_EMAIL,
-                    name: 'Solis Super Admin',
-                    role: 'super_admin',
-                    roleLabel: 'Super Admin',
-                    status: 'active',
-                    isPermanent: true,
-                    createdAt: '2026-10-27T10:00:00Z',
-                    lastLogin: '2026-10-27T21:50:00Z',
-                    permissions: { ...ROLE_PRESET_MAP.super_admin.perms }
-                };
-                currentUsers.unshift(superAdmin);
-            } else {
-                superAdmin.role = 'super_admin';
-                superAdmin.roleLabel = 'Super Admin';
-                superAdmin.status = 'active';
-                superAdmin.isPermanent = true;
-                superAdmin.permissions = { ...ROLE_PRESET_MAP.super_admin.perms };
+                list.innerHTML = snap.docs.map(doc => {
+                    const a = doc.data();
+                    const when = toDate(a.at);
+                    return `<div class="activity-item d-flex justify-content-between gap-3">
+                        <div><span class="fw-semibold">${esc(a.action)}</span> · ${esc(a.target)}
+                            ${a.detail ? `<div class="text-muted small">${esc(a.detail)}</div>` : ''}</div>
+                        <div class="when text-end" title="${esc(when ? when.toLocaleString('en-IN') : '')}">${esc(formatWhen(when))}</div>
+                    </div>`;
+                }).join('');
+            } catch (err) {
+                list.innerHTML = '<div class="activity-item text-muted">Recent changes could not be loaded.</div>';
             }
         }
 
-        // Save users to Firestore: the access records (staff/*), the admin list and the name directory.
-        async function syncUsersToCloud() {
-                ensureSuperAdminPresence();
-                currentUsers = currentUsers.map(withoutSecrets);
+        // ---------- Showing the team ----------
+        function renderTeam() {
+            const active = team.filter(p => p.status === 'active');
+            const suspended = team.length - active.length;
+            document.getElementById('statTotal').textContent = team.length;
+            document.getElementById('statActive').textContent = active.length;
+            document.getElementById('statSuspendedHint').textContent = suspended ? `${suspended} suspended` : 'Can sign in';
+            document.getElementById('statAdmins').textContent = active.filter(p => isOwner(p) || roleKey(p) === 'admin').length;
+            document.getElementById('statNever').textContent = active.filter(p => !p.lastLogin && !isOwner(p)).length;
 
-                // Also sync WhatsApp numbers to solis_rep_phones_map for instant lead assignments across tabs
-                try {
-                    let phoneMap = JSON.parse(localStorage.getItem('solis_rep_phones_map') || '{}');
-                    currentUsers.forEach(u => {
-                        const wa = (u.whatsapp || u.phone || '').replace(/[^0-9]/g, '');
-                        const cleanWa = (wa.startsWith('91') && wa.length === 12) ? wa.slice(2) : wa;
-                        if (cleanWa.length === 10) {
-                            phoneMap[u.name] = cleanWa;
-                        }
-                    });
-                    localStorage.setItem('solis_rep_phones_map', JSON.stringify(phoneMap));
-                } catch (pe) {}
-
-                const now = new Date().toISOString();
-                const existing = await dbFirestore.collection('staff').get();
-                const batch = dbFirestore.batch();
-                const keep = new Set();
-                currentUsers.forEach(u => {
-                    const email = u.email.toLowerCase().trim();
-                    keep.add(email);
-                    batch.set(dbFirestore.collection('staff').doc(email), {
-                        email, name: u.name || email, role: u.role || 'sales',
-                        status: u.status === 'active' ? 'active' : 'inactive',
-                        permissions: u.permissions || {}, updatedAt: now
-                    });
-                });
-                existing.docs.forEach(d => { if (!keep.has(d.id)) batch.delete(d.ref); });
-
-                batch.set(dbFirestore.collection('solis').doc('userManagement'), {
-                    systemName: 'Solis User Management System', lastUpdated: now,
-                    usersJson: JSON.stringify(currentUsers)
-                });
-                const directory = currentUsers.map(u => ({
-                    id: u.id, email: u.email, name: u.name, role: u.role || 'sales', status: u.status || 'active',
-                    phone: u.phone || '', whatsapp: u.whatsapp || '', isSameWhatsApp: u.isSameWhatsApp !== false
-                }));
-                batch.set(dbFirestore.collection('solis').doc('teamDirectory'), {
-                    lastUpdated: now, usersJson: JSON.stringify(directory)
-                });
-                await batch.commit();
-                localStorage.setItem('solis_users_db', JSON.stringify(currentUsers));
-        }
-
-        // ========================================================
-        // RENDER USERS TABLE & METRICS
-        // ========================================================
-        function renderUsersTable() {
-            const tableBody = document.getElementById('usersTableBody');
-            const searchVal = (document.getElementById('searchInput').value || '').toLowerCase().trim();
-            const roleFilter = document.getElementById('roleFilter').value;
-            const statusFilter = document.getElementById('statusFilter').value;
-
-            // Compute statistics
-            let totalUsers = currentUsers.length;
-            let activeCount = currentUsers.filter(u => u.status === 'active').length;
-            let adminCount = currentUsers.filter(u => u.role === 'admin' || u.role === 'super_admin').length;
-            let salesCount = currentUsers.filter(u => u.role !== 'admin' && u.role !== 'super_admin').length;
-
-            document.getElementById('statTotalUsers').textContent = totalUsers;
-            document.getElementById('statActiveUsers').textContent = activeCount;
-            document.getElementById('statAdminUsers').textContent = adminCount;
-            document.getElementById('statSalesUsers').textContent = salesCount;
-
-            // Filter users
-            const filtered = currentUsers.filter(u => {
-                const matchSearch = !searchVal || 
-                    u.name.toLowerCase().includes(searchVal) || 
-                    u.email.toLowerCase().includes(searchVal) || 
-                    (u.roleLabel || u.role).toLowerCase().includes(searchVal);
-                
-                const matchRole = roleFilter === 'all' || u.role === roleFilter;
-                const matchStatus = statusFilter === 'all' || u.status === statusFilter;
-
-                return matchSearch && matchRole && matchStatus;
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            const roleF = document.getElementById('roleFilter').value;
+            const statusF = document.getElementById('statusFilter').value;
+            const shown = team.filter(p => {
+                const text = `${p.name} ${p.email} ${p.phone} ${p.whatsapp} ${roleLabel(p)}`.toLowerCase();
+                if (q && !text.includes(q)) return false;
+                if (roleF !== 'all' && roleKey(p) !== roleF) return false;
+                if (statusF === 'never') return p.status === 'active' && !p.lastLogin && !isOwner(p);
+                return statusF === 'all' || p.status === statusF;
             });
+            document.getElementById('visibleCount').textContent = shown.length;
+            document.getElementById('totalCount').textContent = team.length;
 
-            document.getElementById('visibleUsersCount').textContent = filtered.length;
-
-            if (filtered.length === 0) {
-                tableBody.innerHTML = `
-                    <tr>
-                        <td colspan="7" class="text-center py-5 text-muted">
-                            <i class="fa-solid fa-user-slash fs-3 mb-2 d-block text-secondary"></i>
-                            No users matched your search criteria.
-                        </td>
-                    </tr>`;
+            const body = document.getElementById('teamBody');
+            if (!shown.length) {
+                body.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted">${team.length ? 'Nobody matches these filters.' : 'No team members yet. Use “Add person” to add the first one.'}</td></tr>`;
                 return;
             }
 
-            const avatarGradients = [
-                'linear-gradient(135deg, #FF6A2A, #FF824C)',
-                'linear-gradient(135deg, #0284c7, #0369a1)',
-                'linear-gradient(135deg, #10b981, #047857)',
-                'linear-gradient(135deg, #8b5cf6, #6d28d9)',
-                'linear-gradient(135deg, #ec4899, #be185d)',
-                'linear-gradient(135deg, #f59e0b, #d97706)'
-            ];
+            body.innerHTML = shown.map(p => {
+                const owner = isOwner(p);
+                const rk = roleKey(p);
+                const mods = permList(p);
+                const access = owner ? '<span class="access-chip">Everything</span>'
+                    : mods.length ? mods.map(m => `<span class="access-chip">${esc(m.short)}</span>`).join('')
+                    : '<span class="text-muted small">No modules</span>';
+                const last = toDate(p.lastLogin);
+                const lastHtml = last
+                    ? `<span title="${esc(last.toLocaleString('en-IN'))}">${esc(formatWhen(last))}</span>`
+                    : owner ? '<span class="text-muted">—</span>'
+                    : p.status === 'active' ? '<span class="never">Not signed in yet</span>'
+                    : '<span class="text-muted">Never</span>';
+                const phone = p.phone ? `<div class="small mt-1"><i class="fa-solid fa-phone text-muted me-1" aria-hidden="true"></i>${esc(p.phone)}${p.whatsapp && p.whatsapp !== p.phone ? ` · <i class="fa-brands fa-whatsapp text-success" aria-hidden="true"></i> ${esc(p.whatsapp)}` : ''}</div>` : '';
+                const e = esc(p.email);
+                const actions = owner
+                    ? `<button type="button" class="btn btn-sm btn-outline-secondary" data-action="edit" data-email="${e}" aria-label="Edit ${esc(p.name)}"><i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Edit</button>`
+                    : `<div class="btn-group btn-group-sm" role="group" aria-label="Actions for ${esc(p.name)}">
+                        <button type="button" class="btn btn-outline-secondary" data-action="edit" data-email="${e}"><i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Edit</button>
+                        <button type="button" class="btn btn-outline-secondary" data-action="status" data-email="${e}">${p.status === 'active'
+                            ? '<i class="fa-solid fa-pause me-1" aria-hidden="true"></i>Suspend'
+                            : '<i class="fa-solid fa-play me-1" aria-hidden="true"></i>Activate'}</button>
+                        <button type="button" class="btn btn-outline-danger" data-action="remove" data-email="${e}" aria-label="Remove ${esc(p.name)}" title="Remove"><i class="fa-solid fa-trash-can" aria-hidden="true"></i><span class="d-md-none ms-1">Remove</span></button>
+                       </div>`;
+                return `<tr>
+                    <td data-label="">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar" style="background:${avatarColour(p.email)}" aria-hidden="true">${esc(initials(p.name))}</div>
+                            <div class="min-w-0"><div class="fw-semibold text-dark">${esc(p.name)}</div><div class="email">${e}</div>${phone}</div>
+                        </div>
+                    </td>
+                    <td data-label="Role"><span class="role-pill role-${owner ? 'owner' : rk}">${esc(roleLabel(p))}</span></td>
+                    <td data-label="Status">${p.status === 'active'
+                        ? '<span class="status status-active"><span class="dot" aria-hidden="true"></span>Active</span>'
+                        : '<span class="status status-suspended"><span class="dot" aria-hidden="true"></span>Suspended</span>'}</td>
+                    <td data-label="Access" style="max-width: 320px;">${access}</td>
+                    <td data-label="Last sign-in" class="text-nowrap">${lastHtml}</td>
+                    <td data-label="" class="text-end actions text-nowrap">${actions}</td>
+                </tr>`;
+            }).join('');
+        }
 
-            let html = '';
-            filtered.forEach((u, idx) => {
-                const isSuperAdmin = u.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase();
-                const initials = (u.name || u.email).split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                const gradient = avatarGradients[idx % avatarGradients.length];
+        document.getElementById('teamBody').addEventListener('click', ev => {
+            const btn = ev.target.closest('button[data-action]');
+            if (!btn) return;
+            const email = btn.dataset.email;
+            if (btn.dataset.action === 'edit') openEditModal(email);
+            if (btn.dataset.action === 'status') toggleStatus(email);
+            if (btn.dataset.action === 'remove') removePerson(email);
+        });
 
-                // Permitted count
-                const permKeys = Object.keys(u.permissions || {});
-                const allowedCount = permKeys.filter(k => u.permissions[k] === true).length;
-                const totalPerms = 9;
-
-                // Role badge styling
-                let roleBadgeHtml = '';
-                if (isSuperAdmin) {
-                    roleBadgeHtml = `<span class="badge bg-warning text-dark fw-bold"><i class="fa-solid fa-crown me-1"></i> SUPER ADMIN</span>`;
-                } else if (u.role === 'admin') {
-                    roleBadgeHtml = `<span class="badge bg-danger fw-bold"><i class="fa-solid fa-shield me-1"></i> ADMIN</span>`;
-                } else if (u.role === 'sales') {
-                    roleBadgeHtml = `<span class="badge bg-primary fw-bold">SALES & ESTIMATOR</span>`;
-                } else if (u.role === 'engineering') {
-                    roleBadgeHtml = `<span class="badge bg-success fw-bold">ENGINEERING</span>`;
-                } else if (u.role === 'operations') {
-                    roleBadgeHtml = `<span class="badge bg-info text-dark fw-bold">OPERATIONS & HR</span>`;
-                } else {
-                    roleBadgeHtml = `<span class="badge bg-secondary fw-bold text-uppercase">${u.roleLabel || u.role}</span>`;
-                }
-
-                // Status badge
-                let statusBadgeHtml = '';
-                if (u.status === 'active') {
-                    statusBadgeHtml = `<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><span class="live-dot me-1"></span> Active</span>`;
-                } else {
-                    statusBadgeHtml = `<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1"><i class="fa-solid fa-ban me-1"></i> Inactive</span>`;
-                }
-
-                // Formatted date
-                const dateStr = u.createdAt ? new Date(u.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
-
-                html += `
-                    <tr class="user-row">
-                        <td class="text-muted fw-bold">${idx + 1}</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="user-avatar shadow-sm" style="background: ${gradient};">
-                                    ${initials}
-                                </div>
-                                <div>
-                                    <div class="fw-bold text-dark mb-0">${escapeHtml(u.name)}</div>
-                                    <div class="text-muted small font-mono" style="font-size: 0.8rem;">${escapeHtml(u.email)}</div>
-                                    ${u.phone || u.whatsapp ? `
-                                        <div class="d-flex align-items-center gap-2 mt-1" style="font-size: 0.74rem;">
-                                            ${u.phone ? `<span class="text-dark font-mono"><i class="fa-solid fa-phone text-primary me-1"></i>${escapeHtml(u.phone)}</span>` : ''}
-                                            ${u.whatsapp ? `<a href="https://wa.me/91${u.whatsapp.replace(/[^0-9]/g, '')}" target="_blank" class="text-success text-decoration-none font-mono" title="Open WhatsApp chat"><i class="fa-brands fa-whatsapp text-success me-1"></i>${escapeHtml(u.whatsapp)}</a>` : ''}
-                                        </div>
-                                    ` : ''}
-                                </div>
-                            </div>
-                        </td>
-                        <td>${roleBadgeHtml}</td>
-                        <td>${statusBadgeHtml}</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="badge ${allowedCount === totalPerms ? 'bg-success' : 'bg-light text-dark border'} fw-bold font-mono">
-                                    ${allowedCount} / ${totalPerms} Cards
-                                </span>
-                                ${isSuperAdmin ? '<small class="text-muted fst-italic">Full Cockpit</small>' : ''}
-                            </div>
-                        </td>
-                        <td class="text-muted small">${dateStr}</td>
-                        <td class="text-end">
-                            <div class="btn-group btn-group-sm">
-                                <button type="button" class="btn btn-outline-primary" onclick="openEditUserModal('${u.id}')" title="Edit Role & Card Permissions">
-                                    <i class="fa-solid fa-user-pen"></i> Edit
-                                </button>
-                                
-                                ${isSuperAdmin ? `
-                                    <button type="button" class="btn btn-outline-secondary disabled" title="Super Admin cannot be modified or suspended">
-                                        <i class="fa-solid fa-lock"></i>
-                                    </button>
-                                ` : `
-                                    <button type="button" class="btn btn-outline-${u.status === 'active' ? 'warning' : 'success'}" onclick="toggleUserStatus('${u.id}')" title="${u.status === 'active' ? 'Suspend Access' : 'Activate User'}">
-                                        <i class="fa-solid fa-${u.status === 'active' ? 'pause' : 'play'}"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-outline-danger" onclick="deleteUser('${u.id}')" title="Delete User">
-                                        <i class="fa-solid fa-trash-can"></i>
-                                    </button>
-                                `}
-                            </div>
-                        </td>
-                    </tr>
-                `;
+        // ---------- Add / edit ----------
+        function buildForm() {
+            const roleSelect = document.getElementById('roleSelect');
+            roleSelect.innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}">${esc(r.label)}</option>`).join('');
+            document.getElementById('permGrid').innerHTML = MODULES.map(m => `
+                <div class="col-12 col-md-6">
+                    <div class="perm-card">
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input perm-switch" type="checkbox" role="switch" id="perm_${m.key}" value="${m.key}">
+                            <label class="form-check-label" for="perm_${m.key}"><i class="fa-solid ${m.icon} text-muted me-1" aria-hidden="true"></i>${esc(m.name)}</label>
+                            <div class="desc">${esc(m.desc)}</div>
+                        </div>
+                    </div>
+                </div>`).join('');
+            roleSelect.addEventListener('change', () => applyRole(roleSelect.value));
+            document.querySelectorAll('.perm-switch').forEach(sw => sw.addEventListener('change', syncRoleToPerms));
+            document.getElementById('sameWhatsApp').addEventListener('change', () => {
+                document.getElementById('whatsAppGroup').hidden = document.getElementById('sameWhatsApp').checked;
             });
-
-            tableBody.innerHTML = html;
+            ['phoneInput', 'whatsAppInput'].forEach(id => document.getElementById(id).addEventListener('input', e => {
+                e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+            }));
+            document.getElementById('personForm').addEventListener('submit', savePerson);
         }
 
-        function filterUsers() {
-            renderUsersTable();
+        function applyRole(role) {
+            document.getElementById('roleHelp').textContent = ROLES[role] ? ROLES[role].help : '';
+            if (!ROLES[role] || !ROLES[role].perms) return;
+            document.querySelectorAll('.perm-switch').forEach(sw => { sw.checked = ROLES[role].perms.includes(sw.value); });
         }
 
-        // ========================================================
-        // MODAL MANAGEMENT & ROLE PRESETS
-        // ========================================================
-                // Mobile & WhatsApp toggle helpers
-        function handleUserMobileInput() {
-            const isSame = document.getElementById('userSameWhatsAppCheck').checked;
-            if (isSame) {
-                document.getElementById('userWhatsAppInput').value = document.getElementById('userPhoneInput').value;
+        // If the ticked modules no longer match the chosen role, call it Custom.
+        function syncRoleToPerms() {
+            const ticked = [...document.querySelectorAll('.perm-switch')].filter(s => s.checked).map(s => s.value).sort();
+            const sel = document.getElementById('roleSelect');
+            const preset = ROLES[sel.value] && ROLES[sel.value].perms;
+            if (preset && preset.slice().sort().join() !== ticked.join()) sel.value = 'custom';
+            document.getElementById('roleHelp').textContent = ROLES[sel.value].help;
+        }
+
+        function setAllPerms(on) {
+            document.querySelectorAll('.perm-switch').forEach(sw => { if (!sw.disabled) sw.checked = on; });
+            syncRoleToPerms();
+        }
+
+        function fillForm(p) {
+            const owner = p && isOwner(p);
+            document.getElementById('formAlert').classList.add('d-none');
+            document.getElementById('ownerNote').classList.toggle('d-none', !owner);
+            document.getElementById('personModalTitle').textContent = p ? `Edit ${p.name}` : 'Add person';
+            document.getElementById('nameInput').value = p ? p.name : '';
+            document.getElementById('emailInput').value = p ? p.email : '';
+            document.getElementById('phoneInput').value = p ? p.phone : '';
+            const same = !p || p.isSameWhatsApp || !p.whatsapp || p.whatsapp === p.phone;
+            document.getElementById('sameWhatsApp').checked = same;
+            document.getElementById('whatsAppInput').value = p && !same ? p.whatsapp : '';
+            document.getElementById('whatsAppGroup').hidden = same;
+
+            const role = p ? (owner ? 'admin' : roleKey(p)) : 'sales';
+            document.getElementById('roleSelect').value = role;
+            document.getElementById('statusSelect').value = p ? p.status : 'active';
+            document.querySelectorAll('.perm-switch').forEach(sw => {
+                sw.checked = owner || (p ? (p.permissions || {})[sw.value] === true : ROLES.sales.perms.includes(sw.value));
+            });
+            document.getElementById('roleHelp').textContent = owner ? 'Full access, always.' : ROLES[role].help;
+            ['emailInput', 'roleSelect', 'statusSelect'].forEach(id => { document.getElementById(id).disabled = owner; });
+            document.querySelectorAll('.perm-switch').forEach(sw => { sw.disabled = owner; });
+            document.getElementById('saveBtn').textContent = p ? 'Save changes' : 'Add person';
+        }
+
+        function openAddModal() { editingEmail = null; fillForm(null); personModal.show(); }
+        function openEditModal(email) {
+            const p = team.find(x => x.email === email);
+            if (!p) return;
+            editingEmail = email; fillForm(p); personModal.show();
+        }
+
+        function describeChanges(before, after) {
+            if (!before) {
+                const mods = MODULES.filter(m => after.permissions[m.key]).map(m => m.short);
+                return `${roleLabel(after)}; ${after.status === 'active' ? 'active' : 'suspended'}; access: ${mods.join(', ') || 'none'}`;
             }
-        }
-
-        function toggleUserWhatsAppOption() {
-            const isSame = document.getElementById('userSameWhatsAppCheck').checked;
-            const group = document.getElementById('userWhatsAppGroup');
-            const waInput = document.getElementById('userWhatsAppInput');
-            const phoneInput = document.getElementById('userPhoneInput');
-
-            if (isSame) {
-                group.style.display = 'none';
-                waInput.value = phoneInput.value;
-            } else {
-                group.style.display = 'block';
-                if (!waInput.value) waInput.value = phoneInput.value;
-                waInput.focus();
+            const out = [];
+            if (before.email !== after.email) out.push(`email ${before.email} → ${after.email}`);
+            if (before.name !== after.name) out.push(`name ${before.name} → ${after.name}`);
+            if (roleLabel(before) !== roleLabel(after)) out.push(`role ${roleLabel(before)} → ${roleLabel(after)}`);
+            if (before.status !== after.status) out.push(after.status === 'active' ? 'activated' : 'suspended');
+            if (isOwner(after)) {
+                if (before.phone !== after.phone || (before.whatsapp || '') !== (after.whatsapp || '')) out.push('phone numbers updated');
+                return out.join('; ');
             }
+            const added = MODULES.filter(m => after.permissions[m.key] && !(before.permissions || {})[m.key]).map(m => m.short);
+            const removed = MODULES.filter(m => !after.permissions[m.key] && (before.permissions || {})[m.key]).map(m => m.short);
+            if (added.length) out.push('added ' + added.join(', '));
+            if (removed.length) out.push('removed ' + removed.join(', '));
+            if (before.phone !== after.phone || (before.whatsapp || '') !== (after.whatsapp || '')) out.push('phone numbers updated');
+            return out.join('; ');
         }
 
-        function openAddUserModal() {
-            document.getElementById('userForm').reset();
-            document.getElementById('userIdInput').value = '';
-            document.getElementById('userModalTitle').textContent = 'Add New Team User';
-            document.getElementById('userEmailInput').disabled = false;
-            document.getElementById('modalAlert').classList.add('d-none');
-            
-            document.getElementById('userPhoneInput').value = '';
-            document.getElementById('userSameWhatsAppCheck').checked = true;
-            document.getElementById('userWhatsAppInput').value = '';
-            document.getElementById('userWhatsAppGroup').style.display = 'none';
-
-            // Set defaults
-            document.getElementById('userRoleSelect').value = 'sales';
-            document.getElementById('userStatusSelect').value = 'active';
-            applyRolePreset('sales');
-
-            userModalInstance = new bootstrap.Modal(document.getElementById('userFormModal'));
-            userModalInstance.show();
-        }
-
-        function openEditUserModal(userId) {
-            const user = currentUsers.find(u => u.id === userId);
-            if (!user) return;
-
-            document.getElementById('modalAlert').classList.add('d-none');
-            document.getElementById('userIdInput').value = user.id;
-            document.getElementById('userModalTitle').textContent = `Edit User: ${user.name}`;
-            document.getElementById('userNameInput').value = user.name || '';
-            document.getElementById('userEmailInput').value = user.email || '';
-            document.getElementById('userRoleSelect').value = user.role || 'custom';
-            document.getElementById('userStatusSelect').value = user.status || 'active';
-
-            const uPhone = user.phone || '';
-            const uWa = user.whatsapp || uPhone;
-            const isSame = user.isSameWhatsApp !== false && (uWa === uPhone || !uWa);
-            document.getElementById('userPhoneInput').value = uPhone;
-            document.getElementById('userSameWhatsAppCheck').checked = isSame;
-            document.getElementById('userWhatsAppInput').value = isSame ? uPhone : uWa;
-            document.getElementById('userWhatsAppGroup').style.display = isSame ? 'none' : 'block';
-
-            const isSuperAdmin = user.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase();
-            document.getElementById('userEmailInput').disabled = isSuperAdmin;
-            document.getElementById('userRoleSelect').disabled = isSuperAdmin;
-            document.getElementById('userStatusSelect').disabled = isSuperAdmin;
-
-            // Populate checkboxes
-            const perms = user.permissions || {};
-            document.querySelectorAll('.perm-switch').forEach(sw => {
-                sw.checked = perms[sw.value] === true;
-                sw.disabled = isSuperAdmin;
-            });
-
-            userModalInstance = new bootstrap.Modal(document.getElementById('userFormModal'));
-            userModalInstance.show();
-        }
-
-        function applyRolePreset(role) {
-            const preset = ROLE_PRESET_MAP[role];
-            if (!preset || !preset.perms) return;
-
-            document.querySelectorAll('.perm-switch').forEach(sw => {
-                if (preset.perms[sw.value] !== undefined) {
-                    sw.checked = preset.perms[sw.value] === true;
-                }
+        function auditEntry(batch, action, target, detail) {
+            batch.set(dbFirestore.collection('staff_audit').doc(), {
+                at: firebase.firestore.FieldValue.serverTimestamp(),
+                by: authFirebase.currentUser.email,
+                action, target: String(target).slice(0, 200), detail: String(detail || '').slice(0, 1000)
             });
         }
 
-        function toggleAllPermissions(check) {
-            document.querySelectorAll('.perm-switch').forEach(sw => {
-                if (!sw.disabled) sw.checked = check;
-            });
-            document.getElementById('userRoleSelect').value = 'custom';
-        }
-
-        // ========================================================
-        // SAVE USER (ADD / EDIT)
-        // ========================================================
-        async function handleSaveUser(e) {
-            e.preventDefault();
-            const submitBtn = document.getElementById('saveUserSubmitBtn');
-            const alertBox = document.getElementById('modalAlert');
+        async function savePerson(ev) {
+            ev.preventDefault();
+            const alertBox = document.getElementById('formAlert');
+            const fail = msg => { alertBox.textContent = msg; alertBox.classList.remove('d-none'); };
             alertBox.classList.add('d-none');
 
-            const userId = document.getElementById('userIdInput').value.trim();
-            const name = document.getElementById('userNameInput').value.trim();
-            const email = document.getElementById('userEmailInput').value.trim().toLowerCase();
-            const role = document.getElementById('userRoleSelect').value;
-            const status = document.getElementById('userStatusSelect').value;
+            const before = editingEmail ? team.find(p => p.email === editingEmail) : null;
+            const owner = before && isOwner(before);
+            const name = document.getElementById('nameInput').value.trim().replace(/\s+/g, ' ');
+            const email = owner ? OWNER_EMAIL : document.getElementById('emailInput').value.trim().toLowerCase();
+            const phone = digits(document.getElementById('phoneInput').value);
+            const same = document.getElementById('sameWhatsApp').checked;
+            const whatsapp = same ? phone : digits(document.getElementById('whatsAppInput').value);
 
-            const phone = document.getElementById('userPhoneInput').value.trim();
-            const isSameWhatsApp = document.getElementById('userSameWhatsAppCheck').checked;
-            const whatsapp = isSameWhatsApp ? phone : document.getElementById('userWhatsAppInput').value.trim();
+            if (!name) return fail('Please enter the person’s name.');
+            if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return fail('Please enter a valid email address.');
+            if (!owner && email === OWNER_EMAIL) return fail('That is the owner account, which is already listed.');
+            if (team.some(p => p.email === email && p.email !== editingEmail)) return fail('Someone with this email is already listed.');
+            if (phone && !/^[6-9]\d{9}$/.test(phone)) return fail('Mobile number must be 10 digits, starting with 6, 7, 8 or 9.');
+            if (!same && whatsapp && !/^[6-9]\d{9}$/.test(whatsapp)) return fail('WhatsApp number must be 10 digits, starting with 6, 7, 8 or 9.');
 
-            if (!name || !email) {
-                alertBox.textContent = "Please fill in all mandatory fields.";
-                alertBox.classList.remove('d-none');
-                return;
-            }
+            const role = owner ? 'super_admin' : document.getElementById('roleSelect').value;
+            const status = owner ? 'active' : document.getElementById('statusSelect').value;
+            const permissions = Object.fromEntries(MODULES.map(m => [m.key, owner || document.getElementById('perm_' + m.key).checked]));
+            const now = new Date().toISOString();
+            const after = {
+                email, name, role, status, permissions, phone, whatsapp, isSameWhatsApp: same,
+                createdAt: (before && before.createdAt) || now, updatedAt: now
+            };
 
-            // Check duplicate email
-            const existingUser = currentUsers.find(u => u.email.toLowerCase() === email && u.id !== userId);
-            if (existingUser) {
-                alertBox.textContent = `A user with email "${email}" already exists. Please use a distinct email address.`;
-                alertBox.classList.remove('d-none');
-                return;
-            }
-
-            // Collect permissions
-            const permissions = {};
-            document.querySelectorAll('.perm-switch').forEach(sw => {
-                permissions[sw.value] = sw.checked;
-            });
-
-            // If super admin email, enforce all true
-            if (email === SUPER_ADMIN_EMAIL.toLowerCase()) {
-                Object.keys(ROLE_PRESET_MAP.super_admin.perms).forEach(k => {
-                    permissions[k] = true;
-                });
-            }
-
-            const originalBtnText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Saving to Cloud...';
-            submitBtn.disabled = true;
-
-            const usersBefore = JSON.parse(JSON.stringify(currentUsers));
+            const btn = document.getElementById('saveBtn');
+            const label = btn.textContent;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Saving…';
             try {
-                if (userId) {
-                    // Edit existing
-                    const idx = currentUsers.findIndex(u => u.id === userId);
-                    if (idx !== -1) {
-                        currentUsers[idx].name = name;
-                        currentUsers[idx].phone = phone;
-                        currentUsers[idx].whatsapp = whatsapp;
-                        currentUsers[idx].isSameWhatsApp = isSameWhatsApp;
-                        if (currentUsers[idx].email.toLowerCase() !== SUPER_ADMIN_EMAIL.toLowerCase()) {
-                            currentUsers[idx].email = email;
-                            currentUsers[idx].role = role;
-                            currentUsers[idx].roleLabel = (ROLE_PRESET_MAP[role] && ROLE_PRESET_MAP[role].label) || role;
-                            currentUsers[idx].status = status;
-                            currentUsers[idx].permissions = permissions;
-                        }
-                        currentUsers[idx].updatedAt = new Date().toISOString();
-                    }
+                const batch = dbFirestore.batch();
+                const ref = dbFirestore.collection('staff').doc(email);
+                if (before && before.email !== email) {
+                    // A different Google account: start fresh, without the old sign-in time.
+                    batch.delete(dbFirestore.collection('staff').doc(before.email));
+                    batch.set(ref, after);
                 } else {
-                    // Create new
-                    const newId = 'usr_' + Date.now();
-                    const newUser = {
-                        id: newId,
-                        email: email,
-                        name: name,
-                        phone: phone,
-                        whatsapp: whatsapp,
-                        isSameWhatsApp: isSameWhatsApp,
-                        role: role,
-                        roleLabel: (ROLE_PRESET_MAP[role] && ROLE_PRESET_MAP[role].label) || role,
-                        status: status,
-                        isPermanent: false,
-                        createdAt: new Date().toISOString(),
-                        permissions: permissions
-                    };
-                    currentUsers.push(newUser);
+                    batch.set(ref, after, { merge: true });
                 }
-
-                await syncUsersToCloud();
-                renderUsersTable();
-                userModalInstance.hide();
-
+                const detail = describeChanges(before, after);
+                auditEntry(batch, before ? 'Changed' : 'Added', `${name} (${email})`, detail || 'no changes');
+                await batch.commit();
+                await rebuildDirectory();
+                personModal.hide();
+                showToast(before ? `${name} updated.` : `${name} added. They can now sign in with Google.`);
+                await loadTeam();
             } catch (err) {
-                console.error("Save User Error:", err);
-                currentUsers = usersBefore;
-                alertBox.textContent = "User not saved: " + (err.code || err.message);
-                alertBox.classList.remove('d-none');
+                console.error('Save failed:', err);
+                fail('Not saved: ' + (err.code === 'permission-denied' ? 'you are not allowed to make this change.' : (err.message || err.code)));
             } finally {
-                submitBtn.innerHTML = originalBtnText;
-                submitBtn.disabled = false;
+                btn.disabled = false;
+                btn.textContent = label;
             }
         }
 
-        // ========================================================
-        // TOGGLE STATUS & DELETE USER
-        // ========================================================
-        async function toggleUserStatus(userId) {
-            const user = currentUsers.find(u => u.id === userId);
-            if (!user) return;
-
-            if (user.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()) {
-                alert("Super Admin account status cannot be modified.");
-                return;
-            }
-
-            const newStatus = user.status === 'active' ? 'inactive' : 'active';
-            const confirmMsg = newStatus === 'inactive' ? 
-                `Are you sure you want to suspend access for ${user.name} (${user.email})? They will NOT be able to log into the Data Hub.` :
-                `Activate login access for ${user.name} (${user.email})?`;
-
-            if (confirm(confirmMsg)) {
-                const oldStatus = user.status;
-                user.status = newStatus;
-                user.updatedAt = new Date().toISOString();
-                try {
-                    await syncUsersToCloud();
-                } catch (err) {
-                    const current = currentUsers.find(u => u.id === userId);
-                    if (current) current.status = oldStatus;
-                    alert('Change not saved: ' + (err.code || err.message));
-                }
-                renderUsersTable();
+        // ---------- Suspend / remove ----------
+        async function toggleStatus(email) {
+            const p = team.find(x => x.email === email);
+            if (!p || isOwner(p)) return;
+            const suspend = p.status === 'active';
+            const ok = await confirmAction(suspend
+                ? { title: `Suspend ${p.name}?`, body: `${p.name} will not be able to sign in until you activate them again. Their quotes and records are kept.`, okLabel: 'Suspend', danger: true }
+                : { title: `Activate ${p.name}?`, body: `${p.name} will be able to sign in again with ${p.email}.`, okLabel: 'Activate', danger: false });
+            if (!ok) return;
+            try {
+                const batch = dbFirestore.batch();
+                batch.update(dbFirestore.collection('staff').doc(email), { status: suspend ? 'inactive' : 'active', updatedAt: new Date().toISOString() });
+                auditEntry(batch, suspend ? 'Suspended' : 'Activated', `${p.name} (${p.email})`, '');
+                await batch.commit();
+                await rebuildDirectory();
+                showToast(suspend ? `${p.name} suspended.` : `${p.name} activated.`);
+                await loadTeam();
+            } catch (err) {
+                showToast('Not saved: ' + (err.code || err.message), false);
             }
         }
 
-        async function deleteUser(userId) {
-            const user = currentUsers.find(u => u.id === userId);
-            if (!user) return;
-
-            if (user.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()) {
-                alert("Permanent Super Admin cannot be deleted.");
-                return;
-            }
-
-            if (confirm(`Permanently remove ${user.name} (${user.email}) from Solis User Management? They will be immediately blocked from all Data Hub access.`)) {
-                const usersBefore = currentUsers;
-                currentUsers = currentUsers.filter(u => u.id !== userId);
-                try {
-                    await syncUsersToCloud();
-                } catch (err) {
-                    currentUsers = usersBefore;
-                    alert('User not removed: ' + (err.code || err.message));
-                }
-                renderUsersTable();
+        async function removePerson(email) {
+            const p = team.find(x => x.email === email);
+            if (!p || isOwner(p)) return;
+            const ok = await confirmAction({
+                title: `Remove ${p.name}?`,
+                body: `${p.name} will lose access straight away and be taken off the team list. Quotes and leads they created are kept. To keep them listed but blocked, use Suspend instead.`,
+                okLabel: 'Remove', danger: true
+            });
+            if (!ok) return;
+            try {
+                const batch = dbFirestore.batch();
+                batch.delete(dbFirestore.collection('staff').doc(email));
+                auditEntry(batch, 'Removed', `${p.name} (${p.email})`, roleLabel(p));
+                await batch.commit();
+                await rebuildDirectory();
+                showToast(`${p.name} removed.`);
+                await loadTeam();
+            } catch (err) {
+                showToast('Not removed: ' + (err.code || err.message), false);
             }
         }
 
-        // ========================================================
-        // LOGOUT & ESCAPE UTILITY
-        // ========================================================
-        async function handleLogout() {
+        // ---------- Sign-in and start ----------
+        function clearLocalSession() {
             sessionStorage.clear();
-            localStorage.removeItem('solis_auth_token');
-            localStorage.removeItem('solis_login_time');
-            localStorage.removeItem('solis_user_email');
-            localStorage.removeItem('solis_user_role');
-            localStorage.removeItem('solis_admin_logged_in');
-            document.cookie = "solis_session_active=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
-            if (typeof authFirebase !== 'undefined') {
-                await authFirebase.signOut().catch(() => {});
-            }
+            ['solis_auth_token', 'solis_login_time', 'solis_user_email', 'solis_user_role', 'solis_admin_logged_in']
+                .forEach(k => localStorage.removeItem(k));
+            document.cookie = 'solis_session_active=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+        }
+
+        async function handleLogout() {
+            clearLocalSession();
+            if (typeof authFirebase !== 'undefined') await authFirebase.signOut().catch(() => {});
             window.location.href = '/Login/index.html?reason=logged_out';
         }
 
-        function escapeHtml(text) {
-            if (!text) return '';
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
+        function toLogin(reason) {
+            clearLocalSession();
+            window.location.href = '/Login/index.html?redirect=' + encodeURIComponent('/users/index.html') + (reason ? '&reason=' + reason : '');
         }
 
-        // Initialize on load
-        if (verifySuperAdminAuth()) {
-            solisAuthReady.then(async user => {
-                try {
-                    const access = await loadStaffAccess(user);
-                    if (access.email !== SUPER_ADMIN_EMAIL) throw new Error('not super admin');
-                    storeStaffSession(access);
-                    loadUsersFromCloud();
-                } catch (err) {
-                    await handleLogout();
-                }
-            });
+        // Same 4-hour session limit as the other admin pages.
+        function sessionStillValid() {
+            const browserActive = document.cookie.split(';').some(c => c.trim().startsWith('solis_session_active=true'));
+            const loginTime = parseInt(sessionStorage.getItem('solis_login_time') || localStorage.getItem('solis_login_time') || '0', 10);
+            const fresh = loginTime > 0 && (Date.now() - loginTime) <= 4 * 60 * 60 * 1000;
+            if (!browserActive || !fresh) { toLogin(browserActive ? 'expired' : ''); return false; }
+            return true;
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            personModal = new bootstrap.Modal(document.getElementById('personModal'));
+            confirmModal = new bootstrap.Modal(document.getElementById('confirmModal'));
+            toast = new bootstrap.Toast(document.getElementById('toast'), { delay: 4000 });
+            buildForm();
+            if (!sessionStillValid()) return;
+
+            solisAuthReady.then(async user => {
+                if (!user) return toLogin('');
+                let access;
+                try { access = await loadStaffAccess(user); } catch (err) { return toLogin(''); }
+                if (access.email !== OWNER_EMAIL) {
+                    const overlay = document.getElementById('unauthorizedOverlay');
+                    overlay.classList.remove('d-none');
+                    overlay.classList.add('d-flex');
+                    return;
+                }
+                storeStaffSession(access);
+                const displayName = user.displayName || access.name;
+                document.getElementById('navUserName').textContent = displayName;
+                document.getElementById('navUserInitials').textContent = initials(displayName);
+                loadTeam();
+            });
+        });
     </script>
 </body>
 </html>

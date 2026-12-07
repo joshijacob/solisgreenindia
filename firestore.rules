@@ -62,6 +62,23 @@ service cloud.firestore {
     match /staff/{email} {
       allow get: if isSuper() || (verified() && request.auth.token.email == email);
       allow list, write: if isSuper();
+      // Each active person may stamp their own last sign-in time, and nothing else.
+      allow update: if verified() && request.auth.token.email == email
+        && resource.data.status == 'active'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLogin'])
+        && request.resource.data.lastLogin == request.time;
+    }
+    // Activity log of access changes. Entries can be added but never edited or removed.
+    match /staff_audit/{entryId} {
+      allow read: if isSuper();
+      allow create: if isSuper()
+        && request.resource.data.keys().hasOnly(['at', 'by', 'action', 'target', 'detail'])
+        && request.resource.data.keys().hasAll(['at', 'by', 'action', 'target'])
+        && request.resource.data.at == request.time
+        && request.resource.data.by == request.auth.token.email
+        && text(request.resource.data, 'action', 40)
+        && text(request.resource.data, 'target', 200)
+        && text(request.resource.data, 'detail', 1000);
     }
     match /solis/userManagement {
       allow read, write: if isSuper();
