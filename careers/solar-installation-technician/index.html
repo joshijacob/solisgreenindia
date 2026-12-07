@@ -260,14 +260,14 @@
 <script type="module">
 import { db, storage } from "/careers/js/firebase-config.js";
 import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+import { ref, uploadBytes } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
 const fileInput = document.getElementById('resumeFile');
 const uploadText = document.getElementById('uploadText');
 
 fileInput.addEventListener('change', function() {
     if(this.files && this.files.length > 0) {
-        uploadText.innerHTML = '<i class="fas fa-file-check"></i> ' + this.files[0].name;
+        uploadText.textContent = this.files[0].name;
     }
 });
 
@@ -286,10 +286,21 @@ document.getElementById('applicationForm').addEventListener('submit', async (e) 
         const file = fileInput.files[0];
         const timestamp = Date.now();
         const safeName = file.name.replace(/[^a-zA-Z0-9.]/g, '_');
-        const storageRef = ref(storage, `resumes/${timestamp}_${safeName}`);
+        const ext = safeName.split('.').pop().toLowerCase();
+        const contentType = {
+            pdf: 'application/pdf',
+            doc: 'application/msword',
+            docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        }[ext];
+        if (!contentType || file.size >= 10 * 1024 * 1024) {
+            statusDiv.style.color = "red";
+            statusDiv.innerText = "Please upload a PDF, DOC or DOCX file smaller than 10 MB.";
+            return;
+        }
+        const resumePath = `resumes/${timestamp}_${crypto.randomUUID()}_${safeName.slice(-100)}`;
+        const storageRef = ref(storage, resumePath);
         
-        await uploadBytes(storageRef, file);
-        const resumeUrl = await getDownloadURL(storageRef);
+        await uploadBytes(storageRef, file, { contentType });
         
         submitBtn.innerText = "Saving Application...";
         
@@ -301,7 +312,7 @@ document.getElementById('applicationForm').addEventListener('submit', async (e) 
             experience: document.getElementById('experienceLevel').value,
             message: document.getElementById('message').value,
             positionAppliedFor: document.getElementById('jobTitleApplied').value,
-            resumeUrl: resumeUrl,
+            resumePath: resumePath,
             status: "Applied",
             createdAt: serverTimestamp()
         };

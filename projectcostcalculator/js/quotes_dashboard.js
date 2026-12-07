@@ -43,6 +43,12 @@ window.getSalesExecutiveDisplayName = getSalesExecutiveDisplayName;
 
 let quotesCache = [];
 
+function escQ(value) {
+    return String(value === undefined || value === null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     // Wait a brief moment to ensure Firebase is initialized
     setTimeout(() => {
@@ -71,7 +77,14 @@ async function loadQuotes() {
     `;
 
     try {
-        const snapshot = await dbFirestore.collection('solis-quotes').orderBy('createdAt', 'desc').get();
+        const signedIn = await solisAuthReady;
+        const access = await loadStaffAccess(signedIn);
+        const seesAll = access.role === 'admin' || access.role === 'super_admin';
+        const quotes = dbFirestore.collection('solis-quotes');
+        // Sales staff may only read their own quotes, so ask only for those and sort here.
+        const snapshot = await (seesAll ? quotes.orderBy('createdAt', 'desc') : quotes.where('createdByEmail', '==', access.email)).get();
+        const millis = d => { const c = d.data().createdAt; return c && c.toMillis ? c.toMillis() : (Date.parse(c) || Date.now()); };
+        const quoteDocs = snapshot.docs.slice().sort((a, b) => millis(b) - millis(a));
         quotesCache = [];
         
         if (snapshot.empty) {
@@ -85,14 +98,13 @@ async function loadQuotes() {
             return;
         }
 
-        const userRole = (sessionStorage.getItem('solis_user_role') || localStorage.getItem('solis_user_role') || '').toLowerCase();
-        const userEmail = (sessionStorage.getItem('solis_user_email') || localStorage.getItem('solis_user_email') || '').toLowerCase();
-        const isAdmin = (userRole === 'admin' || userRole === 'super_admin' || userEmail === 'solisgreenenergysolutions@gmail.com');
+        const isAdmin = seesAll;
+        const userEmail = access.email;
 
         let html = '';
         let visibleCount = 0;
 
-        snapshot.forEach(doc => {
+        quoteDocs.forEach(doc => {
             const data = doc.data();
             
             // If the user is a sales executive, skip quotes that don't belong to them
@@ -133,17 +145,17 @@ async function loadQuotes() {
 
             const revBadgeHtml = isRevZero
                 ? `<span class="badge bg-secondary-subtle text-secondary border font-mono">Rev-00</span>`
-                : `<span class="badge bg-success-subtle text-success border border-success-subtle fw-bold font-mono">${revLabel}</span>`;
+                : `<span class="badge bg-success-subtle text-success border border-success-subtle fw-bold font-mono">${escQ(revLabel)}</span>`;
 
             html += `
                 <tr>
                     <td class="ps-4 text-muted small">${dateStr}</td>
                     <td class="fw-bold">
-                        ${customerName}
-                        ${data.parameters?.ksebConsumerNo ? `<div class="text-muted font-mono" style="font-size: 0.68rem;" title="KSEB Consumer No"><i class="fa-solid fa-bolt text-warning me-1"></i>${data.parameters.ksebConsumerNo}</div>` : ''}
+                        ${escQ(customerName)}
+                        ${data.parameters?.ksebConsumerNo ? `<div class="text-muted font-mono" style="font-size: 0.68rem;" title="KSEB Consumer No"><i class="fa-solid fa-bolt text-warning me-1"></i>${escQ(data.parameters.ksebConsumerNo)}</div>` : ''}
                     </td>
-                    <td>${contact}</td>
-                    <td><span class="badge bg-primary">${capacity}</span></td>
+                    <td>${escQ(contact)}</td>
+                    <td><span class="badge bg-primary">${escQ(capacity)}</span></td>
                     <td class="text-center">
                         ${revBadgeHtml}
                         ${data.parentQuoteId ? `<div class="text-muted font-mono" style="font-size: 0.65rem;" title="Child of earlier quote"><i class="fa-solid fa-code-branch me-1"></i>Chld</div>` : ''}
@@ -151,7 +163,7 @@ async function loadQuotes() {
                     <td class="small fw-semibold text-dark">
                         <div class="d-flex align-items-center gap-1">
                             <i class="fa-solid fa-user-tie text-primary opacity-75"></i>
-                            <span>${execName}</span>
+                            <span>${escQ(execName)}</span>
                         </div>
                     </td>
                     <td class="text-end fw-bold text-success">${total}</td>
@@ -248,9 +260,9 @@ function viewQuote(id) {
     modalBody.innerHTML = `
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center bg-light p-3 rounded border mb-3 gap-2">
             <div>
-                <span class="badge ${isRevZero ? 'bg-secondary' : 'bg-success'} fs-6 font-mono me-2">${revLabel}</span>
+                <span class="badge ${isRevZero ? 'bg-secondary' : 'bg-success'} fs-6 font-mono me-2">${escQ(revLabel)}</span>
                 <span class="text-muted small">Generated on ${dateStr}</span>
-                ${quote.parentQuoteId ? `<div class="small text-muted mt-1"><i class="fa-solid fa-code-branch text-primary me-1"></i> Revision of earlier quote (Doc: ${quote.parentQuoteId})</div>` : ''}
+                ${quote.parentQuoteId ? `<div class="small text-muted mt-1"><i class="fa-solid fa-code-branch text-primary me-1"></i> Revision of earlier quote (Doc: ${escQ(quote.parentQuoteId)})</div>` : ''}
             </div>
             <div class="d-flex align-items-center gap-2">
                 <button type="button" class="btn btn-sm btn-success rounded-pill fw-bold px-3 shadow-sm" onclick="bootstrap.Modal.getInstance(document.getElementById('quoteDetailsModal')).hide(); reviseQuote('${quote.id}');">
@@ -266,22 +278,22 @@ function viewQuote(id) {
             <div class="col-md-6">
                 <h6 class="text-muted fw-bold small text-uppercase mb-1">Customer & Representative</h6>
                 <div class="p-3 bg-light rounded">
-                    <strong>Sales Executive:</strong> <span class="fw-bold text-primary"><i class="fa-solid fa-user-tie me-1"></i>${getSalesExecutiveDisplayName(quote)}</span><br>
-                    <strong>Name:</strong> ${p.customerName || 'N/A'}<br>
-                    <strong>Contact:</strong> ${p.contactNumber || 'N/A'}<br>
-                    <strong>District:</strong> ${p.district || 'N/A'}<br>
-                    ${p.ksebConsumerNo ? `<strong>KSEB Consumer No:</strong> <span class="font-mono fw-bold text-dark">${p.ksebConsumerNo}</span><br>` : ''}
-                    ${p.ksebFeasibilityStatus && p.ksebFeasibilityStatus !== 'Not Checked' ? `<strong>KSEB Feasibility:</strong> <span class="badge ${p.ksebFeasibilityStatus === 'Approved' ? 'bg-success' : (p.ksebFeasibilityStatus === 'Transformer Overloaded' ? 'bg-danger' : 'bg-secondary')}">${p.ksebFeasibilityStatus}</span> ${p.dtrBalanceCap ? `(${p.dtrBalanceCap} kW balance)` : ''}<br>` : ''}
-                    <strong>Notes:</strong> ${p.specialNotes || 'None'}
+                    <strong>Sales Executive:</strong> <span class="fw-bold text-primary"><i class="fa-solid fa-user-tie me-1"></i>${escQ(getSalesExecutiveDisplayName(quote))}</span><br>
+                    <strong>Name:</strong> ${escQ(p.customerName || 'N/A')}<br>
+                    <strong>Contact:</strong> ${escQ(p.contactNumber || 'N/A')}<br>
+                    <strong>District:</strong> ${escQ(p.district || 'N/A')}<br>
+                    ${p.ksebConsumerNo ? `<strong>KSEB Consumer No:</strong> <span class="font-mono fw-bold text-dark">${escQ(p.ksebConsumerNo)}</span><br>` : ''}
+                    ${p.ksebFeasibilityStatus && p.ksebFeasibilityStatus !== 'Not Checked' ? `<strong>KSEB Feasibility:</strong> <span class="badge ${p.ksebFeasibilityStatus === 'Approved' ? 'bg-success' : (p.ksebFeasibilityStatus === 'Transformer Overloaded' ? 'bg-danger' : 'bg-secondary')}">${escQ(p.ksebFeasibilityStatus)}</span> ${p.dtrBalanceCap ? `(${p.dtrBalanceCap} kW balance)` : ''}<br>` : ''}
+                    <strong>Notes:</strong> ${escQ(p.specialNotes || 'None')}
                 </div>
             </div>
             <div class="col-md-6">
                 <h6 class="text-muted fw-bold small text-uppercase mb-1">Project Details</h6>
                 <div class="p-3 bg-light rounded">
-                    <strong>Capacity:</strong> ${p.capacity || 'N/A'}<br>
-                    <strong>Roof Type:</strong> ${p.roofType || 'N/A'}<br>
-                    <strong>Phase:</strong> ${p.phase || 'N/A'}<br>
-                    <strong>Net Meter Scope:</strong> ${p.netMeterScope || 'N/A'}
+                    <strong>Capacity:</strong> ${escQ(p.capacity || 'N/A')}<br>
+                    <strong>Roof Type:</strong> ${escQ(p.roofType || 'N/A')}<br>
+                    <strong>Phase:</strong> ${escQ(p.phase || 'N/A')}<br>
+                    <strong>Net Meter Scope:</strong> ${escQ(p.netMeterScope || 'N/A')}
                 </div>
             </div>
             <div class="col-12 mt-4">
@@ -319,9 +331,9 @@ function viewQuote(id) {
                         <tbody>
                             ${quote.detailedBOM.map(item => `
                             <tr>
-                                <td>${item.name}</td>
-                                <td class="text-center"><span class="badge bg-secondary">${item.category}</span></td>
-                                <td class="text-center">${item.qty}</td>
+                                <td>${escQ(item.name)}</td>
+                                <td class="text-center"><span class="badge bg-secondary">${escQ(item.category)}</span></td>
+                                <td class="text-center">${escQ(item.qty)}</td>
                                 <td class="text-end">${fmt(item.base)}</td>
                             </tr>
                             `).join('')}

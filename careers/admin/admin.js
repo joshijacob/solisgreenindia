@@ -1,12 +1,22 @@
-import { db, auth } from "../js/firebase-config.js";
+import { db, auth, storage } from "../js/firebase-config.js";
 import { 
-    signInAnonymously,
-    onAuthStateChanged, 
+    signInWithCustomToken,
+    setPersistence,
+    browserSessionPersistence,
     signOut 
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { 
     collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp 
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+import { ref, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+// Applicant details come from a public form, so always escape them before showing.
+function esc(value) {
+    return String(value === undefined || value === null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 
 // DOM Elements
 const dashTabs = document.querySelectorAll('.dash-tab');
@@ -26,15 +36,12 @@ let currentJobs = [];
 let currentApplicants = [];
 
 // ==========================================
-// Central Authentication & Silent Firebase Sync
+// Access comes from the central login at /Login/
 // ==========================================
-function initAdminAuth() {
-    const isAuth = sessionStorage.getItem('solis_auth_token') === 'true' || localStorage.getItem('solis_auth_token') === 'true';
-    if (!isAuth) {
-        const redirect = encodeURIComponent(window.location.pathname + window.location.search);
-        window.location.href = '/Login/index.html?redirect=' + redirect;
-        return;
-    }
+async function initAdminAuth() {
+    // auth.js (loaded by the page) sends anyone not signed in to /Login/
+    const user = await solisAuthReady;
+    if (!user || sessionStorage.getItem('solis_auth_token') !== 'true') return;
 
     // Set user email in navbar badge if present
     const emailBadge = document.getElementById('userEmailBadge');
@@ -43,19 +50,35 @@ function initAdminAuth() {
         emailBadge.textContent = email;
     }
 
-    // Silent anonymous auth in Firebase to satisfy Firestore rules
-    onAuthStateChanged(auth, (user) => {
-        if (!user) {
-            signInAnonymously(auth).catch(err => {
-                console.debug('Silent anonymous auth status:', err.message);
-            });
-        }
-    });
-
-    // Load Dashboard Data Immediately
+    try {
+        const resp = await fetch('/api/careers-token', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + await user.getIdToken() }
+        });
+        if (!resp.ok) throw Object.assign(new Error('careers access'), { status: resp.status });
+        const { token } = await resp.json();
+        await setPersistence(auth, browserSessionPersistence);
+        await signInWithCustomToken(auth, token);
+    } catch (err) {
+        console.error('Careers access failed:', err.status || err.code || err.message);
+        const message = err.status === 401 ? 'Your sign-in could not be confirmed. Please sign out and sign in again.'
+            : err.status === 403 ? 'You do not have permission to open Careers. Please contact the Super Admin.'
+            : err.status === 503 ? 'Careers access is not set up on the server yet.'
+            : 'Could not open Careers. Please check your connection and reload.';
+        document.getElementById('jobsTableBody').innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">${message}</td></tr>`;
+        document.getElementById('applicantsTableBody').innerHTML = `<tr><td colspan="6" class="text-center py-4 text-danger">${message}</td></tr>`;
+        return;
+    }
     loadJobs();
     loadApplicants();
 }
+
+// Sign out of careers as well when leaving through the Sign Out button.
+const pageLogout = window.handleLogout;
+window.handleLogout = async () => {
+    await signOut(auth).catch(() => {});
+    if (typeof pageLogout === 'function') pageLogout();
+};
 
 // ==========================================
 // Tab Navigation
@@ -120,11 +143,11 @@ async function loadJobs() {
                 html += `
                     <tr>
                         <td>
-                            <strong>${data.title}</strong>
-                            <br><small class="text-muted font-mono" style="font-size:0.75rem;">/careers/${data.slug}/</small>
+                            <strong>${esc(data.title)}</strong>
+                            <br><small class="text-muted font-mono" style="font-size:0.75rem;">/careers/${esc(data.slug)}/</small>
                         </td>
-                        <td>${data.department || '-'}</td>
-                        <td>${data.location || 'Kerala'}</td>
+                        <td>${esc(data.department || '-')}</td>
+                        <td>${esc(data.location || 'Kerala')}</td>
                         <td>${statusBadge}</td>
                         <td class="text-center text-nowrap">
                             <button class="action-btn edit-job" data-id="${data.id}" title="Edit Job Posting"><i class="fas fa-edit text-primary"></i></button>
@@ -261,6 +284,10 @@ async function loadApplicants() {
     }
 }
 
+function isFirebaseFile(url) {
+    return typeof url === 'string' && url.startsWith('https://firebasestorage.googleapis.com/');
+}
+
 function renderApplicantsTable() {
     const search = (document.getElementById('searchApplicant').value || '').toLowerCase();
     const filter = document.getElementById('filterStatus').value;
@@ -278,19 +305,19 @@ function renderApplicantsTable() {
     } else {
         filtered.forEach(a => {
             const dateStr = a.createdAt ? new Date(a.createdAt.toMillis ? a.createdAt.toMillis() : a.createdAt).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) : 'N/A';
-            const statusClass = 'status-' + (a.status ? a.status.toLowerCase() : 'applied');
+            const statusClass = 'status-' + (a.status ? esc(String(a.status).toLowerCase()) : 'applied');
             
             html += `
                 <tr>
                     <td>
-                        <strong class="text-dark">${a.fullName || 'Candidate'}</strong><br>
+                        <strong class="text-dark">${esc(a.fullName || 'Candidate')}</strong><br>
                         <small class="text-muted">
-                            <a href="mailto:${a.email || ''}" class="text-decoration-none">${a.email || '-'}</a> | 
-                            <a href="tel:${a.mobile || ''}" class="text-decoration-none text-muted">${a.mobile || '-'}</a>
+                            <a href="mailto:${esc(a.email)}" class="text-decoration-none">${esc(a.email || '-')}</a> | 
+                            <a href="tel:${esc(a.mobile)}" class="text-decoration-none text-muted">${esc(a.mobile || '-')}</a>
                         </small>
                     </td>
-                    <td><span class="badge bg-light text-dark border">${a.positionAppliedFor || 'General Application'}</span></td>
-                    <td>${a.experience || '-'}</td>
+                    <td><span class="badge bg-light text-dark border">${esc(a.positionAppliedFor || 'General Application')}</span></td>
+                    <td>${esc(a.experience || '-')}</td>
                     <td class="small text-muted">${dateStr}</td>
                     <td>
                         <select class="status-select ${statusClass}" data-id="${a.id}">
@@ -302,7 +329,7 @@ function renderApplicantsTable() {
                         </select>
                     </td>
                     <td>
-                        ${a.resumeUrl ? `<a href="${a.resumeUrl}" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1" style="font-size:0.75rem;"><i class="fa-solid fa-file-pdf me-1"></i> View Resume</a>` : '<span class="text-muted small">No Resume</span>'}
+                        ${a.resumePath || isFirebaseFile(a.resumeUrl) ? `<button type="button" data-id="${esc(a.id)}" class="view-resume btn btn-sm btn-outline-primary rounded-pill px-3 py-1" style="font-size:0.75rem;"><i class="fa-solid fa-file-pdf me-1"></i> View Resume</button>` : '<span class="text-muted small">No Resume</span>'}
                     </td>
                 </tr>
             `;
@@ -310,6 +337,22 @@ function renderApplicantsTable() {
     }
     document.getElementById('applicantsTableBody').innerHTML = html;
     
+    document.querySelectorAll('.view-resume').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const a = currentApplicants.find(x => x.id === btn.dataset.id);
+            if (!a) return;
+            const tab = window.open('', '_blank');
+            if (tab) tab.opener = null;
+            try {
+                const url = a.resumePath ? await getDownloadURL(ref(storage, a.resumePath)) : a.resumeUrl;
+                if (tab) tab.location.href = url; else window.location.href = url;
+            } catch (err) {
+                if (tab) tab.close();
+                alert('Could not open the resume: ' + (err.code || err.message));
+            }
+        });
+    });
+
     // Status update listeners
     document.querySelectorAll('.status-select').forEach(select => {
         select.addEventListener('change', async (e) => {

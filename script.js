@@ -336,8 +336,7 @@ function initializeForms() {
         let firestoreOk = false;
         if (typeof saveLeadToFirestore === 'function') {
           try {
-            await saveLeadToFirestore(data);
-            firestoreOk = true;
+            firestoreOk = await saveLeadToFirestore(data);
           } catch(err) {
             console.warn('Firestore direct save notice:', err);
           }
@@ -1596,96 +1595,65 @@ document.addEventListener('DOMContentLoaded', function() {
 
   const FB_FIRESTORE_URL = 'https://firestore.googleapis.com/v1/projects/studio-5037599641-c95bb/databases/(default)/documents/solis/analytics/events?key=AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ';
   const FB_FORMS_URL = 'https://firestore.googleapis.com/v1/projects/studio-5037599641-c95bb/databases/(default)/documents/solis/forms/submissions?key=AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ';
-  const FB_ALERT_CONFIG_URL = 'https://firestore.googleapis.com/v1/projects/studio-5037599641-c95bb/databases/(default)/documents/solis/alert_config?key=AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ';
 
-  // Lead Alert Dispatcher: Instant Telegram Bot Alert for Calls, WhatsApp, Forms
-  function dispatchLeadTelegramAlert(leadData) {
+  // Remove the Telegram token that earlier versions cached in visitors' browsers
+  try {
+    const oldCfg = JSON.parse(localStorage.getItem('solis_alert_config') || 'null');
+    if (oldCfg && (oldCfg.telegramToken || oldCfg.telegramChatId)) {
+      delete oldCfg.telegramToken;
+      delete oldCfg.telegramChatId;
+      localStorage.setItem('solis_alert_config', JSON.stringify(oldCfg));
+    }
+  } catch(e) {}
+
+  // Lead alerts are emailed by the server (/api/lead-alert), which holds the mail password
+  function dispatchLeadAlert(leadData) {
     try {
-      const cachedCfg = localStorage.getItem('solis_alert_config');
-      let alertCfg = cachedCfg ? JSON.parse(cachedCfg) : null;
-
-      const sendTelegram = (cfg) => {
-        if (!cfg || !cfg.telegramToken || !cfg.telegramChatId || cfg.telegramEnabled === false) return;
-        const msgText = 
-          `🚨 <b>NEW HOT SOLAR LEAD!</b>\n` +
-          `━━━━━━━━━━━━━━━━━━━\n` +
-          `🎯 <b>Action:</b> ${leadData.action}\n` +
-          `📍 <b>Location:</b> ${leadData.location}\n` +
-          `📄 <b>Page:</b> ${leadData.title}\n` +
-          `📢 <b>Source:</b> ${leadData.source} ${leadData.campaign && leadData.campaign !== 'Organic / Direct' ? ' (' + leadData.campaign + ')' : ''}\n` +
-          (leadData.term ? `🔍 <b>Keyword:</b> ${leadData.term}\n` : '') +
-          `ℹ️ <b>Detail:</b> ${leadData.details}\n` +
-          `📱 <b>Device:</b> ${leadData.device}\n` +
-          `⏰ <b>Time:</b> ${new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}\n` +
-          `🌐 <b>URL:</b> https://www.solisgreenindia.in${leadData.url}`;
-
-        fetch(`https://api.telegram.org/bot${cfg.telegramToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: cfg.telegramChatId,
-            text: msgText,
-            parse_mode: 'HTML'
-          }),
-          keepalive: true
-        }).catch(() => {});
-      };
-
-      if (alertCfg && alertCfg.telegramToken) {
-        sendTelegram(alertCfg);
-      } else {
-        // Query Firestore for configured bot token
-        fetch(FB_ALERT_CONFIG_URL)
-          .then(r => r.json())
-          .then(res => {
-            if (res && res.fields) {
-              const cfg = {
-                telegramToken: res.fields.telegramToken ? res.fields.telegramToken.stringValue : '',
-                telegramChatId: res.fields.telegramChatId ? res.fields.telegramChatId.stringValue : '',
-                telegramEnabled: res.fields.telegramEnabled ? res.fields.telegramEnabled.booleanValue : true
-              };
-              localStorage.setItem('solis_alert_config', JSON.stringify(cfg));
-              sendTelegram(cfg);
-            }
-          })
-          .catch(() => {});
-      }
+      fetch('/api/lead-alert', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(leadData),
+        keepalive: true
+      }).catch(() => {});
     } catch(e) {}
   }
 
-  
+  // Keep text within the limits set in firestore.rules
+  function clip(value, max) {
+    return String(value === undefined || value === null ? '' : value).slice(0, max);
+  }
+
   // Direct Cloud Backend Lead Collection Handler
   window.saveLeadToFirestore = async function(data) {
     try {
       const timestampIso = new Date().toISOString();
       const doc = {
         fields: {
-          name: { stringValue: data.name || 'Website Visitor' },
-          phone: { stringValue: data.phone || '' },
-          consumerNumber: { stringValue: data.consumerNumber || '' },
-          email: { stringValue: data.email || '' },
-          service: { stringValue: data.service || 'Solar Installation' },
-          location: { stringValue: data.location || detectLocationFromPage() || 'Kerala' },
-          message: { stringValue: data.message || '' },
-          page: { stringValue: data.page || window.location.pathname },
-          device: { stringValue: data.device || (typeof getDeviceType === 'function' ? getDeviceType() : 'Desktop') },
+          name: { stringValue: clip(data.name || 'Website Visitor', 120) },
+          phone: { stringValue: clip(data.phone || '', 30) },
+          consumerNumber: { stringValue: clip(data.consumerNumber || '', 40) },
+          email: { stringValue: clip(data.email || '', 160) },
+          service: { stringValue: clip(data.service || 'Solar Installation', 120) },
+          location: { stringValue: clip(data.location || detectLocationFromPage() || 'Kerala', 160) },
+          message: { stringValue: clip(data.message || '', 3000) },
+          page: { stringValue: clip(data.page || window.location.pathname, 300) },
+          device: { stringValue: clip(data.device || (typeof getDeviceType === 'function' ? getDeviceType() : 'Desktop'), 40) },
           status: { stringValue: 'New' },
-          source: { stringValue: data.source || 'Website Form' },
+          source: { stringValue: clip(data.source || 'Website Form', 60) },
           createdAt: { stringValue: timestampIso }
         }
       };
-      fetch(FB_FORMS_URL, {
+      const resp = await fetch(FB_FORMS_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(doc),
         keepalive: true
-      }).then(() => {
-        console.log('✅ Lead saved to backend collection: solis/forms/submissions');
-      }).catch(err => {
-        console.debug('Firestore backend save notice:', err);
       });
+      if (!resp.ok) throw new Error('Lead not saved: HTTP ' + resp.status);
+      return true;
     } catch (e) {
       console.warn('Backend save error:', e);
+      return false;
     }
   };
 
@@ -1736,22 +1704,22 @@ document.addEventListener('DOMContentLoaded', function() {
       // 2. Stream to Firebase Firestore Cloud Database
       const firestoreDoc = {
         fields: {
-          type: { stringValue: type },
-          title: { stringValue: cleanTitle },
-          url: { stringValue: pageUrl },
-          device: { stringValue: device },
-          source: { stringValue: source },
-          campaign: { stringValue: campaign },
-          utm_source: { stringValue: campaignInfo.source || '' },
-          utm_medium: { stringValue: campaignInfo.medium || '' },
-          utm_term: { stringValue: campaignInfo.term || '' },
-          gclid: { stringValue: campaignInfo.gclid || '' },
-          location: { stringValue: location },
-          city: { stringValue: city },
-          region: { stringValue: region },
-          country: { stringValue: country },
-          details: { stringValue: details || '' },
-          vid: { stringValue: visitorId },
+          type: { stringValue: clip(type, 60) },
+          title: { stringValue: clip(cleanTitle, 300) },
+          url: { stringValue: clip(pageUrl, 300) },
+          device: { stringValue: clip(device, 40) },
+          source: { stringValue: clip(source, 160) },
+          campaign: { stringValue: clip(campaign, 200) },
+          utm_source: { stringValue: clip(campaignInfo.source || '', 200) },
+          utm_medium: { stringValue: clip(campaignInfo.medium || '', 200) },
+          utm_term: { stringValue: clip(campaignInfo.term || '', 200) },
+          gclid: { stringValue: clip(campaignInfo.gclid || '', 300) },
+          location: { stringValue: clip(location, 200) },
+          city: { stringValue: clip(city, 120) },
+          region: { stringValue: clip(region, 120) },
+          country: { stringValue: clip(country, 120) },
+          details: { stringValue: clip(details || '', 500) },
+          vid: { stringValue: clip(visitorId, 100) },
           createdAt: { stringValue: timestampIso }
         }
       };
@@ -1771,7 +1739,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (type === 'whatsapp_click') actionLabel = 'WhatsApp Chat Inquiry';
         if (type === 'form_submit') actionLabel = 'Quote Form Submitted';
 
-        dispatchLeadTelegramAlert({
+        dispatchLeadAlert({
+          type: type,
           action: actionLabel,
           title: cleanTitle,
           url: pageUrl,

@@ -1509,7 +1509,7 @@
     <!-- Leads Application Script -->
     <script>
         const FB_REST_URL = "https://firestore.googleapis.com/v1/projects/studio-5037599641-c95bb/databases/(default)/documents/solis/forms/submissions?key=AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ";
-        const FB_REST_USER_MGMT = "https://firestore.googleapis.com/v1/projects/studio-5037599641-c95bb/databases/(default)/documents/solis/userManagement?key=AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ";
+        const FB_REST_USER_MGMT = "https://firestore.googleapis.com/v1/projects/studio-5037599641-c95bb/databases/(default)/documents/solis/teamDirectory?key=AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ";
         const FB_REST_SETTINGS = "https://firestore.googleapis.com/v1/projects/studio-5037599641-c95bb/databases/(default)/documents/solis/settingsDropdowns?key=AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ";
 
         // Master Dynamic Dropdowns Configuration State
@@ -3066,8 +3066,8 @@
                         </td>
 
                         <!-- Col 2: Date -->
-                        <td class="text-nowrap small text-muted" title="${lead.createdAt}">
-                            ${formattedDate}
+                        <td class="text-nowrap small text-muted" title="${escapeHtml(lead.createdAt)}">
+                            ${escapeHtml(formattedDate)}
                         </td>
 
                         <!-- Col 3: Customer Name -->
@@ -3082,7 +3082,7 @@
                                 <div class="d-flex align-items-center gap-1">
                                     <span class="fw-semibold font-mono small">${escapeHtml(rawPhone) || '-'}</span>
                                     ${rawPhone ? `
-                                        <a href="tel:${rawPhone}" class="action-icon-btn btn-call ms-1" title="Direct Phone Call to ${safeName}">
+                                        <a href="tel:${cleanPhone}" class="action-icon-btn btn-call ms-1" title="Direct Phone Call to ${safeName}">
                                             <i class="fa-solid fa-phone"></i>
                                         </a>
                                         <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" class="action-icon-btn btn-wa" title="Open WhatsApp Chat (${escapeHtml(rawWhatsApp)})">
@@ -3141,7 +3141,7 @@
                                 <span class="kseb-badge font-mono" style="font-size: 0.72rem;" title="Click to copy KSEB Number">
                                     <i class="fa-solid fa-bolt text-warning"></i>
                                     <span>${ksebNo}</span>
-                                    <button class="copy-btn" onclick="copyToClipboard('${ksebNo}', this)" title="Copy Number">
+                                    <button class="copy-btn" onclick="copyToClipboard(this.dataset.copy, this)" data-copy="${ksebNo}" title="Copy Number">
                                         <i class="fa-regular fa-copy"></i>
                                     </button>
                                 </span>
@@ -3199,7 +3199,7 @@
                                         </a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item py-2" href="tel:${rawPhone}">
+                                        <a class="dropdown-item py-2" href="tel:${cleanPhone}">
                                             <i class="fa-solid fa-phone text-primary"></i>
                                             <span>Call Customer</span>
                                         </a>
@@ -3217,7 +3217,7 @@
 
                                     <li><hr class="dropdown-divider my-1"></li>
                                     <li>
-                                        <button type="button" class="dropdown-item py-2 text-danger" onclick="confirmDeleteLead('${lead.id}', '${safeName}')">
+                                        <button type="button" class="dropdown-item py-2 text-danger" onclick="confirmDeleteLead('${lead.id}')">
                                             <i class="fa-regular fa-trash-can text-danger"></i>
                                             <span class="fw-semibold">Delete Lead</span>
                                         </button>
@@ -3542,8 +3542,9 @@
             }
         }
 
-        function confirmDeleteLead(leadId, leadName) {
-            deleteLead(leadId, leadName);
+        function confirmDeleteLead(leadId) {
+            const lead = allLeads.find(l => l.id === leadId);
+            deleteLead(leadId, lead && lead.name);
         }
 
         function deleteLeadFromModal() {

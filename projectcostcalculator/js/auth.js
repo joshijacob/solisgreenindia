@@ -1,29 +1,6 @@
-// Valid users for the internal tool (Cryptographically Secured - No plaintext credentials)
-const VALID_USERS = [
-    { email: "solisgreenenergysolutions@gmail.com", role: "super_admin", name: "Solis Super Admin" },
-    { email: "joshijacob@gmail.com", role: "sales", name: "Joshi Jacob" },
-    { email: "sales2solisgreenenergy@gmail.com", role: "sales", name: "Kannan Deepu" }
-];
-
-const AUTH_SALT = "SolisGreen2026!SecureAuthSalt#";
-
-function generateSessionSignature(email, role, timestamp) {
-    if (!email || !role || !timestamp) return "";
-    const raw = `${email.toLowerCase().trim()}|${role.trim()}|${timestamp}|${AUTH_SALT}`;
-    let hash = 0;
-    for (let i = 0; i < raw.length; i++) {
-        hash = ((hash << 5) - hash) + raw.charCodeAt(i);
-        hash |= 0;
-    }
-    return Math.abs(hash).toString(36) + '_' + parseInt(timestamp, 10).toString(36);
-}
-
-function verifySessionSignature(email, role, timestamp, sig) {
-    if (!email || !role || !timestamp || !sig) return false;
-    return generateSessionSignature(email, role, timestamp) === sig;
-}
-window.generateSessionSignature = generateSessionSignature;
-window.verifySessionSignature = verifySessionSignature;
+// Staff names come from the team directory (solis_users_db). Access is decided by
+// Firebase Auth plus firestore.rules; the checks in this file only control navigation.
+const VALID_USERS = [];
 
 // Resolves a human-friendly Sales Executive Name from email or custom value
 function resolveSalesExecutiveName(email, fallbackName = '') {
@@ -68,7 +45,6 @@ function hasActiveBrowserSession() {
 function purgeAuthSession() {
     if (typeof sessionStorage !== 'undefined') {
         sessionStorage.removeItem('solis_auth_token');
-        sessionStorage.removeItem('solis_session_sig');
         sessionStorage.removeItem('solis_login_time');
         sessionStorage.removeItem('solis_user_email');
         sessionStorage.removeItem('solis_user_role');
@@ -90,8 +66,9 @@ function purgeAuthSession() {
         document.cookie = "solis_session_active=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
     }
     if (typeof authFirebase !== 'undefined' && authFirebase.signOut) {
-        authFirebase.signOut().catch(() => {});
+        return authFirebase.signOut().catch(() => {});
     }
+    return Promise.resolve();
 }
 window.purgeAuthSession = purgeAuthSession;
 
@@ -102,17 +79,8 @@ const rawLoginTime = (typeof sessionStorage !== 'undefined' && sessionStorage.ge
 const loginTimestamp = rawLoginTime ? parseInt(rawLoginTime, 10) : 0;
 const isWithin4Hours = (loginTimestamp > 0) && ((Date.now() - loginTimestamp) <= SOLIS_SESSION_TIMEOUT_MS);
 
-// Verify cryptographic session signature to prevent console tampering
-const sessionSig = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('solis_session_sig')) || 
-                   (typeof localStorage !== 'undefined' && localStorage.getItem('solis_session_sig'));
-const curEmailForSig = ((typeof sessionStorage !== 'undefined' && sessionStorage.getItem('solis_user_email')) || 
-                       (typeof localStorage !== 'undefined' && localStorage.getItem('solis_user_email')) || '').toLowerCase().trim();
-const curRoleForSig = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('solis_user_role')) || 
-                      (typeof localStorage !== 'undefined' && localStorage.getItem('solis_user_role')) || 'sales';
-const hasValidSignature = verifySessionSignature(curEmailForSig, curRoleForSig, loginTimestamp, sessionSig);
-
-// If browser was closed, session exceeded 4 hours, or session signature is counterfeit, purge immediately
-if (!browserSessionActive || !isWithin4Hours || ((sessionStorage.getItem('solis_auth_token') === 'true' || localStorage.getItem('solis_auth_token') === 'true') && !hasValidSignature)) {
+// If browser was closed, or the session exceeded 4 hours, purge immediately
+if (!browserSessionActive || !isWithin4Hours) {
     if ((typeof localStorage !== 'undefined' && localStorage.getItem('solis_auth_token')) || 
         (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('solis_auth_token'))) {
         purgeAuthSession();
@@ -185,7 +153,7 @@ if (!isAuthenticated && !isLoginPage) {
     // Redirect already logged-in users to index.html or Login hub
     window.location.href = '/projectcostcalculator/index.html';
 } else if (isAuthenticated) {
-    const path = window.location.pathname.toLowerCase();
+    const path = window.location.pathname.toLowerCase().replace(/\/?$/, '/');
     
     // Protect User Management module: Super Admin only
     if (path.includes('/users/') && !isSuperAdmin) {
@@ -235,76 +203,38 @@ if (!isAuthenticated && !isLoginPage) {
     }
 }
 
-async function attemptLogin(email, password) {
-    // 2. If not a local user, try actual Firebase Authentication
-    if (typeof authFirebase === 'undefined') {
-        throw new Error("Firebase is not initialized. Please check your internet connection.");
-    }
-    
-    try {
-        // Try to sign in
-        const userCredential = await authFirebase.signInWithEmailAndPassword(email, password);
-        const user = userCredential.user;
-        
-        document.cookie = "solis_session_active=true; path=/; SameSite=Lax";
-        const loginNow = Date.now().toString();
-        const role = (user.email.toLowerCase() === "solisgreenenergysolutions@gmail.com") ? 'super_admin' : 'sales';
-        const sessionSig = generateSessionSignature(user.email, role, loginNow);
-        sessionStorage.setItem('solis_auth_token', 'true');
-        sessionStorage.setItem('solis_session_sig', sessionSig);
-        localStorage.setItem('solis_session_sig', sessionSig);
-        sessionStorage.setItem('solis_login_time', loginNow);
-        sessionStorage.setItem('solis_user_email', user.email);
-        localStorage.setItem('solis_auth_token', 'true');
-        localStorage.setItem('solis_login_time', loginNow);
-        localStorage.setItem('solis_user_email', user.email);
-        
-        const userName = resolveSalesExecutiveName(user.email, user.displayName);
-        sessionStorage.setItem('solis_user_role', role);
-        sessionStorage.setItem('solis_user_name', userName);
-        localStorage.setItem('solis_user_role', role);
-        localStorage.setItem('solis_user_name', userName);
-        
-        window.location.href = '/projectcostcalculator/index.html';
-        return true;
-    } catch (error) {
-        console.warn("Sign in failed, attempting to register user in Firebase...", error);
-        
-        // Auto-register if the user is in our VALID_USERS list
-        const isValidUser = VALID_USERS.find(u => u.email.toLowerCase() === email.toLowerCase());
-        if (isValidUser) {
-            try {
-                const userCredential = await authFirebase.createUserWithEmailAndPassword(email, password);
-                const user = userCredential.user;
-                
-                document.cookie = "solis_session_active=true; path=/; SameSite=Lax";
-                const regNow = Date.now().toString();
-                sessionStorage.setItem('solis_auth_token', 'true');
-                sessionStorage.setItem('solis_login_time', regNow);
-                sessionStorage.setItem('solis_user_email', user.email);
-                sessionStorage.setItem('solis_user_role', isValidUser.role);
-                sessionStorage.setItem('solis_user_name', isValidUser.name || resolveSalesExecutiveName(user.email));
-                localStorage.setItem('solis_auth_token', 'true');
-                localStorage.setItem('solis_login_time', regNow);
-                localStorage.setItem('solis_user_email', user.email);
-                localStorage.setItem('solis_user_role', isValidUser.role);
-                localStorage.setItem('solis_user_name', isValidUser.name || resolveSalesExecutiveName(user.email));
-                
-                window.location.href = '/projectcostcalculator/index.html';
-                return true;
-            } catch (createError) {
-                console.error("Failed to auto-register user in Firebase:", createError);
-                throw new Error(createError.message || "Invalid email or password.");
+// Confirm the real Firebase sign-in and current permissions, not just what this browser remembers.
+if (!isLoginPage && typeof authFirebase !== 'undefined') {
+    authFirebase.onAuthStateChanged(async user => {
+        const goToLogin = async () => {
+            await purgeAuthSession();
+            window.location.href = '/Login/index.html?redirect=' +
+                encodeURIComponent(window.location.pathname + window.location.search);
+        };
+        if (!user) return goToLogin();
+        try {
+            const access = await loadStaffAccess(user);
+            const before = sessionStorage.getItem('solis_user_email') + sessionStorage.getItem('solis_user_role') +
+                sessionStorage.getItem('solis_user_permissions');
+            storeStaffSession(access);
+            const after = access.email + access.role + JSON.stringify(access.permissions);
+            if (isAuthenticated && before !== after) {
+                window.location.reload(); // access changed: apply it to this page
+                return;
+            }
+            updateNavbarUserInfo();
+        } catch (err) {
+            if (['not-authorised', 'email-not-verified', 'not-google', 'permission-denied'].includes(err.code)) {
+                await goToLogin();
+            } else {
+                console.warn('Could not confirm staff access (offline?):', err.code || err.message);
             }
         }
-        
-        console.error("Firebase Auth Error:", error);
-        throw new Error("Invalid email or password.");
-    }
+    });
 }
 
-function logout() {
-    purgeAuthSession();
+async function logout() {
+    await purgeAuthSession();
     window.location.href = '/Login/index.html?reason=logged_out';
 }
 

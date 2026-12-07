@@ -1,0 +1,21 @@
+rules_version = '2';
+// Project: studio-4915153616-f59af (careers). Publish this in THAT project.
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Issued by /api/careers-token to staff with Careers permission; lasts 4 hours.
+    function isHr() {
+      return request.auth != null
+        && request.auth.token.hr == true
+        && request.time.toMillis() < request.auth.token.hr_until;
+    }
+    match /resumes/{file} {
+      allow read, delete: if isHr();
+      // New files only, up to 10 MB, documents only.
+      allow create: if request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType in [
+          'application/pdf',
+          'application/msword',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    }
+  }
+}

@@ -712,48 +712,34 @@
                         </div>
                     </div>
 
-                    <!-- Channel 3: Telegram Bot Instant Phone Alerts -->
-                    <div class="card border rounded-3 p-3 mb-0" style="border-left: 4px solid #0088cc !important;">
+                    <!-- Channel 3: Email alerts to Gmail -->
+                    <div class="card border rounded-3 p-3 mb-0" style="border-left: 4px solid #ea4335 !important;">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div class="d-flex align-items-center gap-3">
-                                <div style="width: 40px; height: 40px; background: #e0f2fe; color: #0088cc; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
-                                    <i class="fa-brands fa-telegram"></i>
+                                <div style="width: 40px; height: 40px; background: #fde8e7; color: #ea4335; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                                    <i class="fa-solid fa-envelope"></i>
                                 </div>
                                 <div>
-                                    <h6 class="fw-bold mb-0 text-dark">Telegram Bot Instant Phone Alert (Direct to Mobile)</h6>
-                                    <small class="text-muted">Sends an instant ping to your phone via Telegram even when you are away from PC</small>
+                                    <h6 class="fw-bold mb-0 text-dark">Email Alert to Gmail (Direct to Mobile)</h6>
+                                    <small class="text-muted">Emails every new lead, so the Gmail app on your phone notifies you even when you are away from PC</small>
                                 </div>
-                            </div>
-                            <div class="form-check form-switch fs-5 mb-0">
-                                <input class="form-check-input" type="checkbox" id="telegramAlertSwitch" checked>
                             </div>
                         </div>
 
-                        <div class="row g-3">
-                            <div class="col-md-7">
-                                <label class="form-label small fw-bold text-dark mb-1">Telegram Bot Token</label>
-                                <input type="text" class="form-control form-control-sm font-monospace" id="telegramBotToken" placeholder="e.g. 7123456789:AAHk12345...">
-                                <small class="text-muted" style="font-size: 0.72rem;">Create in 1 minute via <a href="https://t.me/BotFather" target="_blank" class="fw-bold">@BotFather</a></small>
-                            </div>
-                            <div class="col-md-5">
-                                <label class="form-label small fw-bold text-dark mb-1">Telegram Chat ID / User ID</label>
-                                <input type="text" class="form-control form-control-sm font-monospace" id="telegramChatId" placeholder="e.g. 987654321">
-                                <small class="text-muted" style="font-size: 0.72rem;">Get your ID via <a href="https://t.me/userinfobot" target="_blank" class="fw-bold">@userinfobot</a></small>
-                            </div>
-                        </div>
+                        <p class="small text-muted mb-0">The sending Gmail address and its App Password are kept on the server (Vercel environment variables), so visitors cannot see them.</p>
 
                         <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center">
                             <div class="small text-muted">
-                                <i class="fa-solid fa-shield-halved text-success me-1"></i> Client-side secure dispatch. Zero server setup required.
+                                <i class="fa-solid fa-shield-halved text-success me-1"></i> Sent from the server.
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="testTelegramAlert()">
-                                <i class="fa-solid fa-paper-plane me-1"></i> Send Test Message
+                            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="testEmailAlert()">
+                                <i class="fa-solid fa-paper-plane me-1"></i> Send Test Email
                             </button>
                         </div>
                     </div>
 
                     <div id="alertSaveSuccessMessage" class="alert alert-success mt-3 py-2 px-3 small d-none">
-                        <i class="fa-solid fa-check-circle me-1"></i> Alert settings saved successfully and synced with cloud!
+                        <i class="fa-solid fa-check-circle me-1"></i> Alert settings saved on this device.
                     </div>
                 </div>
                 <div class="modal-footer bg-light py-2 px-4 border-top">
@@ -781,10 +767,19 @@
         let alertConfig = {
             audioChime: true,
             browserNotify: true,
-            telegramEnabled: true,
-            telegramToken: '',
-            telegramChatId: ''
+            emailEnabled: true
         };
+
+        // Event data comes from the public website, so remove anything that could act as HTML.
+        function cleanEvent(evt) {
+            const out = {};
+            Object.keys(evt).forEach(k => {
+                out[k] = typeof evt[k] === 'string' ? evt[k].replace(/[<>"'`]/g, '') : evt[k];
+            });
+            if (!/^\/(?!\/)/.test(out.url || '')) out.url = '/';
+            if (isNaN(new Date(out.timestamp))) out.timestamp = new Date(0).toISOString();
+            return out;
+        }
 
         // Unlock Web Audio API on first user interaction
         function getAudioContext() {
@@ -905,6 +900,7 @@
 
         // Trigger All Configured Real-Time Lead Alerts
         function triggerLiveLeadAlert(lead) {
+            lead = cleanEvent(lead);
             playLeadAlertChime();
             showBrowserLeadNotification(lead);
             showLiveToast(lead);
@@ -916,17 +912,18 @@
                 const stored = localStorage.getItem('solis_alert_config');
                 if (stored) {
                     alertConfig = Object.assign(alertConfig, JSON.parse(stored));
+                    delete alertConfig.telegramToken;
+                    delete alertConfig.telegramChatId;
+                    delete alertConfig.telegramEnabled;
+                    localStorage.setItem('solis_alert_config', JSON.stringify(alertConfig));
                 }
                 // Populate input fields in modal
                 document.getElementById('audioChimeSwitch').checked = alertConfig.audioChime !== false;
                 document.getElementById('browserNotifySwitch').checked = alertConfig.browserNotify !== false;
-                document.getElementById('telegramAlertSwitch').checked = alertConfig.telegramEnabled !== false;
-                document.getElementById('telegramBotToken').value = alertConfig.telegramToken || '';
-                document.getElementById('telegramChatId').value = alertConfig.telegramChatId || '';
 
                 const badge = document.getElementById('navAlertBadge');
                 if (badge) {
-                    if (alertConfig.audioChime || alertConfig.browserNotify || alertConfig.telegramEnabled) {
+                    if (alertConfig.audioChime || alertConfig.browserNotify) {
                         badge.textContent = 'Active';
                         badge.className = 'badge bg-success ms-1';
                     } else {
@@ -941,23 +938,8 @@
             try {
                 alertConfig.audioChime = document.getElementById('audioChimeSwitch').checked;
                 alertConfig.browserNotify = document.getElementById('browserNotifySwitch').checked;
-                alertConfig.telegramEnabled = document.getElementById('telegramAlertSwitch').checked;
-                alertConfig.telegramToken = (document.getElementById('telegramBotToken').value || '').trim();
-                alertConfig.telegramChatId = (document.getElementById('telegramChatId').value || '').trim();
 
                 localStorage.setItem('solis_alert_config', JSON.stringify(alertConfig));
-
-                // Sync to Firestore cloud config
-                if (typeof dbFirestore !== 'undefined') {
-                    dbFirestore.collection('solis').doc('alert_config').set({
-                        audioChime: alertConfig.audioChime,
-                        browserNotify: alertConfig.browserNotify,
-                        telegramEnabled: alertConfig.telegramEnabled,
-                        telegramToken: alertConfig.telegramToken,
-                        telegramChatId: alertConfig.telegramChatId,
-                        updatedAt: new Date().toISOString()
-                    }, { merge: true }).catch(() => {});
-                }
 
                 const msg = document.getElementById('alertSaveSuccessMessage');
                 msg.classList.remove('d-none');
@@ -965,8 +947,8 @@
 
                 const badge = document.getElementById('navAlertBadge');
                 if (badge) {
-                    badge.textContent = (alertConfig.audioChime || alertConfig.browserNotify || alertConfig.telegramEnabled) ? 'Active' : 'Muted';
-                    badge.className = 'badge ' + ((alertConfig.audioChime || alertConfig.browserNotify || alertConfig.telegramEnabled) ? 'bg-success' : 'bg-secondary') + ' ms-1';
+                    badge.textContent = (alertConfig.audioChime || alertConfig.browserNotify) ? 'Active' : 'Muted';
+                    badge.className = 'badge ' + ((alertConfig.audioChime || alertConfig.browserNotify) ? 'bg-success' : 'bg-secondary') + ' ms-1';
                 }
             } catch(e) {
                 alert("Error saving settings: " + e.message);
@@ -995,42 +977,20 @@
             });
         }
 
-        function testTelegramAlert() {
-            const token = (document.getElementById('telegramBotToken').value || '').trim();
-            const chatId = (document.getElementById('telegramChatId').value || '').trim();
-
-            if (!token || !chatId) {
-                alert("Please enter both your Telegram Bot Token and Chat ID first.");
-                return;
+        async function testEmailAlert() {
+            try {
+                const user = await solisAuthReady;
+                const resp = await fetch('/api/lead-alert', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (user ? await user.getIdToken() : '') },
+                    body: JSON.stringify({ type: 'test' })
+                });
+                alert(resp.ok ? 'Test email sent. Check your inbox (and Spam the first time).' :
+                    resp.status === 503 ? 'Email alerts are not set up yet: add ALERT_GMAIL_USER and ALERT_GMAIL_APP_PASSWORD in Vercel.' :
+                    'Test email was not sent (error ' + resp.status + '). If this is 502, check the App Password in Vercel.');
+            } catch (err) {
+                alert('Could not reach the alert service: ' + err.message);
             }
-
-            const testMsg = 
-                `🔔 <b>SOLIS LEAD ALERT TEST</b>\n` +
-                `━━━━━━━━━━━━━━━━━━━\n` +
-                `✅ <b>Status:</b> Telegram Integration Connected Successfully!\n` +
-                `⏰ <b>Time:</b> ${new Date().toLocaleTimeString('en-IN')}\n` +
-                `🎯 <b>Ready:</b> You will receive instant alerts for customer calls, WhatsApp chats, and quote form submissions.`;
-
-            fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: chatId,
-                    text: testMsg,
-                    parse_mode: 'HTML'
-                })
-            })
-            .then(r => r.json())
-            .then(res => {
-                if (res.ok) {
-                    alert("✅ Test message sent! Check your Telegram app now.");
-                } else {
-                    alert("❌ Telegram API Error: " + (res.description || "Invalid token or chat ID"));
-                }
-            })
-            .catch(err => {
-                alert("❌ Network Error connecting to Telegram API: " + err.message);
-            });
         }
 
         // Helper: Format relative time
@@ -1169,7 +1129,7 @@ return;
                 }
             });
 
-            const allItems = Array.from(mergedMap.values());
+            const allItems = Array.from(mergedMap.values()).map(cleanEvent);
             
             // Deduplicate multi-logged submissions (cloud lead document + tracker event stream)
             const deduplicated = [];

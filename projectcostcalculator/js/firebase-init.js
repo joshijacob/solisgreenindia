@@ -16,6 +16,81 @@ if (!firebase.apps.length) {
 const dbFirestore = firebase.firestore();
 const authFirebase = firebase.auth();
 
+// ========================================================
+// STAFF ACCESS (enforced on the server by firestore.rules)
+// ========================================================
+const SOLIS_SUPER_ADMIN = 'solisgreenenergysolutions@gmail.com';
+const SOLIS_ALL_PERMISSIONS = {
+    cost_calculator: true, quotes_proposals: true, leads_tracker: true, bom_master: true, analytics: true,
+    seo_center: true, user_management: true, careers_admin: true, public_website: true
+};
+
+// Resolves once Firebase has restored any saved sign-in.
+const solisAuthReady = new Promise(resolve => {
+    const stop = authFirebase.onAuthStateChanged(user => { stop(); resolve(user); });
+});
+
+// Looks up what the signed-in user may do. Throws an error with a .code when access is refused.
+async function loadStaffAccess(user) {
+    const refuse = (code, message) => Object.assign(new Error(message), { code });
+    const email = ((user && user.email) || '').toLowerCase();
+    if (!email) throw refuse('not-authorised', 'Please sign in with your staff account.');
+    if (!user.emailVerified) {
+        throw refuse('email-not-verified', 'This Google account has no verified email address.');
+    }
+    const session = await user.getIdTokenResult();
+    if (session.signInProvider !== 'google.com') {
+        throw refuse('not-google', 'Please sign in with Google.');
+    }
+    if (email === SOLIS_SUPER_ADMIN) {
+        return { email, role: 'super_admin', name: 'Solis Super Admin', permissions: { ...SOLIS_ALL_PERMISSIONS } };
+    }
+    const snap = await dbFirestore.collection('staff').doc(email).get();
+    const staff = snap.exists ? snap.data() : null;
+    if (!staff || staff.status !== 'active') {
+        throw refuse('not-authorised', 'Access Denied: your account is not active in Solis User Management. Please contact the Super Admin.');
+    }
+    return { email, role: staff.role || 'sales', name: staff.name || email, permissions: staff.permissions || {} };
+}
+
+function storeStaffSession(access) {
+    [sessionStorage, localStorage].forEach(store => {
+        store.setItem('solis_auth_token', 'true');
+        store.setItem('solis_user_email', access.email);
+        store.setItem('solis_user_role', access.role);
+        store.setItem('solis_user_name', access.name);
+        store.setItem('solis_user_permissions', JSON.stringify(access.permissions));
+        store.setItem('solis_admin_logged_in', String(access.role === 'admin' || access.role === 'super_admin'));
+    });
+}
+
+// Remove password data that earlier versions left in this browser.
+try {
+    const cachedUsers = JSON.parse(localStorage.getItem('solis_users_db') || 'null');
+    if (Array.isArray(cachedUsers)) {
+        cachedUsers.forEach(u => { if (u) { delete u.password; delete u.passwordHash; } });
+        localStorage.setItem('solis_users_db', JSON.stringify(cachedUsers));
+    }
+    localStorage.removeItem('solis_session_sig');
+    sessionStorage.removeItem('solis_session_sig');
+    document.cookie = 'solis_session_sig=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+} catch (e) {}
+
+// Add the staff member's login token to direct Firestore REST calls from admin pages.
+(function () {
+    const base = 'https://firestore.googleapis.com/v1/projects/' + firebaseConfig.projectId + '/';
+    const plainFetch = window.fetch.bind(window);
+    window.fetch = async function (input, init) {
+        if (typeof input !== 'string' || !input.startsWith(base)) return plainFetch(input, init);
+        await solisAuthReady;
+        const user = authFirebase.currentUser;
+        if (!user) return plainFetch(input, init);
+        const headers = new Headers((init && init.headers) || {});
+        headers.set('Authorization', 'Bearer ' + await user.getIdToken());
+        return plainFetch(input, { ...init, headers });
+    };
+})();
+
 // Global Sync Function
 async function syncFirebaseToLocal() {
     try {
@@ -47,8 +122,7 @@ async function syncFirebaseToLocal() {
             ) {
                 const dataToPush = localMaster ? JSON.parse(localMaster) : (typeof DEFAULT_MASTER_DATA !== 'undefined' ? DEFAULT_MASTER_DATA : null);
                 if (dataToPush) {
-                    await masterRef.set(dataToPush);
-                    console.log("Forced push of new Master schema (50 panels, 45 inverters) to Firebase");
+                    await masterRef.set(dataToPush).catch(e => console.warn("Master data not updated:", e.code));
                 }
             } else {
                 let needsUpdate = false;
@@ -77,8 +151,7 @@ async function syncFirebaseToLocal() {
                 
                 // If we performed a migration, push the fixed structure back up
                 if (needsUpdate) {
-                    await masterRef.set(fbMaster);
-                    console.log("Migrated and pushed categorized supply items to Firebase");
+                    await masterRef.set(fbMaster).catch(e => console.warn("Master data not updated:", e.code));
                 }
             }
         }
@@ -91,8 +164,7 @@ async function syncFirebaseToLocal() {
             // If fbBom is empty, missing On-Grid, force push local up
             if (Object.keys(fbBom).length === 0 || !fbBom['On-Grid']) {
                 if (localBom) {
-                    await bomRef.set(JSON.parse(localBom));
-                    console.log("Forced push of new BOM schema to Firebase");
+                    await bomRef.set(JSON.parse(localBom)).catch(e => console.warn("BOM not updated:", e.code));
                 }
             } else {
                 const fbBomStr = JSON.stringify(fbBom);
@@ -157,7 +229,7 @@ async function saveQuoteToFirebase(quoteData, quoteId = null) {
         const revNum = typeof quoteData.revision === 'number' ? quoteData.revision : (parseInt(quoteData.revision) || 0);
         const revLabel = quoteData.revisionLabel || (revNum > 0 ? `Rev-${String(revNum).padStart(2, '0')}` : 'Rev-00');
 
-        const loggedEmail = sessionStorage.getItem('solis_user_email') || localStorage.getItem('solis_user_email') || 'Unknown';
+        const loggedEmail = ((authFirebase.currentUser && authFirebase.currentUser.email) || '').toLowerCase();
         const loggedName = sessionStorage.getItem('solis_user_name') || localStorage.getItem('solis_user_name') || '';
         const execName = quoteData.parameters?.salesExecutive || quoteData.salesExecutive || loggedName || (typeof window.resolveSalesExecutiveName === 'function' ? window.resolveSalesExecutiveName(loggedEmail) : 'Sales Executive');
 

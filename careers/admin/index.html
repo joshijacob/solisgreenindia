@@ -10,67 +10,12 @@
     <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.ico">
 
-    <!-- Central Solis Admin SSO Guard with Dual Security (Browser-Close + 4-Hour Timer) -->
-    <script>
-        const SOLIS_TIMEOUT_MS = 4 * 60 * 60 * 1000;
-        const browserActive = document.cookie.split(';').some(c => c.trim().startsWith('solis_session_active=true'));
-        const rawLoginTime = sessionStorage.getItem('solis_login_time') || localStorage.getItem('solis_login_time');
-        const loginTime = rawLoginTime ? parseInt(rawLoginTime, 10) : 0;
-        const isWithin4Hours = (loginTime > 0) && ((Date.now() - loginTime) <= SOLIS_TIMEOUT_MS);
-
-        if (!browserActive || !isWithin4Hours) {
-            sessionStorage.clear();
-            localStorage.removeItem('solis_auth_token');
-            localStorage.removeItem('solis_login_time');
-            localStorage.removeItem('solis_user_email');
-            localStorage.removeItem('solis_user_role');
-            localStorage.removeItem('solis_admin_logged_in');
-            document.cookie = "solis_session_active=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
-            window.location.href = '/Login/index.html?redirect=' + encodeURIComponent(window.location.pathname) + (browserActive && !isWithin4Hours ? '&reason=expired' : '');
-        } else if (sessionStorage.getItem('solis_auth_token') !== 'true' && localStorage.getItem('solis_auth_token') === 'true') {
-            sessionStorage.setItem('solis_auth_token', 'true');
-            sessionStorage.setItem('solis_login_time', rawLoginTime);
-            sessionStorage.setItem('solis_user_email', localStorage.getItem('solis_user_email') || '');
-            sessionStorage.setItem('solis_user_name', localStorage.getItem('solis_user_name') || '');
-            sessionStorage.setItem('solis_user_role', localStorage.getItem('solis_user_role') || 'sales');
-            sessionStorage.setItem('solis_user_permissions', localStorage.getItem('solis_user_permissions') || '{}');
-            sessionStorage.setItem('solis_admin_logged_in', localStorage.getItem('solis_admin_logged_in') || 'false');
-        }
-
-        const isAuth = (sessionStorage.getItem('solis_auth_token') === 'true' || localStorage.getItem('solis_auth_token') === 'true');
-        const userEmail = (sessionStorage.getItem('solis_user_email') || localStorage.getItem('solis_user_email') || '').toLowerCase().trim();
-        const userRole = (sessionStorage.getItem('solis_user_role') || localStorage.getItem('solis_user_role') || 'sales').toLowerCase().trim();
-        const adminLoggedIn = (sessionStorage.getItem('solis_admin_logged_in') === 'true' || localStorage.getItem('solis_admin_logged_in') === 'true');
-
-        let userPerms = {};
-        try {
-            userPerms = JSON.parse(sessionStorage.getItem('solis_user_permissions') || localStorage.getItem('solis_user_permissions') || '{}');
-        } catch (e) {}
-
-        const isSuperAdmin = (userEmail === 'solisgreenenergysolutions@gmail.com') || (userRole === 'super_admin');
-        const isAuthorized = isSuperAdmin || (userRole === 'admin') || adminLoggedIn || (userPerms.careers_admin === true);
-
-        if (!isAuth) {
-            const redirectTarget = encodeURIComponent(window.location.pathname + window.location.search);
-            window.location.href = '/Login/index.html?redirect=' + redirectTarget;
-        } else if (!isAuthorized) {
-            alert('Access restricted to Solis Admin and Authorized HR Managers.');
-            window.location.href = '/Login/index.html';
-        } else {
-            sessionStorage.setItem('solis_admin_logged_in', 'true');
-            localStorage.setItem('solis_admin_logged_in', 'true');
-        }
-
-        // Auto-populate navbar user badge once DOM loads
-        document.addEventListener('DOMContentLoaded', function() {
-            const nameEl = document.querySelector('.nav-user-name');
-            const roleEl = document.querySelector('.nav-user-role');
-            const userName = sessionStorage.getItem('solis_user_name') || localStorage.getItem('solis_user_name') || (isSuperAdmin ? 'Solis Super Admin' : 'Admin');
-            const displayRole = (userRole === 'super_admin' ? 'SUPER ADMIN' : userRole.toUpperCase().replace('_', ' '));
-            if (nameEl) nameEl.textContent = userName;
-            if (roleEl) roleEl.textContent = displayRole;
-        });
-    </script>
+    <!-- Central login: the same guard as every other admin page -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="/projectcostcalculator/js/firebase-init.js"></script>
+    <script src="/projectcostcalculator/js/auth.js"></script>
 
     <!-- Bootstrap 5 & FontAwesome 6 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -499,41 +444,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Main Module Script -->
-    <script type="module" src="./admin.js"></script>
+    <script type="module" src="/careers/admin/admin.js"></script>
 
-    <!-- Central Sign Out Handler -->
-    <script>
-        function handleCentralLogout() {
-            sessionStorage.removeItem('solis_auth_token');
-            sessionStorage.removeItem('solis_user_email');
-            sessionStorage.removeItem('solis_user_role');
-            sessionStorage.removeItem('solis_admin_logged_in');
-            localStorage.removeItem('solis_auth_token');
-            localStorage.removeItem('solis_user_email');
-            localStorage.removeItem('solis_user_role');
-            localStorage.removeItem('solis_admin_logged_in');
-            window.location.href = '/Login/index.html';
-        }
-    </script>
-
-    <script>
-        function handleLogout() {
-            if (typeof logout === 'function') {
-                logout();
-            } else {
-                sessionStorage.clear();
-                localStorage.removeItem('solis_auth_token');
-                localStorage.removeItem('solis_user_email');
-                localStorage.removeItem('solis_user_role');
-                localStorage.removeItem('solis_user_permissions');
-                localStorage.removeItem('solis_admin_logged_in');
-                if (typeof authFirebase !== 'undefined') {
-                    authFirebase.signOut().catch(() => {});
-                }
-                window.location.href = '/Login/index.html';
-            }
-        }
-    </script>
-        
 </body>
 </html>

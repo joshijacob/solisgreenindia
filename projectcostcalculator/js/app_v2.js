@@ -1243,7 +1243,7 @@ async function populateSalesExecutiveDropdown(selectEl) {
 
     // 3. Asynchronous sync with Cloud Firestore REST API in case new users were registered
     try {
-        const FB_USER_URL = "https://firestore.googleapis.com/v1/projects/studio-5037599641-c95bb/databases/(default)/documents/solis/userManagement?key=AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ";
+        const FB_USER_URL = "https://firestore.googleapis.com/v1/projects/studio-5037599641-c95bb/databases/(default)/documents/solis/teamDirectory?key=AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ";
         fetch(FB_USER_URL).then(r => r.json()).then(data => {
             if (data && data.fields && data.fields.usersJson && data.fields.usersJson.stringValue) {
                 const cloudUsers = JSON.parse(data.fields.usersJson.stringValue);

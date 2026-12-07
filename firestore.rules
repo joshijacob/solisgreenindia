@@ -1,35 +1,130 @@
 rules_version = '2';
+// Project: studio-5037599641-c95bb (leads, quotes, pricing, staff).
+// Anything not listed here is denied. Firestore ORs all matching rules, so do not
+// add a wildcard such as /solis/{document=**}: it would override the limits below.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // 1. Customer Lead Submissions (Contact & Calculator Forms)
-    match /leads/{leadId} {
-      // Public website visitors can submit new solar enquiries
-      allow create: if true;
-      // Only authenticated Solis team members can view, update, or delete customer leads
-      allow read, update, delete: if request.auth != null;
+    // ---------- Who is calling ----------
+    // Staff sign in with Google only. A password or other account using a staff email is refused.
+    function verified() {
+      return request.auth != null
+        && request.auth.token.get('email', '') != ''
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function isSuper() {
+      return verified() && request.auth.token.email == 'solisgreenenergysolutions@gmail.com';
+    }
+    function staffPath() {
+      return /databases/$(database)/documents/staff/$(request.auth.token.email);
+    }
+    function isStaff() {
+      return isSuper() || (verified() && exists(staffPath())
+        && get(staffPath()).data.status == 'active');
+    }
+    function isAdmin() {
+      return isSuper() || (isStaff() && get(staffPath()).data.role in ['admin', 'super_admin']);
+    }
+    function can(perm) {
+      return isSuper() || (isStaff() && get(staffPath()).data.permissions.get(perm, false) == true);
     }
 
-    // 2. Automated Google Search Console Daily Snapshots
-    match /seo_gsc_daily/{dateDoc} {
-      allow read, write: if request.auth != null;
+    // ---------- Checks on public submissions ----------
+    function text(d, key, max) {
+      return !(key in d) || (d[key] is string && d[key].size() <= max);
+    }
+    function validPublicLead(d) {
+      return d.keys().hasOnly(['name', 'phone', 'consumerNumber', 'email', 'service', 'location',
+                               'message', 'page', 'device', 'status', 'source', 'createdAt'])
+        && d.keys().hasAll(['name', 'phone', 'status', 'createdAt'])
+        && d.status == 'New'
+        && text(d, 'name', 120) && text(d, 'phone', 30) && text(d, 'consumerNumber', 40)
+        && text(d, 'email', 160) && text(d, 'service', 120) && text(d, 'location', 160)
+        && text(d, 'message', 3000) && text(d, 'page', 300) && text(d, 'device', 40)
+        && text(d, 'source', 60) && text(d, 'createdAt', 40);
+    }
+    function validEvent(d) {
+      return d.keys().hasOnly(['type', 'title', 'url', 'device', 'source', 'campaign', 'utm_source',
+                               'utm_medium', 'utm_term', 'gclid', 'location', 'city', 'region',
+                               'country', 'details', 'vid', 'createdAt'])
+        && d.keys().hasAll(['type', 'createdAt'])
+        && text(d, 'type', 60) && text(d, 'title', 300) && text(d, 'url', 300)
+        && text(d, 'device', 40) && text(d, 'source', 160) && text(d, 'campaign', 200)
+        && text(d, 'utm_source', 200) && text(d, 'utm_medium', 200) && text(d, 'utm_term', 200)
+        && text(d, 'gclid', 300) && text(d, 'location', 200) && text(d, 'city', 120)
+        && text(d, 'region', 120) && text(d, 'country', 120) && text(d, 'details', 500)
+        && text(d, 'vid', 100) && text(d, 'createdAt', 40);
     }
 
-    // 3. User Management & Access Rights
+    // ---------- Staff accounts ----------
+    // Document ID is the lowercase email. This is what grants access.
+    match /staff/{email} {
+      allow get: if isSuper() || (verified() && request.auth.token.email == email);
+      allow list, write: if isSuper();
+    }
     match /solis/userManagement {
-      // Only the Super Admin can read or modify user permissions and roles
-      allow read, write: if request.auth != null && 
-        request.auth.token.email == 'solisgreenenergysolutions@gmail.com';
+      allow read, write: if isSuper();
+    }
+    // Names and phone numbers for assignment dropdowns. Never holds passwords.
+    match /solis/teamDirectory {
+      allow read: if isStaff();
+      allow write: if isSuper();
     }
 
-    // 4. Master Engineering Data, BOM Templates & Margin Multipliers
-    match /solis/{document=**} {
-      // Authenticated team members can read pricing & BOM templates
-      allow read: if request.auth != null;
-      // Only Super Admin or Admin role can update master pricing
-      allow write: if request.auth != null && 
-        (request.auth.token.email == 'solisgreenenergysolutions@gmail.com' || 
-         request.auth.token.role == 'admin');
+    // ---------- Customer leads ----------
+    match /solis/forms/submissions/{leadId} {
+      allow create: if validPublicLead(request.resource.data) || can('leads_tracker');
+      allow read: if can('leads_tracker') || can('analytics') || can('seo_center');
+      allow update, delete: if can('leads_tracker');
+    }
+    match /solis/settingsDropdowns {
+      allow read, write: if can('leads_tracker');
+    }
+    match /leads/{leadId} { // older collection, no longer written to
+      allow read, delete: if can('leads_tracker');
+    }
+
+    // ---------- Website analytics ----------
+    match /solis/analytics/events/{eventId} {
+      allow create: if validEvent(request.resource.data);
+      allow read: if can('analytics');
+    }
+    match /seo_gsc_daily/{day} {
+      allow read: if can('seo_center');
+    }
+    // Retired: the Telegram token now lives in Vercel environment variables.
+    match /solis/alert_config {
+      allow read, delete: if isSuper();
+    }
+
+    // ---------- Pricing, BOM and quotes ----------
+    function pricingUser() {
+      return can('cost_calculator') || can('quotes_proposals') || can('bom_master');
+    }
+    match /solis/masterData {
+      allow read: if pricingUser();
+      allow write: if can('bom_master');
+    }
+    match /solis/bomTemplates {
+      allow read: if pricingUser();
+      allow write: if can('bom_master');
+    }
+    match /solis/formConfig {
+      allow read: if pricingUser();
+      allow write: if can('bom_master');
+    }
+    match /solis-quotes/{quoteId} {
+      function mine(d) {
+        return d.get('createdByEmail', '') == request.auth.token.email;
+      }
+      function quoteUser() {
+        return can('cost_calculator') || can('quotes_proposals');
+      }
+      allow create: if quoteUser() && mine(request.resource.data);
+      allow read, delete: if quoteUser() && (isAdmin() || mine(resource.data));
+      allow update: if quoteUser()
+        && (isAdmin() || (mine(resource.data) && mine(request.resource.data)));
     }
   }
 }
