@@ -27,7 +27,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-    
+
     <!-- Solis Central Firebase & Cryptographic Auth Guard -->
     <script src="/projectcostcalculator/js/firebase-init.js"></script>
     <script src="/projectcostcalculator/js/auth.js"></script>
@@ -427,13 +427,13 @@
     <!-- SIDEBAR: 13 ENTERPRISE MODULES (A through M) -->
     <aside id="sidebar-wrapper">
         <div class="p-2">
-            
+
             <!-- SECTION 1: EXECUTIVE INTELLIGENCE -->
             <div class="sidebar-section-title">Executive Intelligence</div>
             <button class="nav-module-btn active" id="btn-mod-a" onclick="switchModule('mod-a', this)">
                 <i class="fa-solid fa-gauge-high text-primary"></i>
                 <span>A. Executive Overview</span>
-                <span class="badge bg-primary text-white ms-auto font-mono" style="font-size: 0.65rem;">98%</span>
+                <span class="badge bg-primary text-white ms-auto font-mono" style="font-size: 0.65rem;">Mixed data</span>
             </button>
             <button class="nav-module-btn" id="btn-mod-j" onclick="switchModule('mod-j', this)">
                 <i class="fa-solid fa-funnel-dollar text-success"></i>
@@ -483,8 +483,8 @@
             </button>
             <button class="nav-module-btn" id="btn-mod-g" onclick="switchModule('mod-g', this)">
                 <i class="fa-solid fa-stethoscope text-primary"></i>
-                <span>G. Website SEO Audit (100)</span>
-                <span class="badge bg-success text-white ms-auto font-mono" style="font-size: 0.65rem;">100 Pages</span>
+                <span>G. Website SEO Audit</span>
+                <span class="badge bg-primary text-white ms-auto font-mono" style="font-size: 0.65rem;">Live crawl</span>
             </button>
             <button class="nav-module-btn" id="btn-mod-h" onclick="switchModule('mod-h', this)">
                 <i class="fa-solid fa-rectangle-ad text-secondary"></i>
@@ -510,7 +510,7 @@
 
     <!-- MAIN PLATFORM CONTENT AREA -->
     <main id="main-content">
-        
+
         <!-- ======================================================== -->
         <!-- MODULE A: EXECUTIVE OVERVIEW -->
         <!-- ======================================================== -->
@@ -519,10 +519,10 @@
                 <div>
                     <div class="d-flex align-items-center gap-2 mb-1">
                         <span class="badge bg-primary-subtle text-primary fw-bold font-mono">MODULE A</span>
-                        <h3 class="fw-bold font-display mb-0 text-dark">Executive Search & Local Dominance Overview</h3>
+                        <h3 class="fw-bold font-display mb-0 text-dark">Executive Search & Local SEO Overview</h3>
                     </div>
                     <p class="text-muted mb-0 small">
-                        Real-time intelligence dashboard tracking Solis Green Energy Solutions across Central & South Kerala (Pathanamthitta, Alappuzha, Kottayam, Kollam).
+                        Search Console metrics come from a read-only connection or imported CSV. Local rank figures are saved snapshots; the website technical audit runs live from the sitemap when opened.
                     </p>
                 </div>
                 <div class="d-flex align-items-center gap-2">
@@ -537,7 +537,7 @@
 
             <!-- 4 Pillar KPI Scorecard -->
             <div class="row g-3 mb-4">
-                
+
                 <!-- Card 1: Organic Search (Official GSC) -->
                 <div class="col-12 col-sm-6 col-xl-3">
                     <div class="kpi-card">
@@ -558,7 +558,7 @@
                 <div class="col-12 col-sm-6 col-xl-3">
                     <div class="kpi-card">
                         <div class="d-flex justify-content-between align-items-start mb-2">
-                            <span class="text-muted small fw-bold text-uppercase" style="font-size: 0.7rem;">2. Local Map Pack</span>
+                            <span class="text-muted small fw-bold text-uppercase" style="font-size: 0.7rem;">2. Saved Local Map Pack Snapshot</span>
                             <div class="kpi-card-icon bg-success-subtle text-success"><i class="fa-solid fa-map-pin"></i></div>
                         </div>
                         <div class="kpi-value text-success" id="kpiAvgRank">1.12</div>
@@ -566,7 +566,7 @@
                             <span class="small text-success fw-bold"><i class="fa-solid fa-crown text-warning"></i> #1 Dominance</span>
                             <span class="small text-muted font-mono" style="font-size: 0.72rem;">22 of 25 Pins Rank #1</span>
                         </div>
-                        <small class="text-muted mt-2 d-block" style="font-size: 0.68rem;"><i class="fa-solid fa-check-double text-success me-1"></i> Source: Semrush Verified Nov 3 Scan (Thiruvalla HQ)</small>
+                        <small class="text-muted mt-2 d-block" style="font-size: 0.68rem;"><i class="fa-solid fa-clock-rotate-left text-warning me-1"></i> Historical Semrush snapshot from Nov 3, 2026 (Thiruvalla HQ)</small>
                     </div>
                 </div>
 
@@ -679,7 +679,7 @@
                         <h3 class="fw-bold font-display mb-0 text-dark">Keyword Intelligence & Opportunity Scoring Engine</h3>
                     </div>
                     <p class="text-muted mb-0 small">
-                        Comprehensive discovery for residential, commercial, and PM Surya Ghar solar terms across English, Malayalam, and Manglish.
+                        Planned target terms across English, Malayalam, and Manglish. Clicks and average positions are matched from Search Console data when connected or imported; blank values mean no exact query match.
                     </p>
                 </div>
                 <div class="d-flex gap-2">
@@ -733,7 +733,7 @@
             <div class="alert alert-light border rounded-3 p-3 mb-4 d-flex align-items-center gap-3">
                 <div class="text-primary fs-3"><i class="fa-solid fa-calculator"></i></div>
                 <div class="small">
-                    <strong class="text-dark">Transparent Opportunity Score Formula (0 to 100):</strong>
+                    <strong class="text-dark">Target Planning Score (0 to 100; heuristic, not a current rank):</strong>
                     <span class="text-muted d-block">
                         <code>Score = (Search Volume × 0.25) + (Purchase Intent × 0.35) + (Ranking Proximity × 0.25) + (Low Competition × 0.15)</code>
                         High commercial intent terms like <em>'5kW on grid solar price'</em> score higher because they directly generate commissioned installation revenue.
@@ -751,10 +751,10 @@
                                 <th>Category & Language</th>
                                 <th>Target District</th>
                                 <th class="text-center">Intent</th>
-                                <th class="text-center">Search Vol</th>
-                                <th class="text-center">CPC</th>
-                                <th class="text-center">GSC Rank</th>
-                                <th class="text-center">Opp. Score</th>
+                                <th class="text-center">Planning Volume Est.</th>
+                                <th class="text-center">GSC Clicks</th>
+                                <th class="text-center">GSC Avg. Position</th>
+                                <th class="text-center">Planning Score</th>
                                 <th class="text-center">Actions</th>
                             </tr>
                         </thead>
@@ -853,7 +853,7 @@
                         <h3 class="fw-bold font-display mb-0 text-dark">Local Google Map Pack & 5x5 Geo-Grid Radar</h3>
                     </div>
                     <p class="text-muted mb-0 small">
-                        Real-time 25-coordinate local pack intelligence centered on Muthoor HQ, Thiruvalla. Powered by verified Semrush local scan data.
+                        Saved 25-coordinate local-pack scan snapshots centered on Muthoor HQ, Thiruvalla. These rankings are historical and are not checked live.
                     </p>
                 </div>
                 <div class="d-flex gap-2">
@@ -864,7 +864,7 @@
                         <option value="oct1">Oct 1, 2026 - AR 1.16</option>
                     </select>
                     <button class="btn btn-sm btn-success fw-bold px-3 rounded-pill shadow-sm" onclick="runLiveGeoGridRadarScan()">
-                        <i class="fa-solid fa-radar me-1"></i> Run Radar Scan
+                        <i class="fa-solid fa-radar me-1"></i> Snapshot Status
                     </button>
                 </div>
             </div>
@@ -935,15 +935,15 @@
                 <div>
                     <div class="d-flex align-items-center gap-2 mb-1">
                         <span class="badge bg-primary-subtle text-primary fw-bold font-mono">MODULE E</span>
-                        <h3 class="fw-bold font-display mb-0 text-dark">Organic SERP Position Tracking & Google Rank Engine</h3>
+                        <h3 class="fw-bold font-display mb-0 text-dark">Search Console Query Performance</h3>
                     </div>
                     <p class="text-muted mb-0 small">
-                        Daily search engine rankings tracked across Central & South Kerala with historical movement, SERP features footprint, and verified Google URL mapping.
+                        Query clicks and average positions from Google Search Console appear here after connecting or importing a report. Saved rank snapshots are not refreshed live.
                     </p>
                 </div>
                 <div class="d-flex gap-2">
                     <button class="btn btn-outline-secondary btn-sm fw-semibold rounded-pill px-3" onclick="exportPositionsCSV()">
-                        <i class="fa-solid fa-download me-1"></i> Export Rankings CSV
+                        <i class="fa-solid fa-download me-1"></i> Export GSC Queries CSV
                     </button>
                     <button class="btn btn-primary btn-sm fw-bold rounded-pill px-3 shadow-sm" onclick="openAddTrackedKeywordModal()">
                         <i class="fa-solid fa-plus me-1"></i> Track New Keyword
@@ -961,7 +961,7 @@
                                 <th class="text-center">Intent</th>
                                 <th class="text-center">Difficulty</th>
                                 <th class="text-center">Oct 26</th>
-                                <th class="text-center">Nov 1 (Live Rank)</th>
+                                <th class="text-center">Saved Position Snapshot</th>
                                 <th class="text-center">Trend</th>
                                 <th class="text-end">Volume</th>
                                 <th class="text-center">Live SERP Audit</th>
@@ -1024,39 +1024,44 @@
         </section>
 
         <!-- ======================================================== -->
-        <!-- MODULE G: 100-PAGE WEBSITE SEO AUDIT -->
+        <!-- MODULE G: LIVE WEBSITE SEO AUDIT -->
         <!-- ======================================================== -->
         <section id="module-mod-g" class="platform-module d-none">
             <div class="module-hero d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
                     <div class="d-flex align-items-center gap-2 mb-1">
-                        <span class="badge bg-success-subtle text-success fw-bold font-mono">MODULE G</span>
-                        <h3 class="fw-bold font-display mb-0 text-dark">100-Page Website SEO & Technical Health Audit</h3>
+                        <span class="badge bg-primary-subtle text-primary fw-bold font-mono">MODULE G · LIVE CRAWL</span>
+                        <h3 class="fw-bold font-display mb-0 text-dark">Website SEO Audit</h3>
                     </div>
                     <p class="text-muted mb-0 small">
-                        Comprehensive crawl of all 100 discoverable pages on <code>solisgreenindia.in</code>. Analyzes metadata, canonicals, schemas, Core Web Vitals, and NAP consistency.
+                        Crawl the current sitemap and check each listed page for HTTP status, title, description, canonical, robots, H1, structured data, and image alt text. The technical score is a diagnostic checklist, not a Google ranking score.
                     </p>
                 </div>
                 <div class="d-flex gap-2">
-                    <button class="btn btn-sm btn-outline-secondary fw-semibold rounded-pill px-3" onclick="exportAuditReportCSV()">
+                    <button class="btn btn-sm btn-primary fw-semibold rounded-pill px-3" id="runWebsiteAuditButton" onclick="runWebsiteSeoAudit()">
+                        <i class="fa-solid fa-rotate me-1"></i> Run Live Crawl
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary fw-semibold rounded-pill px-3" id="exportAuditCsvButton" onclick="exportAuditReportCSV()" disabled>
                         <i class="fa-solid fa-download me-1"></i> Export Audit CSV
                     </button>
                 </div>
             </div>
 
+            <div class="small text-muted mb-3" id="websiteAuditStatus" role="status" aria-live="polite">No live crawl has run yet. The crawl reads public pages listed in <code>/sitemap.xml</code>.</div>
+
             <!-- Severity Filter Buttons -->
             <div class="card border-0 shadow-sm rounded-4 mb-4">
                 <div class="card-body p-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <div class="btn-group btn-group-sm" role="group">
-                        <button class="btn btn-outline-primary active fw-bold" onclick="filterAuditBySeverity('all', this)">All 100 Pages</button>
-                        <button class="btn btn-outline-danger fw-bold" onclick="filterAuditBySeverity('critical', this)">Critical (0)</button>
-                        <button class="btn btn-outline-warning text-dark fw-bold" onclick="filterAuditBySeverity('high', this)">High Priority (3)</button>
-                        <button class="btn btn-outline-secondary fw-bold" onclick="filterAuditBySeverity('medium', this)">Medium (12)</button>
-                        <button class="btn btn-outline-success fw-bold" onclick="filterAuditBySeverity('optimal', this)">Optimal (75)</button>
+                        <button class="btn btn-outline-primary active fw-bold" onclick="filterAuditBySeverity('all', this)">All Pages</button>
+                        <button class="btn btn-outline-danger fw-bold" onclick="filterAuditBySeverity('critical', this)">Critical</button>
+                        <button class="btn btn-outline-warning text-dark fw-bold" onclick="filterAuditBySeverity('high', this)">High Priority</button>
+                        <button class="btn btn-outline-secondary fw-bold" onclick="filterAuditBySeverity('medium', this)">Medium</button>
+                        <button class="btn btn-outline-success fw-bold" onclick="filterAuditBySeverity('optimal', this)">Optimal</button>
                     </div>
                     <div class="input-group input-group-sm" style="width: 250px;">
                         <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-solid fa-magnifying-glass"></i></span>
-                        <input type="text" class="form-control border-start-0" id="auditUrlSearch" placeholder="Search audited URL or title..." oninput="filterAuditPages()">
+                        <input type="text" class="form-control border-start-0" id="auditUrlSearch" placeholder="Search crawled URL or title..." oninput="filterAuditPages()">
                     </div>
                 </div>
             </div>
@@ -1071,14 +1076,14 @@
                                 <th>Title Tag & Length</th>
                                 <th>Meta Description</th>
                                 <th class="text-center">Schema Types</th>
-                                <th class="text-center">NAP Check</th>
+                                <th class="text-center">Indexability</th>
                                 <th class="text-center">Issues</th>
-                                <th class="text-center">Score</th>
+                                <th class="text-center">Technical Score</th>
                                 <th class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody id="auditPagesTableBody">
-                            <!-- Populated dynamically from embedded real audit JSON -->
+                            <tr><td colspan="8" class="text-center text-muted py-4">Run a live crawl to populate this table.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1403,7 +1408,7 @@
                     </p>
                 </div>
                 <span class="badge bg-success-subtle text-success border px-3 py-2 font-mono small">
-                    <i class="fa-solid fa-circle-check me-1"></i> All Core Systems Operational
+                    <i class="fa-solid fa-circle-check me-1"></i> Check each integration’s connection and data date
                 </span>
             </div>
 
@@ -1412,18 +1417,14 @@
                 <!-- Dynamically rendered via JS -->
             </div>
 
-            <!-- System Sync Activity Log -->
+            <!-- Static dashboard snapshot notice -->
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                 <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
-                    <h6 class="fw-bold font-display mb-0 text-dark"><i class="fa-solid fa-clock-rotate-left text-muted me-2"></i> Synchronization & Health Audit Trail</h6>
-                    <button class="btn btn-sm btn-link text-decoration-none p-0 text-primary small" onclick="refreshIntegrationLogs()"><i class="fa-solid fa-rotate me-1"></i> Refresh Logs</button>
+                    <h6 class="fw-bold font-display mb-0 text-dark"><i class="fa-solid fa-clock-rotate-left text-muted me-2"></i> Data Status</h6>
                 </div>
                 <div class="p-3 bg-light font-mono small" style="max-height: 240px; overflow-y: auto;" id="systemSyncLogs">
-                    <div>[2026-11-06 20:30:00 IST] <span class="text-success">[GSC_SYNC]</span> Automated queries and positions sync completed. 16 tracked queries active.</div>
-                    <div>[2026-11-06 19:15:22 IST] <span class="text-primary">[FIRESTORE]</span> Submissions listener attached: 48 leads loaded with 100% attribution.</div>
-                    <div>[2026-11-06 18:24:10 IST] <span class="text-success">[PAGE_AUDIT]</span> Real website audit parsed: 100 pages indexed with 98% average health.</div>
-                    <div>[2026-11-06 17:40:05 IST] <span class="text-warning">[ADS_GUARD]</span> Google Ads spend protection verified: Zero automated bid changes allowed.</div>
-                    <div>[2026-11-06 16:00:00 IST] <span class="text-info">[GEO_RADAR]</span> Verified Semrush local grid snapshot cached: 25 coordinate pins active.</div>
+                    <div class="text-info"><strong>Website audit:</strong> runs against the current sitemap when Module G is opened or Run Live Crawl is selected.</div>
+                    <div>Google Search Console: requires read-only OAuth access or a CSV import; imported data includes its source and import time.</div>
                 </div>
             </div>
         </section>
@@ -1485,7 +1486,7 @@
 
                     <div class="alert alert-light border small text-muted mb-4">
                         <strong class="text-dark">Executive Data Governance Notice:</strong>
-                        All figures reflect verified Google Search Console queries, authenticated Firestore inquiries, and verified ground SERP audits. No speculative or synthetic numbers are utilized.
+                        Website audit scores are diagnostic checks from the most recent live sitemap crawl, not Google ranking scores. Local rank figures remain saved snapshots. Search Console data is shown only after a read-only connection or CSV import; check the source and reporting range before sharing.
                     </div>
                 </div>
                 <div class="modal-footer bg-light border-top p-3 d-flex justify-content-between no-print">
@@ -1530,17 +1531,13 @@
     <!-- Leaflet.js Map Engine -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- EMBEDDED REAL AUDIT DATA (100 PAGES) -->
-    <script>
-        const REAL_AUDIT_DATA = {"generatedAt": "2026-11-01T17:20:00Z", "summary": {"totalPagesScanned": 100, "averageHealthScore": 98, "optimalPages": 100, "pagesWithIssues": 25, "napConsistentPages": 65, "totalKeywordsTracked": 12, "totalCompetitorsTracked": 8}, "napStandard": {"legalName": "SOLIS GREEN ENERGY SOLUTIONS", "phone": "+91 83018 49474", "phoneClean": "+918301849474", "whatsapp": "+91 83018 49474", "whatsappUrl": "https://wa.me/918301849474", "address": "Muthoor, Thiruvalla, Pathanamthitta, Kerala 689107", "postalCode": "689107", "geo": {"latitude": 9.3835, "longitude": 76.5741}, "website": "https://www.solisgreenindia.in/"}, "pages": [{"url": "/", "fullUrl": "https://www.solisgreenindia.in/", "title": "Solar Installation Kerala | \u20b978,000 Subsidy | Solis Green", "titleLength": 57, "desc": "Residential rooftop solar installation in Kerala with \u20b978,000 PM Surya Ghar subsidy, KSEB net metering & 5-year free AMC by Solis Green Energy.", "descLength": 143, "h1": "Residential Solar Installation Company in Kerala", "canonical": "https://www.solisgreenindia.in/", "hasOg": true, "hasSchema": true, "schemaTypes": ["AggregateRating", "Answer", "BreadcrumbList", "FAQPage", "GeoCoordinates", "ListItem", "LocalBusiness", "Offer", "OfferCatalog", "Person", "PostalAddress", "Question", "Rating", "Review", "Service"], "imagesTotal": 5, "imagesWithAlt": 5, "missingAlt": 0, "wordCount": 473, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/solar-installation-cost-kerala/", "fullUrl": "https://www.solisgreenindia.in/solar-installation-cost-kerala/", "title": "Solar Installation Cost in Kerala (2026) | Price After Subsidy | Solis Green", "titleLength": 76, "desc": "Complete rooftop solar installation cost in Kerala for 2026. Compare 2kW, 3kW, 5kW and 10kW pricing after \u20b978,000 PM Surya Ghar subsidy. Call 8301849474.", "descLength": 153, "h1": "Rooftop Solar Installation Cost in Kerala (2026)", "canonical": "https://www.solisgreenindia.in/solar-installation-cost-kerala/", "hasOg": false, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 450, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (76 chars, may truncate on Google Mobile)"], "score": 95, "grade": "A+", "category": "pricing"}, {"url": "/pm-suryaghar-subsidy-kerala/", "fullUrl": "https://www.solisgreenindia.in/pm-suryaghar-subsidy-kerala/", "title": "PM Surya Ghar Muft Bijli Yojana Kerala | \u20b978,000 Subsidy Guide & Calculator | Solis Green", "titleLength": 89, "desc": "Complete guide to PM Surya Ghar Muft Bijli Yojana in Kerala. Claim \u20b978,000 direct bank transfer subsidy, KSEB net metering & 300 units free monthly. Solis Green handles 100% portal filing.", "descLength": 188, "h1": "PM Surya Ghar Muft Bijli Yojana in Kerala", "canonical": "https://www.solisgreenindia.in/pm-suryaghar-subsidy-kerala/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "GeoCoordinates", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 1209, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (89 chars, may truncate on Google Mobile)", "Meta description is long (188 chars, Google may truncate)"], "score": 90, "grade": "A+", "category": "pricing"}, {"url": "/on-grid-solar/", "fullUrl": "https://www.solisgreenindia.in/on-grid-solar/", "title": "On-Grid Solar System in Kerala | KSEB Net Metering & \u20b978,000 Subsidy | Solis Green", "titleLength": 82, "desc": "Install a high-efficiency on-grid solar system in Kerala. Get flat \u20b978,000 PM Surya Ghar subsidy, KSEB bi-directional net metering & eliminate electricity bills. Call 8301849474.", "descLength": 178, "h1": "On-Grid Solar Systems in Kerala (Grid-Tied)", "canonical": "https://www.solisgreenindia.in/on-grid-solar/", "hasOg": false, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 554, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (82 chars, may truncate on Google Mobile)", "Meta description is long (178 chars, Google may truncate)"], "score": 90, "grade": "A+", "category": "services"}, {"url": "/hybrid-solar/", "fullUrl": "https://www.solisgreenindia.in/hybrid-solar/", "title": "Hybrid Solar System in Kerala | Solar + Battery Backup | Solis Green India", "titleLength": 74, "desc": "Get uninterrupted 24/7 power with a hybrid solar system in Kerala. High-density lithium battery backup during KSEB power cuts, grid export & \u20b978,000 subsidy. Call 8301849474.", "descLength": 174, "h1": "Hybrid Solar Systems in Kerala (Solar + Battery Storage)", "canonical": "https://www.solisgreenindia.in/hybrid-solar/", "hasOg": false, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 464, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (74 chars, may truncate on Google Mobile)"], "score": 95, "grade": "A+", "category": "services"}, {"url": "/3kw-solar-system-kerala-price/", "fullUrl": "https://www.solisgreenindia.in/3kw-solar-system-kerala-price/", "title": "3kW Solar System Price in Kerala (2026) | \u20b978,000 PM Subsidy Cost Breakdown", "titleLength": 75, "desc": "Detailed 3kW solar system price in Kerala for 2026. Get \u20b978,000 PM Surya Ghar subsidy, KSEB net metering, component breakdown & monthly savings. Net cost from \u20b91.17 Lakhs.", "descLength": 171, "h1": "3kW Solar System Price in Kerala (2026 Breakdown)", "canonical": "https://www.solisgreenindia.in/3kw-solar-system-kerala-price/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 955, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": ["Title is long (75 chars, may truncate on Google Mobile)"], "score": 95, "grade": "A+", "category": "pricing"}, {"url": "/3kw-vs-5kw-solar-system-kerala/", "fullUrl": "https://www.solisgreenindia.in/3kw-vs-5kw-solar-system-kerala/", "title": "3kW vs 5kW Solar System Kerala: Price, Subsidy & ROI Comparison", "titleLength": 63, "desc": "3kW vs 5kW rooftop solar comparison for Kerala homes. Compare KSEB bill savings, PM Surya Ghar subsidy (\u20b978,000), space needed, and payback period with Solis.", "descLength": 158, "h1": "3kW vs 5kW Solar System in Kerala: Which One Should You Choose?", "canonical": "https://www.solisgreenindia.in/3kw-vs-5kw-solar-system-kerala/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Article", "Organization"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 179, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": false, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/5kw-solar-system-kerala-price/", "fullUrl": "https://www.solisgreenindia.in/5kw-solar-system-kerala-price/", "title": "5kW Solar System Price in Kerala (2026) | \u20b978,000 Subsidy Breakdown | Solis Green", "titleLength": 81, "desc": "Detailed 5kW solar system price in Kerala for 2026. Calculate monthly savings, payback period, net cost after \u20b978,000 subsidy, and 6% SBI solar loan EMI. Call 8301849474.", "descLength": 170, "h1": "5kW Solar System Price in Kerala (2026 Breakdown)", "canonical": "https://www.solisgreenindia.in/5kw-solar-system-kerala-price/", "hasOg": false, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 644, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": ["Title is long (81 chars, may truncate on Google Mobile)"], "score": 95, "grade": "A+", "category": "pricing"}, {"url": "/about/", "fullUrl": "https://www.solisgreenindia.in/about/", "title": "About Solis Green India | Leading Solar Company in Kerala", "titleLength": 57, "desc": "About Solis Green India: 500+ residential & commercial rooftop solar installations across Kerala. 5+ years experience. Local engineering teams.", "descLength": 143, "h1": "Our Solar Journey in Kerala", "canonical": "https://www.solisgreenindia.in/about/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 561, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/best-solar-company-in-kerala/", "fullUrl": "https://www.solisgreenindia.in/best-solar-company-in-kerala/", "title": "Best Solar Company in Kerala | Solis Green India", "titleLength": 48, "desc": "Why Solis Green India is rated among the best solar companies in Kerala: 500+ installations, transparent 70:30 GST pricing & 5-year free AMC.", "descLength": 141, "h1": "Voted Among the Best Solar Companies in Kerala", "canonical": "https://www.solisgreenindia.in/best-solar-company-in-kerala/", "hasOg": true, "hasSchema": true, "schemaTypes": ["AggregateRating", "Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 279, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/careers/", "fullUrl": "https://www.solisgreenindia.in/careers/", "title": "Careers | Solis Green Energy Solutions", "titleLength": 38, "desc": "Join Solis Green Energy Solutions and build your career in Kerala's growing renewable energy industry. Actively hiring Solar Sales Person in Thiruvalla (\u20b920,000/mo + TA + Incentives), Engineers, and Technicians.", "descLength": 211, "h1": "Join Our Team at Solis Green Energy", "canonical": "https://www.solisgreenindia.in/careers/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 5, "imagesWithAlt": 5, "missingAlt": 0, "wordCount": 1463, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Meta description is long (211 chars, Google may truncate)"], "score": 95, "grade": "A+", "category": "core"}, {"url": "/careers/solar-sales-person/", "fullUrl": "https://www.solisgreenindia.in/careers/solar-sales-person/", "title": "Solar Sales Person - Thiruvalla | Solis Green Energy Solutions", "titleLength": 62, "desc": "We're hiring a Solar Sales Person for Thiruvalla & surrounding areas. Monthly package \u20b920,000 + Travel Allowance + Incentives. Freshers can also apply. Call/WhatsApp +91 83018 49474.", "descLength": 182, "h1": "Solar Sales Person", "canonical": "https://www.solisgreenindia.in/careers/solar-sales-person/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "Country", "JobPosting", "ListItem", "MonetaryAmount", "Organization", "Place", "PostalAddress", "PropertyValue", "QuantitativeValue"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 1043, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Meta description is long (182 chars, Google may truncate)"], "score": 95, "grade": "A+", "category": "core"}, {"url": "/careers/accounts-assistant/", "fullUrl": "https://www.solisgreenindia.in/careers/accounts-assistant/", "title": "Accounts Assistant | Careers at Solis Green Energy Solutions", "titleLength": 60, "desc": "Apply for the Accounts Assistant position at Solis Green Energy Solutions. Join our Administration team and help build sustainable energy in Kerala.", "descLength": 148, "h1": "Accounts Assistant", "canonical": "https://www.solisgreenindia.in/careers/accounts-assistant/", "hasOg": false, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 388, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/careers/customer-support-executive/", "fullUrl": "https://www.solisgreenindia.in/careers/customer-support-executive/", "title": "Customer Support Executive Career | Solis Green India", "titleLength": 53, "desc": "Career opportunity for Customer Support Executive at Solis Green Energy Solutions, Thiruvalla. Competitive salary, incentives, and growth.", "descLength": 138, "h1": "Customer Support Executive", "canonical": "https://www.solisgreenindia.in/careers/customer-support-executive/", "hasOg": true, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 393, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/careers/electrical-technician/", "fullUrl": "https://www.solisgreenindia.in/careers/electrical-technician/", "title": "Electrical Technician | Careers at Solis Green Energy Solutions", "titleLength": 63, "desc": "Apply for the Electrical Technician position at Solis Green Energy Solutions. Join our Engineering team and help build sustainable energy in Kerala.", "descLength": 148, "h1": "Electrical Technician", "canonical": "https://www.solisgreenindia.in/careers/electrical-technician/", "hasOg": false, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 406, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": false, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/careers/internship-program/", "fullUrl": "https://www.solisgreenindia.in/careers/internship-program/", "title": "Internship Program | Careers at Solis Green Energy Solutions", "titleLength": 60, "desc": "Apply for the Internship Program position at Solis Green Energy Solutions. Join our Engineering/Sales team and help build sustainable energy in Kerala.", "descLength": 151, "h1": "Internship Program", "canonical": "https://www.solisgreenindia.in/careers/internship-program/", "hasOg": false, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 397, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/careers/marketing-executive/", "fullUrl": "https://www.solisgreenindia.in/careers/marketing-executive/", "title": "Marketing Executive | Careers at Solis Green Energy Solutions", "titleLength": 61, "desc": "Apply for the Marketing Executive position at Solis Green Energy Solutions. Join our Sales team and help build sustainable energy in Kerala.", "descLength": 140, "h1": "Marketing Executive", "canonical": "https://www.solisgreenindia.in/careers/marketing-executive/", "hasOg": false, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 398, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/careers/office-administrator/", "fullUrl": "https://www.solisgreenindia.in/careers/office-administrator/", "title": "Office Administrator | Careers at Solis Green Energy Solutions", "titleLength": 62, "desc": "Apply for the Office Administrator position at Solis Green Energy Solutions. Join our Administration team and help build sustainable energy in Kerala.", "descLength": 150, "h1": "Office Administrator", "canonical": "https://www.solisgreenindia.in/careers/office-administrator/", "hasOg": false, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 392, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/careers/sales-executive/", "fullUrl": "https://www.solisgreenindia.in/careers/sales-executive/", "title": "Sales Executive | Careers at Solis Green Energy Solutions", "titleLength": 57, "desc": "Apply for the Sales Executive position at Solis Green Energy Solutions. Join our Sales team and help build sustainable energy in Kerala.", "descLength": 136, "h1": "Sales Executive", "canonical": "https://www.solisgreenindia.in/careers/sales-executive/", "hasOg": false, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 415, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/careers/solar-installation-technician/", "fullUrl": "https://www.solisgreenindia.in/careers/solar-installation-technician/", "title": "Solar Installation Technician Job | Solis Green India", "titleLength": 53, "desc": "Hiring Solar Installation Technicians & Electricians at Solis Green Energy Solutions, Thiruvalla. Join Kerala's leading solar EPC team.", "descLength": 135, "h1": "Solar Installation Technician", "canonical": "https://www.solisgreenindia.in/careers/solar-installation-technician/", "hasOg": true, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 404, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/careers/solar-project-engineer/", "fullUrl": "https://www.solisgreenindia.in/careers/solar-project-engineer/", "title": "Solar Project Engineer | Careers at Solis Green Energy Solutions", "titleLength": 64, "desc": "Apply for the Solar Project Engineer position at Solis Green Energy Solutions. Join our Engineering team and help build sustainable energy in Kerala.", "descLength": 149, "h1": "Solar Project Engineer", "canonical": "https://www.solisgreenindia.in/careers/solar-project-engineer/", "hasOg": false, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 430, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": false, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "projects"}, {"url": "/careers/solar-site-supervisor/", "fullUrl": "https://www.solisgreenindia.in/careers/solar-site-supervisor/", "title": "Solar Site Supervisor | Careers at Solis Green Energy Solutions", "titleLength": 63, "desc": "Apply for the Solar Site Supervisor position at Solis Green Energy Solutions. Join our Operations team and help build sustainable energy in Kerala.", "descLength": 147, "h1": "Solar Site Supervisor", "canonical": "https://www.solisgreenindia.in/careers/solar-site-supervisor/", "hasOg": false, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 413, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": false, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/careers/store-keeper/", "fullUrl": "https://www.solisgreenindia.in/careers/store-keeper/", "title": "Store Keeper | Careers at Solis Green Energy Solutions", "titleLength": 54, "desc": "Apply for the Store Keeper position at Solis Green Energy Solutions. Join our Operations team and help build sustainable energy in Kerala.", "descLength": 138, "h1": "Store Keeper", "canonical": "https://www.solisgreenindia.in/careers/store-keeper/", "hasOg": false, "hasSchema": true, "schemaTypes": ["JobPosting", "Organization", "Place", "PostalAddress"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 387, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/cities/", "fullUrl": "https://www.solisgreenindia.in/cities/", "title": "Solar Installation Across Kerala Cities | Solis Green", "titleLength": 53, "desc": "Explore rooftop solar installation coverage across Kottayam, Pathanamthitta, Alappuzha, Kollam, and Thiruvananthapuram by Solis Green India.", "descLength": 140, "h1": "Solar Service Areas Across Kerala", "canonical": "https://www.solisgreenindia.in/cities/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 1337, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/contact/", "fullUrl": "https://www.solisgreenindia.in/contact/", "title": "Contact Solis Green India | Call, WhatsApp or Visit Solar Office in Kerala", "titleLength": 74, "desc": "Contact Solis Green India for solar panel installation in Kerala. Call 8301849474, WhatsApp or visit our Thiruvalla office. Free site survey & subsidy support.", "descLength": 159, "h1": "Connect With Solar Experts", "canonical": "https://www.solisgreenindia.in/contact/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "GeoCoordinates", "ListItem", "LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 305, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (74 chars, may truncate on Google Mobile)"], "score": 95, "grade": "A+", "category": "core"}, {"url": "/contact/locations/", "fullUrl": "https://www.solisgreenindia.in/contact/locations/", "title": "Solar Service Locations in Kerala | Solis Green India", "titleLength": 53, "desc": "Find Solis Green Energy service locations across Pathanamthitta, Kottayam, Alappuzha, Kollam, and Trivandrum. Fast local site surveys.", "descLength": 134, "h1": "Our Service Locations", "canonical": "https://www.solisgreenindia.in/contact/locations/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 986, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/learn/", "fullUrl": "https://www.solisgreenindia.in/learn/", "title": "Solar Knowledge Hub | Learn About Solar Energy | Solis Green Energy", "titleLength": 67, "desc": "Explore our comprehensive Solar Knowledge Hub. Learn about solar basics, MNRE subsidies, net metering, inverters, panels, and read in-depth case studies for Kerala.", "descLength": 164, "h1": "Solar Knowledge Hub", "canonical": "https://www.solisgreenindia.in/learn/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 3, "imagesWithAlt": 3, "missingAlt": 0, "wordCount": 172, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": false, "isConsistent": false}, "issues": ["Title is long (67 chars, may truncate on Google Mobile)"], "score": 95, "grade": "A+", "category": "core"}, {"url": "/learn/battery/", "fullUrl": "https://www.solisgreenindia.in/learn/battery/", "title": "Battery Storage | Knowledge Hub | Solis Green Energy", "titleLength": 52, "desc": "Read our extensive collection of articles on Battery Storage. Learn everything you need to know about switching to solar with Solis Green Energy.", "descLength": 145, "h1": "Battery Storage", "canonical": "https://www.solisgreenindia.in/learn/battery/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 182, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/learn/case-studies/", "fullUrl": "https://www.solisgreenindia.in/learn/case-studies/", "title": "Case Studies | Knowledge Hub | Solis Green Energy", "titleLength": 49, "desc": "Read our extensive collection of articles on Case Studies. Learn everything you need to know about switching to solar with Solis Green Energy.", "descLength": 142, "h1": "Case Studies", "canonical": "https://www.solisgreenindia.in/learn/case-studies/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 182, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/learn/emi/", "fullUrl": "https://www.solisgreenindia.in/learn/emi/", "title": "EMI & Finance | Knowledge Hub | Solis Green Energy", "titleLength": 50, "desc": "Read our extensive collection of articles on EMI & Finance. Learn everything you need to know about switching to solar with Solis Green Energy.", "descLength": 143, "h1": "EMI & Finance", "canonical": "https://www.solisgreenindia.in/learn/emi/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 182, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/learn/inverters/", "fullUrl": "https://www.solisgreenindia.in/learn/inverters/", "title": "Inverters | Knowledge Hub | Solis Green Energy", "titleLength": 46, "desc": "Read our extensive collection of articles on Inverters. Learn everything you need to know about switching to solar with Solis Green Energy.", "descLength": 139, "h1": "Inverters", "canonical": "https://www.solisgreenindia.in/learn/inverters/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 168, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/learn/maintenance/", "fullUrl": "https://www.solisgreenindia.in/learn/maintenance/", "title": "Maintenance | Knowledge Hub | Solis Green Energy", "titleLength": 48, "desc": "Read our extensive collection of articles on Maintenance. Learn everything you need to know about switching to solar with Solis Green Energy.", "descLength": 141, "h1": "Maintenance", "canonical": "https://www.solisgreenindia.in/learn/maintenance/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 168, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/learn/net-metering/", "fullUrl": "https://www.solisgreenindia.in/learn/net-metering/", "title": "Net Metering | Knowledge Hub | Solis Green Energy", "titleLength": 49, "desc": "Read our extensive collection of articles on Net Metering. Learn everything you need to know about switching to solar with Solis Green Energy.", "descLength": 142, "h1": "Net Metering", "canonical": "https://www.solisgreenindia.in/learn/net-metering/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 182, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/learn/panels/", "fullUrl": "https://www.solisgreenindia.in/learn/panels/", "title": "Solar Panels | Knowledge Hub | Solis Green Energy", "titleLength": 49, "desc": "Read our extensive collection of articles on Solar Panels. Learn everything you need to know about switching to solar with Solis Green Energy.", "descLength": 142, "h1": "Solar Panels", "canonical": "https://www.solisgreenindia.in/learn/panels/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 182, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/learn/savings-calculator/", "fullUrl": "https://www.solisgreenindia.in/learn/savings-calculator/", "title": "Calculators | Knowledge Hub | Solis Green Energy", "titleLength": 48, "desc": "Read our extensive collection of articles on Calculators. Learn everything you need to know about switching to solar with Solis Green Energy.", "descLength": 141, "h1": "Calculators", "canonical": "https://www.solisgreenindia.in/learn/savings-calculator/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 168, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/learn/solar-basics/", "fullUrl": "https://www.solisgreenindia.in/learn/solar-basics/", "title": "Solar Basics | Knowledge Hub | Solis Green Energy", "titleLength": 49, "desc": "Read our extensive collection of articles on Solar Basics. Learn everything you need to know about switching to solar with Solis Green Energy.", "descLength": 142, "h1": "Solar Basics", "canonical": "https://www.solisgreenindia.in/learn/solar-basics/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 182, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/learn/subsidy-guide/", "fullUrl": "https://www.solisgreenindia.in/learn/subsidy-guide/", "title": "Subsidy Guide | Knowledge Hub | Solis Green Energy", "titleLength": 50, "desc": "Read our extensive collection of articles on Subsidy Guide. Learn everything you need to know about switching to solar with Solis Green Energy.", "descLength": 143, "h1": "Subsidy Guide", "canonical": "https://www.solisgreenindia.in/learn/subsidy-guide/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "WebPage"], "imagesTotal": 4, "imagesWithAlt": 4, "missingAlt": 0, "wordCount": 182, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": true, "isConsistent": false}, "issues": ["Thin content (182 words)"], "score": 95, "grade": "A+", "category": "pricing"}, {"url": "/pm-suryaghar-subsidy-kottayam/", "fullUrl": "https://www.solisgreenindia.in/pm-suryaghar-subsidy-kottayam/", "title": "PM Surya Ghar Subsidy Kottayam | Solis Green India", "titleLength": 50, "desc": "PM Surya Ghar rooftop solar subsidy guide for Kottayam district. Claim up to \u20b978,000 DBT subsidy with Solis Green Energy Solutions.", "descLength": 131, "h1": "PM Surya Ghar Solar Subsidy in Kottayam", "canonical": "https://www.solisgreenindia.in/pm-suryaghar-subsidy-kottayam/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 361, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "pricing"}, {"url": "/pm-suryaghar-subsidy-pathanamthitta/", "fullUrl": "https://www.solisgreenindia.in/pm-suryaghar-subsidy-pathanamthitta/", "title": "PM Surya Ghar Subsidy Pathanamthitta | Solis Green", "titleLength": 50, "desc": "Complete PM Surya Ghar solar subsidy guide for Pathanamthitta. Get \u20b978,000 MNRE subsidy, eligibility criteria & KSEB approval support.", "descLength": 134, "h1": "PM Surya Ghar Solar Subsidy in Pathanamthitta", "canonical": "https://www.solisgreenindia.in/pm-suryaghar-subsidy-pathanamthitta/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 370, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "pricing"}, {"url": "/privacy-policy/", "fullUrl": "https://www.solisgreenindia.in/privacy-policy/", "title": "Privacy Policy | Solis Green Energy Solutions Kerala", "titleLength": 52, "desc": "Privacy Policy for Solis Green Energy Solutions. Learn how we protect your personal information, consultation inquiries, and rooftop solar data.", "descLength": 144, "h1": "Privacy Policy", "canonical": "https://www.solisgreenindia.in/privacy-policy/", "hasOg": true, "hasSchema": true, "schemaTypes": ["WebPage"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 162, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": false, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/projects/", "fullUrl": "https://www.solisgreenindia.in/projects/", "title": "Solar Projects Portfolio Kerala | Solis Green India", "titleLength": 51, "desc": "Explore rooftop solar installation projects across Kerala completed by Solis Green Energy Solutions. 500+ residential and commercial systems.", "descLength": 141, "h1": "Our Solar Projects Across Kerala", "canonical": "https://www.solisgreenindia.in/projects/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ItemList", "ListItem"], "imagesTotal": 5, "imagesWithAlt": 5, "missingAlt": 0, "wordCount": 256, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "projects"}, {"url": "/projects/karunagappally/", "fullUrl": "https://www.solisgreenindia.in/projects/karunagappally/", "title": "Solar Project in Karunagappally | Solis Green India", "titleLength": 51, "desc": "3kW on-grid rooftop solar installation in Karunagappally, Kollam with PM Surya Ghar subsidy and KSEB net-metering. Solis Green Energy.", "descLength": 134, "h1": "3kW On-Grid Solar EPC Project \u2013 Karunagappally", "canonical": "https://www.solisgreenindia.in/projects/karunagappally/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 3, "imagesWithAlt": 3, "missingAlt": 0, "wordCount": 152, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": false, "hasAddress": false, "isConsistent": false}, "issues": ["Thin content (152 words)"], "score": 95, "grade": "A+", "category": "projects"}, {"url": "/projects/kollam/", "fullUrl": "https://www.solisgreenindia.in/projects/kollam/", "title": "Solar Projects in Kollam District | Solis Green India", "titleLength": 53, "desc": "Residential and commercial rooftop solar installations across Kollam district with KSEB net-metering and government subsidies by Solis Green.", "descLength": 141, "h1": "Solar EPC Projects Executed in Kollam District", "canonical": "https://www.solisgreenindia.in/projects/kollam/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 201, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": ["Thin content (201 words)"], "score": 95, "grade": "A+", "category": "projects"}, {"url": "/projects/thiruvalla/", "fullUrl": "https://www.solisgreenindia.in/projects/thiruvalla/", "title": "Solar Projects in Thiruvalla | Solis Green India", "titleLength": 48, "desc": "Rooftop solar installations in Thiruvalla, Muthoor, and surrounding Central Travancore NRI villas by Solis Green Energy Solutions.", "descLength": 130, "h1": "Residential Solar Project in Thiruvalla \u2013 5kWp On-Grid", "canonical": "https://www.solisgreenindia.in/projects/thiruvalla/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 3, "imagesWithAlt": 3, "missingAlt": 0, "wordCount": 189, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Thin content (189 words)"], "score": 95, "grade": "A+", "category": "projects"}, {"url": "/residential-solar/", "fullUrl": "https://www.solisgreenindia.in/residential-solar/", "title": "Residential Solar Systems Kerala | Solis Green India", "titleLength": 52, "desc": "Residential solar systems in Kerala: Save up to 80% on bills with PM Surya Ghar subsidy & SBI 6% loan. 1kW to 10kW rooftop plants. Free quote today.", "descLength": 148, "h1": "Residential Solar Solutions for Kerala Homes", "canonical": "https://www.solisgreenindia.in/residential-solar/", "hasOg": true, "hasSchema": true, "schemaTypes": ["AggregateOffer", "Brand", "BreadcrumbList", "ListItem", "Product"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 632, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/services/", "fullUrl": "https://www.solisgreenindia.in/services/", "title": "Solar Energy Services in Kerala | Solis Green India", "titleLength": 51, "desc": "Comprehensive solar services in Kerala: Residential rooftop solar, commercial EPC, solar net metering, maintenance & KSEB approvals. Call 8301849474.", "descLength": 149, "h1": "Complete Solar Energy Solutions in Kerala", "canonical": "https://www.solisgreenindia.in/services/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 1249, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "services"}, {"url": "/services/commercial-solar/", "fullUrl": "https://www.solisgreenindia.in/services/commercial-solar/", "title": "Commercial Solar Systems Kerala | Solis Green India", "titleLength": 51, "desc": "Commercial & industrial solar systems in Kerala with accelerated tax depreciation & KSEB HT/LT net-metering. Solis Green Energy Solutions.", "descLength": 138, "h1": "Commercial Solar Solutions", "canonical": "https://www.solisgreenindia.in/services/commercial-solar/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "Service"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 1389, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "services"}, {"url": "/services/industrial-solar/", "fullUrl": "https://www.solisgreenindia.in/services/industrial-solar/", "title": "Industrial Solar Power Plants Kerala | Solis Green India", "titleLength": 56, "desc": "High-capacity industrial rooftop solar power plants in Kerala. Cut manufacturing power costs with turnkey EPC execution by Solis Green Energy.", "descLength": 142, "h1": "Industrial Solar Power Plants", "canonical": "https://www.solisgreenindia.in/services/industrial-solar/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "Service"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 1403, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "services"}, {"url": "/services/residential-solar/", "fullUrl": "https://www.solisgreenindia.in/services/residential-solar/", "title": "Residential Solar in Kerala | Subsidy & Loans | Solis Green", "titleLength": 59, "desc": "Residential rooftop solar in Kerala with \u20b978,000 PM Surya Ghar subsidy, KSEB net-metering & SBI 10-year loan support. Free survey: 8301849474.", "descLength": 142, "h1": "\ud83d\udea8 Premium Residential Solar Solutions for Kerala Homes", "canonical": "https://www.solisgreenindia.in/services/residential-solar/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "Offer", "PostalAddress", "Service", "State"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 2085, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "services"}, {"url": "/services/solar-maintenance/", "fullUrl": "https://www.solisgreenindia.in/services/solar-maintenance/", "title": "Solar Panel AMC & Maintenance Kerala | Solis Green India", "titleLength": 56, "desc": "Professional solar panel cleaning, inverter diagnostics, and preventive AMC maintenance across Kerala by certified technicians. Call 8301849474.", "descLength": 144, "h1": "Solar Maintenance Services", "canonical": "https://www.solisgreenindia.in/services/solar-maintenance/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "Service"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 1775, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "services"}, {"url": "/solar-company-in-alappuzha/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-alappuzha/", "title": "Solar Company in Alappuzha | Coastal Solar Installers & Subsidy | Solis Green", "titleLength": 77, "desc": "Leading solar company in Alappuzha. Marine-grade coastal rooftop solar for homes, resorts & businesses. \u20b978,000 PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 171, "h1": "Solar Company in Alappuzha District \u2013 Rooftop Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-alappuzha/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 645, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (77 chars, may truncate on Google Mobile)"], "score": 95, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-alappuzha/alappuzha/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-alappuzha/alappuzha/", "title": "Solar Company in Alappuzha | Solis Green India", "titleLength": 46, "desc": "Solar company in Alappuzha by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 136, "h1": "Solar Company in Alappuzha \u2013 On-Grid, Hybrid & Off-Grid Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-alappuzha/alappuzha/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 398, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-alappuzha/ambalapuzha/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-alappuzha/ambalapuzha/", "title": "Solar Company in Ambalapuzha | Solis Green India", "titleLength": 48, "desc": "Solar company in Ambalapuzha by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 138, "h1": "Solar Company in Ambalapuzha", "canonical": "https://www.solisgreenindia.in/solar-company-in-alappuzha/ambalapuzha/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 369, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-alappuzha/chengannur/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-alappuzha/chengannur/", "title": "Solar Company in Chengannur | Solis Green India", "titleLength": 47, "desc": "Solar company in Chengannur by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 137, "h1": "Solar Company in Chengannur \u2013 On-Grid, Hybrid & Off-Grid Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-alappuzha/chengannur/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 419, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-alappuzha/cherthala/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-alappuzha/cherthala/", "title": "Solar Company in Cherthala | Solis Green India", "titleLength": 46, "desc": "Solar company in Cherthala by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 136, "h1": "Solar Company in Cherthala", "canonical": "https://www.solisgreenindia.in/solar-company-in-alappuzha/cherthala/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 350, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-alappuzha/haripad/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-alappuzha/haripad/", "title": "Solar Company in Haripad | Solis Green India", "titleLength": 44, "desc": "Solar company in Haripad by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 134, "h1": "Solar Company in Haripad", "canonical": "https://www.solisgreenindia.in/solar-company-in-alappuzha/haripad/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 356, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-alappuzha/kayamkulam/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-alappuzha/kayamkulam/", "title": "Solar Company in Kayamkulam | Solis Green India", "titleLength": 47, "desc": "Solar company in Kayamkulam by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 137, "h1": "Solar Company in Kayamkulam", "canonical": "https://www.solisgreenindia.in/solar-company-in-alappuzha/kayamkulam/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 359, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-alappuzha/kuttanad/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-alappuzha/kuttanad/", "title": "Solar Company in Kuttanad | Solis Green India", "titleLength": 45, "desc": "Solar company in Kuttanad by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 135, "h1": "Solar Company in Kuttanad", "canonical": "https://www.solisgreenindia.in/solar-company-in-alappuzha/kuttanad/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 376, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-alappuzha/mavelikkara/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-alappuzha/mavelikkara/", "title": "Solar Company in Mavelikkara | Solis Green India", "titleLength": 48, "desc": "Solar company in Mavelikkara by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 138, "h1": "Solar Company in Mavelikkara \u2013 On-Grid, Hybrid & Off-Grid Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-alappuzha/mavelikkara/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 410, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kollam/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kollam/", "title": "Solar Company in Kollam | Industrial & Home Solar Installers | Solis Green", "titleLength": 74, "desc": "Leading solar company in Kollam. Commercial rooftop solar for cashew factories, institutions & homes. Claim \u20b978,000 PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 175, "h1": "Solar Installation Company in Kollam District", "canonical": "https://www.solisgreenindia.in/solar-company-in-kollam/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 647, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (74 chars, may truncate on Google Mobile)"], "score": 95, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kollam/anchal/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kollam/anchal/", "title": "Solar Company in Anchal | Solis Green India", "titleLength": 43, "desc": "Solar company in Anchal by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 133, "h1": "Solar Company in Anchal", "canonical": "https://www.solisgreenindia.in/solar-company-in-kollam/anchal/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 363, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kollam/chadayamangalam/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kollam/chadayamangalam/", "title": "Solar Company in Chadayamangalam | Solis Green India", "titleLength": 52, "desc": "Solar company in Chadayamangalam by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 142, "h1": "Solar Company in Chadayamangalam, Kollam", "canonical": "https://www.solisgreenindia.in/solar-company-in-kollam/chadayamangalam/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 541, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kollam/karunagappally/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kollam/karunagappally/", "title": "Solar Company in Karunagappally | Solis Green India", "titleLength": 51, "desc": "Solar company in Karunagappally by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 141, "h1": "Solar Installation Company in Karunagappally \u2013 MNRE Approved Solar EPC", "canonical": "https://www.solisgreenindia.in/solar-company-in-kollam/karunagappally/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 310, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kollam/kollam/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kollam/kollam/", "title": "Solar Company in Kollam | Solis Green India", "titleLength": 43, "desc": "Solar company in Kollam by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 133, "h1": "Solar Company in Kollam \u2013 On-Grid, Hybrid & Off-Grid Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-kollam/kollam/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 393, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kollam/kottarakara/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kollam/kottarakara/", "title": "Solar Company in Kottarakkara | Solis Green India", "titleLength": 49, "desc": "Solar company in Kottarakkara by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 139, "h1": "Solar Company in Kottarakkara \u2013 On-Grid, Hybrid & Off-Grid Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-kollam/kottarakara/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 379, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kollam/paravur/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kollam/paravur/", "title": "Solar Company in Paravur | Solis Green India", "titleLength": 44, "desc": "Solar company in Paravur by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 134, "h1": "Best Solar Company in Paravur \u2013 On\u2011Grid, Hybrid & Off\u2011Grid Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-kollam/paravur/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "City", "GeoCoordinates", "ListItem", "LocalBusiness", "Offer", "OfferCatalog", "PostalAddress", "Service"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 606, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kollam/punalur/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kollam/punalur/", "title": "Solar Company in Punalur | Solis Green India", "titleLength": 44, "desc": "Solar company in Punalur by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 134, "h1": "Best Solar Company in Punalur \u2013 On\u2011Grid, Hybrid & Off\u2011Grid Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-kollam/punalur/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "City", "GeoCoordinates", "ListItem", "LocalBusiness", "Offer", "OfferCatalog", "PostalAddress", "Service"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 598, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kottayam/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kottayam/", "title": "Solar Company in Kottayam | Best Solar Installer & PM Subsidy | Solis Green", "titleLength": 75, "desc": "Top-rated solar company in Kottayam. Residential & commercial rooftop solar, \u20b978,000 PM Surya Ghar subsidy, Enphase microinverters & KSEB net metering. Call 8301849474.", "descLength": 168, "h1": "Solar Installation Company in Kottayam District", "canonical": "https://www.solisgreenindia.in/solar-company-in-kottayam/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 675, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (75 chars, may truncate on Google Mobile)"], "score": 95, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kottayam/changanacherry/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kottayam/changanacherry/", "title": "Solar Company in Changanacherry | Solis Green India", "titleLength": 51, "desc": "Solar company in Changanacherry & surrounding Thrickodithanam, Karukachal, Chingavanam by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 196, "h1": "Solar Company in Changanacherry \u2013 On-Grid, Hybrid & Off-Grid Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-kottayam/changanacherry/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 688, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Meta description is long (196 chars, Google may truncate)"], "score": 95, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kottayam/erattupetta/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kottayam/erattupetta/", "title": "Solar Company in Erattupetta | Solis Green India", "titleLength": 48, "desc": "Solar company in Erattupetta by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 138, "h1": "Solar Company in Erattupetta \u2013 Trusted Rooftop Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-kottayam/erattupetta/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 362, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kottayam/ettumanoor/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kottayam/ettumanoor/", "title": "Solar Company in Ettumanoor | Solis Green India", "titleLength": 47, "desc": "Solar company in Ettumanoor by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 137, "h1": "Solar Company in Ettumanoor", "canonical": "https://www.solisgreenindia.in/solar-company-in-kottayam/ettumanoor/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 376, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kottayam/kanjirappally/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kottayam/kanjirappally/", "title": "Solar Company in Kanjirappally | Solis Green India", "titleLength": 50, "desc": "Solar company in Kanjirappally by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 140, "h1": "Solar Company in Kanjirappally \u2013 Home, Commercial & Plantation Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-kottayam/kanjirappally/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 365, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kottayam/kottayam-town/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kottayam/kottayam-town/", "title": "Solar Company in Kottayam Town | Solis Green India", "titleLength": 50, "desc": "Solar company in Kottayam Town, Puthuppalli, Manarcadu & Chingavanam by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 178, "h1": "Solar Company in Kottayam Town", "canonical": "https://www.solisgreenindia.in/solar-company-in-kottayam/kottayam-town/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 580, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": ["Meta description is long (178 chars, Google may truncate)"], "score": 95, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kottayam/kumarakom/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kottayam/kumarakom/", "title": "Solar Company in Kumarakom | Solis Green India", "titleLength": 46, "desc": "Solar company in Kumarakom by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 136, "h1": "Solar Company in Kumarakom", "canonical": "https://www.solisgreenindia.in/solar-company-in-kottayam/kumarakom/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 367, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kottayam/kuravilangad/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kottayam/kuravilangad/", "title": "Solar Company in Kuravilangad | Solis Green India", "titleLength": 49, "desc": "Solar company in Kuravilangad by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 139, "h1": "Solar Company in Kuravilangad", "canonical": "https://www.solisgreenindia.in/solar-company-in-kottayam/kuravilangad/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 374, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kottayam/pala/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kottayam/pala/", "title": "Solar Company in Pala | Solis Green India", "titleLength": 41, "desc": "Solar company in Pala by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 131, "h1": "Solar Company in Pala", "canonical": "https://www.solisgreenindia.in/solar-company-in-kottayam/pala/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 349, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-kottayam/vaikom/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-kottayam/vaikom/", "title": "Solar Company in Vaikom | Solis Green India", "titleLength": 43, "desc": "Solar company in Vaikom by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 133, "h1": "Solar Company in Vaikom", "canonical": "https://www.solisgreenindia.in/solar-company-in-kottayam/vaikom/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 376, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-pathanamthitta/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/", "title": "Solar Company in Pathanamthitta | Best Solar Installer & Subsidy | Solis Green", "titleLength": 78, "desc": "Looking for the best solar company in Pathanamthitta? Solis Green provides PM Surya Ghar \u20b978,000 subsidy, KSEB net metering & 24hr site visits in Thiruvalla, Adoor, Ranni, Konni. Call 8301849474.", "descLength": 195, "h1": "Solar Company in Pathanamthitta District", "canonical": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "GeoCoordinates", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 778, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (78 chars, may truncate on Google Mobile)", "Meta description is long (195 chars, Google may truncate)"], "score": 90, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-pathanamthitta/adoor/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/adoor/", "title": "Solar Company in Adoor | Solis Green India", "titleLength": 42, "desc": "Solar company in Adoor by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 132, "h1": "Solar Company in Adoor: The Trusted Choice for Southern Pathanamthitta", "canonical": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/adoor/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "SolarEnergySystemInstaller"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 168, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Thin content (168 words)"], "score": 95, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-pathanamthitta/elanthoor/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/elanthoor/", "title": "Solar Company in Elanthoor | Solis Green India", "titleLength": 46, "desc": "Solar company in Elanthoor by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 136, "h1": "Solar Company in Elanthoor", "canonical": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/elanthoor/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 335, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-pathanamthitta/konni/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/konni/", "title": "Solar Company in Konni | Solis Green India", "titleLength": 42, "desc": "Solar company in Konni by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 132, "h1": "Solar Company in Konni", "canonical": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/konni/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 380, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-pathanamthitta/kozhencherry/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/kozhencherry/", "title": "Solar Company in Kozhencherry | Solis Green India", "titleLength": 49, "desc": "Solar company in Kozhencherry, Kumbanad, Pullad & Aranmula by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 168, "h1": "Solar Company in Kozhencherry \u2013 On-Grid, Hybrid & Off-Grid Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/kozhencherry/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 616, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-pathanamthitta/mallappally/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/mallappally/", "title": "Solar Company in Mallappally | Solis Green India", "titleLength": 48, "desc": "Solar company in Mallappally by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 138, "h1": "Solar Company in Mallappally \u2013 On-Grid, Hybrid & Off-Grid Solar Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/mallappally/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 426, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-pathanamthitta/pandalam/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/pandalam/", "title": "Solar Company in Pandalam | Solis Green India", "titleLength": 45, "desc": "Solar company in Pandalam by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 135, "h1": "Solar Company in Pandalam", "canonical": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/pandalam/", "hasOg": true, "hasSchema": true, "schemaTypes": ["LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 337, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-pathanamthitta/ranni/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/ranni/", "title": "Solar Company in Ranni | Solis Green India", "titleLength": 42, "desc": "Solar company in Ranni by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 132, "h1": "Solar Company in Ranni: High-Range & Plantation Specialists", "canonical": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/ranni/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "City", "ListItem", "PostalAddress", "SolarEnergySystemInstaller"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 320, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-pathanamthitta/thiruvalla/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/thiruvalla/", "title": "Solar Company in Thiruvalla | Best Solar Installer & PM Subsidy | Solis Green India", "titleLength": 83, "desc": "Top rated solar company & best solar installer in Thiruvalla by Solis Green India. Rooftop solar panel installation, \u20b978,000 PM Surya Ghar subsidy & KSEB net metering approval. Call 8301849474.", "descLength": 193, "h1": "Solar Company in Thiruvalla \u2013 On-Grid Solar Panel Installation Experts", "canonical": "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/thiruvalla/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 1175, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (83 chars, may truncate on Google Mobile)", "Meta description is long (193 chars, Google may truncate)"], "score": 90, "grade": "A+", "category": "districts"}, {"url": "/solar-company-in-thiruvananthapuram/", "fullUrl": "https://www.solisgreenindia.in/solar-company-in-thiruvananthapuram/", "title": "Solar Company in Thiruvananthapuram | Solis Green India", "titleLength": 55, "desc": "Solar company in Thiruvananthapuram by Solis Green India. Rooftop solar installation, PM Surya Ghar subsidy & KSEB net metering. Call 8301849474.", "descLength": 145, "h1": "Solar Energy Solutions in Thiruvananthapuram", "canonical": "https://www.solisgreenindia.in/solar-company-in-thiruvananthapuram/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "City", "ListItem", "LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 424, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "districts"}, {"url": "/solar-company-near-me/", "fullUrl": "https://www.solisgreenindia.in/solar-company-near-me/", "title": "Solar Company Near Me in Kerala | Solis Green India", "titleLength": 51, "desc": "Looking for a trusted solar company near you in Kerala? Solis Green India provides rooftop solar, \u20b978,000 subsidy & 25-year panel warranty.", "descLength": 139, "h1": "Top Rated Solar Company Near You", "canonical": "https://www.solisgreenindia.in/solar-company-near-me/", "hasOg": true, "hasSchema": true, "schemaTypes": ["AggregateRating", "BreadcrumbList", "ListItem", "LocalBusiness", "PostalAddress"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 241, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/solar-consultant-kerala/", "fullUrl": "https://www.solisgreenindia.in/solar-consultant-kerala/", "title": "Solar Energy Consultant in Kerala | Solis Green India", "titleLength": 53, "desc": "Expert solar energy consulting in Kerala. Feasibility analysis, KSEB transformer capacity checks & PM Surya Ghar assistance by Solis Green.", "descLength": 139, "h1": "Professional Solar Consulting & Energy Audits in Kerala", "canonical": "https://www.solisgreenindia.in/solar-consultant-kerala/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "Question", "Service", "State"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 376, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/solar-consultant-near-me/", "fullUrl": "https://www.solisgreenindia.in/solar-consultant-near-me/", "title": "Solar Consultant Near Me in Kerala | Solis Green India", "titleLength": 54, "desc": "Certified rooftop solar consultants near you in Kerala. Free site inspection, shade analysis, and KSEB net-metering paperwork support.", "descLength": 134, "h1": "Expert Solar Consultant Near You", "canonical": "https://www.solisgreenindia.in/solar-consultant-near-me/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 219, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/solar-installation-cost-kottayam/", "fullUrl": "https://www.solisgreenindia.in/solar-installation-cost-kottayam/", "title": "Solar Installation Cost in Kottayam | Solis Green India", "titleLength": 55, "desc": "Detailed 3kW, 5kW, and 10kW solar system price guide for Kottayam homes. Net pricing after \u20b978,000 PM Surya Ghar subsidy and EMI options.", "descLength": 137, "h1": "Solar Installation Cost in Kottayam", "canonical": "https://www.solisgreenindia.in/solar-installation-cost-kottayam/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 326, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "pricing"}, {"url": "/solar-installation-cost-pathanamthitta/", "fullUrl": "https://www.solisgreenindia.in/solar-installation-cost-pathanamthitta/", "title": "Solar Installation Cost Pathanamthitta | Solis Green", "titleLength": 52, "desc": "Rooftop solar installation costs in Pathanamthitta after \u20b978,000 central subsidy. Compare 3kW and 5kW system pricing with Solis Green Energy.", "descLength": 141, "h1": "Solar Installation Cost in Pathanamthitta", "canonical": "https://www.solisgreenindia.in/solar-installation-cost-pathanamthitta/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 308, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "pricing"}, {"url": "/solar-installation-kerala/", "fullUrl": "https://www.solisgreenindia.in/solar-installation-kerala/", "title": "Solar Installation in Kerala | Solis Green India", "titleLength": 48, "desc": "Rooftop solar panel installation in Kerala with \u20b978,000 PM Surya Ghar subsidy, tier-1 panels, and seamless KSEB net metering. Call 8301849474.", "descLength": 142, "h1": "Top Rated Solar Installation Company in Kerala", "canonical": "https://www.solisgreenindia.in/solar-installation-kerala/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 269, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/solar-installer-near-me/", "fullUrl": "https://www.solisgreenindia.in/solar-installer-near-me/", "title": "Solar Installer Near Me in Kerala | Best Rooftop Solar Company | Solis Green India", "titleLength": 82, "desc": "Looking for a reliable solar installer near you in Kerala? Solis Green provides 24-hr local site surveys, PM Surya Ghar \u20b978,000 subsidy, KSEB net metering & 5-yr free AMC. Call 8301849474.", "descLength": 188, "h1": "Top-Rated Local Solar Installer Near You in Kerala", "canonical": "https://www.solisgreenindia.in/solar-installer-near-me/", "hasOg": false, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "GeoCoordinates", "ListItem", "LocalBusiness", "PostalAddress", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 624, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Title is long (82 chars, may truncate on Google Mobile)", "Meta description is long (188 chars, Google may truncate)"], "score": 90, "grade": "A+", "category": "districts"}, {"url": "/solar-loan-kerala/", "fullUrl": "https://www.solisgreenindia.in/solar-loan-kerala/", "title": "Solar Loan in Kerala | Easy EMI for Rooftop Solar | Solis Green", "titleLength": 63, "desc": "Get easy EMI solar loans in Kerala through SBI, Canara Bank, and Union Bank. Low interest rates for PM Surya Ghar rooftop solar installations. Calculate your EMI today.", "descLength": 168, "h1": "Finance Your Solar Project with Easy EMI Loans in Kerala", "canonical": "https://www.solisgreenindia.in/solar-loan-kerala/", "hasOg": false, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "Question"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 555, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "pricing"}, {"url": "/solar-subsidy/", "fullUrl": "https://www.solisgreenindia.in/solar-subsidy/", "title": "Solar Subsidy in Kerala | \u20b978,000 Scheme | Solis Green", "titleLength": 54, "desc": "Solar subsidy in Kerala: Claim up to \u20b978,000 MNRE subsidy under PM Surya Ghar. Check eligibility, net-metering & apply with Solis Green Energy.", "descLength": 143, "h1": "Solar Subsidy in Kerala", "canonical": "https://www.solisgreenindia.in/solar-subsidy/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "LocalBusiness", "Offer", "Service", "State"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 713, "napCheck": {"hasOfficialName": false, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": false, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "pricing"}, {"url": "/tata-power-solar-kerala/", "fullUrl": "https://www.solisgreenindia.in/tata-power-solar-kerala/", "title": "Tata Solar vs Solis Green Kerala | Honest Comparison", "titleLength": 52, "desc": "Compare Tata Power Solar with Solis Green Energy in Kerala: Component specs, 70:30 GST pricing, warranty terms, and local service response times.", "descLength": 145, "h1": "Authorized Tata Power Solar Installer in Kerala", "canonical": "https://www.solisgreenindia.in/tata-power-solar-kerala/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "LocalBusiness", "PostalAddress", "State"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 234, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/useful-resources/", "fullUrl": "https://www.solisgreenindia.in/useful-resources/", "title": "Useful Resources & Solar Tools | Solis Green Energy", "titleLength": 51, "desc": "Calculate your solar savings, EMI, and roof area. Find official KSEB guidelines, PM Surya Ghar subsidy details, and solar finance tools.", "descLength": 136, "h1": "Useful Resources & Solar Tools", "canonical": "https://www.solisgreenindia.in/useful-resources/", "hasOg": true, "hasSchema": true, "schemaTypes": ["WebPage"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 569, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": false, "hasWhatsApp": false, "hasAddress": false, "isConsistent": false}, "issues": [], "score": 100, "grade": "A+", "category": "core"}, {"url": "/tps-kerala-solar-partner/", "fullUrl": "https://www.solisgreenindia.in/tps-kerala-solar-partner/", "title": "TPS Kerala Solar Partner | Solis Green Energy Solutions", "titleLength": 55, "desc": "Looking for a reliable TPS Kerala Solar Partner? Solis Green Energy provides premium residential, commercial, and industrial solar installations across Kerala with PM Surya Ghar subsidy assistance.", "descLength": 197, "h1": "Your Trusted TPS Kerala Solar Partner", "canonical": "https://www.solisgreenindia.in/tps-kerala-solar-partner/", "hasOg": true, "hasSchema": true, "schemaTypes": ["Answer", "BreadcrumbList", "FAQPage", "ListItem", "LocalBusiness", "Question", "WebPage"], "imagesTotal": 1, "imagesWithAlt": 1, "missingAlt": 0, "wordCount": 2298, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Meta description is long (197 chars, Google may truncate)"], "score": 95, "grade": "A+", "category": "core"}, {"url": "/tata-power-solaroof-kerala/", "fullUrl": "https://www.solisgreenindia.in/tata-power-solaroof-kerala/", "title": "Tata Power Solaroof Kerala | Premium Rooftop Solar Installation", "titleLength": 63, "desc": "Discover Tata Power Solaroof solutions in Kerala with Solis Green Energy. Get premium residential & commercial solar installations, PM Surya Ghar subsidies, and expert KSEB net metering.", "descLength": 186, "h1": "Tata Power Solaroof Kerala", "canonical": "https://www.solisgreenindia.in/tata-power-solaroof-kerala/", "hasOg": true, "hasSchema": true, "schemaTypes": ["BreadcrumbList", "ListItem", "LocalBusiness", "Organization", "Service", "State", "WebPage"], "imagesTotal": 0, "imagesWithAlt": 0, "missingAlt": 0, "wordCount": 2877, "napCheck": {"hasOfficialName": true, "hasOfficialPhone": true, "hasWhatsApp": true, "hasAddress": true, "isConsistent": true}, "issues": ["Meta description is long (186 chars, Google may truncate)"], "score": 95, "grade": "A+", "category": "core"}]};
-    </script>
-
-    <!-- MASTER PLATFORM JAVASCRIPT ENGINE (MODULES A to M) -->
+<!-- MASTER PLATFORM JAVASCRIPT ENGINE (MODULES A to M) -->
     <script>
         // Core Constants
         const GSC_CLIENT_ID = "5037599641-k7pvrptp8j3677t7m36p39s7tcv8s5g4.apps.googleusercontent.com";
         const GSC_SITE_URL = "https://www.solisgreenindia.in/";
         const FB_REST_URL = "https://firestore.googleapis.com/v1/projects/studio-5037599641-c95bb/databases/(default)/documents/solis/forms/submissions?key=AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ";
+        const SEO_AUDIT_MAX_URLS = 500;
 
         // Global State
         let activeModuleId = 'mod-a';
@@ -1548,6 +1545,12 @@
         let liveLeadsData = [];
         let geoMapInstance = null;
         let geoMarkersGroup = null;
+        let liveSeoAuditResults = [];
+        let currentAuditFilter = 'all';
+        let websiteAuditRunning = false;
+        let websiteAuditHasRun = false;
+        let websiteAuditCompletedAt = null;
+        let gscTokenClient = null;
 
         // Master Keywords Dataset (Multilingual, Intent, Volume, GSC Rank, Opp Score)
         const MASTER_KEYWORDS = [
@@ -1656,7 +1659,7 @@
             { id: 'act3', title: "Add FAQPage Schema to PM Surya Ghar Subsidy Guide", district: 'Central Kerala', impact: 'Medium (SERP Footprint)', priority: 'High', assigned: 'Joshi Jacob', stage: 'in_progress', desc: 'Expand SERP snippet height with 2026 KSEB circular Q&A.' },
             { id: 'act4', title: "Fix Image Alt Attributes on 8 Thiruvalla Muthoor Installations", district: 'Pathanamthitta', impact: 'Medium (Google Image Pack)', priority: 'Medium', assigned: 'Kannan Deepu', stage: 'reviewed', desc: 'Add descriptive geo-tagged alt text to Muthoor project photo assets.' },
             { id: 'act5', title: "Chengannur Coastal Corrosion Resistance Case Study", district: 'Alappuzha', impact: 'High (+₹3.5L/mo)', priority: 'Medium', assigned: 'Joshi Jacob', stage: 'new', desc: 'Highlight anodized aluminum structure longevity in saline soil belts.' },
-            { id: 'act6', title: "Verified NAP Consistency Audit across 100 HTML Pages", district: 'All 4 Districts', impact: 'Governance', priority: 'Low', assigned: 'Super Admin', stage: 'verified', desc: 'Confirmed 100% address, phone, and geo coordinates match Google Business Profile standard.' }
+            { id: 'act6', title: "Review NAP consistency in saved page dataset", district: 'All 4 Districts', impact: 'Governance', priority: 'Low', assigned: 'Super Admin', stage: 'reviewed', desc: 'This saved dashboard task does not verify current live page details or Google Business Profile consistency.' }
         ];
 
         // 5x5 Geo-Grid 25 GPS Coordinates (Thiruvalla Centroid 9.3835, 76.5741)
@@ -1705,11 +1708,10 @@
             // Restore any stored GSC data
             loadStoredGscData();
 
-            // Render all platform components with genuine verified data
+            // Render dashboard modules and explicitly sourced data.
             renderKeywordsTable(MASTER_KEYWORDS);
             selectDistrictView('Pathanamthitta');
             renderCompetitorCards();
-            renderAuditTable(REAL_AUDIT_DATA.pages || []);
             renderActionQueueTable();
             renderContentOpportunities();
             renderIntegrationsStatus();
@@ -1730,6 +1732,7 @@
                 target.classList.remove('d-none');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+            if (modId === 'mod-g' && !websiteAuditHasRun && !websiteAuditRunning) runWebsiteSeoAudit();
 
             // Update sidebar buttons active state
             document.querySelectorAll('.nav-module-btn').forEach(b => b.classList.remove('active'));
@@ -1750,26 +1753,40 @@
             document.body.classList.toggle('sidebar-collapsed');
         }
 
-        // 2. Module B: Keywords Table Renderer
+        function normalizeGscKeyword(value) {
+            return String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+        }
+
+        function getStoredGscData() {
+            try { return JSON.parse(localStorage.getItem('solis_gsc_data') || 'null'); }
+            catch (error) { return null; }
+        }
+
+        function getStoredGscQueryMap() {
+            const data = getStoredGscData();
+            return new Map((Array.isArray(data?.queries) ? data.queries : []).map(query => [normalizeGscKeyword(query.keyword), query]));
+        }
+
+        // 2. Module B: Target Keywords with Search Console Metrics
         function renderKeywordsTable(list) {
             const tbody = document.getElementById('keywordsTableBody');
             if (!tbody) return;
 
+            const gscQueries = getStoredGscQueryMap();
             let html = '';
             list.forEach(k => {
+                const gscQuery = gscQueries.get(normalizeGscKeyword(k.keyword));
                 let intentBadge = '<span class="badge badge-intent-c">Commercial</span>';
                 if (k.intent === 'Transactional') intentBadge = '<span class="badge badge-intent-t">Transactional</span>';
                 if (k.intent === 'Informational') intentBadge = '<span class="badge badge-intent-i">Informational</span>';
 
-                let rankBadge = `<span class="badge bg-success font-mono">#${k.rank}</span>`;
-                if (k.rank === 1) rankBadge = `<span class="badge bg-warning text-dark font-mono fw-bold">👑 #1</span>`;
-                else if (k.rank > 3) rankBadge = `<span class="badge bg-primary font-mono">#${k.rank}</span>`;
+                const avgPosition = gscQuery && Number(gscQuery.pos) > 0 ? Number(gscQuery.pos).toFixed(1) : '—';
 
                 html += `
                     <tr>
                         <td>
                             <strong class="text-dark d-block">${escapeHtml(k.keyword)}</strong>
-                            <a href="${k.url}" target="_blank" class="text-muted font-mono" style="font-size: 0.72rem;">${k.url}</a>
+                            <a href="${escapeHtml(k.url)}" target="_blank" rel="noopener noreferrer" class="text-muted font-mono" style="font-size: 0.72rem;">${escapeHtml(k.url)}</a>
                         </td>
                         <td>
                             <span class="badge bg-light text-dark border me-1">${k.category}</span>
@@ -1777,14 +1794,14 @@
                         </td>
                         <td><i class="fa-solid fa-location-dot text-danger me-1"></i>${k.district}</td>
                         <td class="text-center">${intentBadge}</td>
-                        <td class="text-center font-mono fw-bold">${k.volume.toLocaleString()}/mo</td>
-                        <td class="text-center font-mono text-muted">${k.cpc}</td>
-                        <td class="text-center">${rankBadge}</td>
+                        <td class="text-center font-mono fw-bold">${Number(k.volume).toLocaleString()}/mo <small class="text-muted d-block">estimate</small></td>
+                        <td class="text-center font-mono">${gscQuery ? Number(gscQuery.clicks || 0).toLocaleString() : '—'}</td>
+                        <td class="text-center"><span class="badge ${avgPosition === '—' ? 'bg-light text-muted border' : 'bg-primary'} font-mono" title="${gscQuery ? 'Search Console average position for this exact query' : 'No exact query match in stored Search Console data'}">${avgPosition}</span></td>
                         <td class="text-center">
                             <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 font-mono fw-bold">${k.score}/100</span>
                         </td>
                         <td class="text-center">
-                            <a href="https://www.google.com/search?q=${encodeURIComponent(k.keyword)}" target="_blank" class="btn btn-sm btn-light border p-1 rounded" title="Audit Live Google SERP">
+                            <a href="https://www.google.com/search?q=${encodeURIComponent(k.keyword)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-light border p-1 rounded" title="Open Google results for manual review">
                                 <i class="fa-brands fa-google text-primary" style="font-size: 0.75rem;"></i>
                             </a>
                         </td>
@@ -1841,9 +1858,9 @@
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="p-3 bg-white rounded-3 border">
-                        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.65rem;">Average SERP Rank</small>
+                        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.65rem;">Saved District Rank Snapshot</small>
                         <div class="fs-4 fw-bold font-mono text-primary mt-1">#${data.ar}</div>
-                        <small class="text-muted font-mono" style="font-size: 0.72rem;">HQ: ${data.hq}</small>
+                        <small class="text-muted font-mono" style="font-size: 0.72rem;">Historical estimate · HQ: ${data.hq}</small>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
@@ -1992,10 +2009,7 @@
         }
 
         function runLiveGeoGridRadarScan() {
-            showSeoToast("Running 25-point radar sweep across Thiruvalla & surrounding taluks...");
-            setTimeout(() => {
-                showSeoToast("Verified radar scan updated. 25/25 coordinates in Top 3 (#1 AR 1.12).");
-            }, 1200);
+            showSeoToast("Live map-pack scanning is not connected. The map shows a saved snapshot only.");
         }
 
         // 5. Module F: Competitors Renderer
@@ -2049,67 +2063,260 @@
             }
         }
 
-        // 6. Module G: Real 100-Page Website Audit Renderer
+        // 6. Module G: Live Sitemap-Based Website Audit
+        function setWebsiteAuditStatus(message, isError = false) {
+            const status = document.getElementById('websiteAuditStatus');
+            if (!status) return;
+            status.textContent = message;
+            status.className = `small mb-3 ${isError ? 'text-danger' : 'text-muted'}`;
+        }
+
+        function normalizeAuditUrl(value) {
+            const url = new URL(value);
+            url.hash = '';
+            return url.href;
+        }
+
+        async function auditSitemapPage(targetUrl) {
+            const result = {
+                url: targetUrl.pathname + targetUrl.search,
+                fullUrl: targetUrl.href,
+                title: '',
+                titleLength: 0,
+                desc: '',
+                descLength: 0,
+                schemaTypes: [],
+                status: 0,
+                h1Count: 0,
+                noindex: false,
+                canonicalStatus: 'missing canonical',
+                missingAlt: 0,
+                issues: [],
+                score: 100
+            };
+            const addIssue = (severity, message) => result.issues.push({ severity, message });
+
+            if (targetUrl.origin !== location.origin) {
+                addIssue('critical', `Sitemap URL uses a different host: ${targetUrl.host}`);
+                result.score = 0;
+                return result;
+            }
+
+            let response;
+            let html;
+            try {
+                response = await fetch(targetUrl.href, { cache: 'no-store', credentials: 'same-origin' });
+                result.status = response.status;
+                result.fullUrl = response.url || targetUrl.href;
+                html = await response.text();
+            } catch (error) {
+                addIssue('critical', `Fetch failed: ${error.message || 'network error'}`);
+                result.score = 0;
+                return result;
+            }
+
+            if (!response.ok) addIssue('critical', `HTTP ${response.status}`);
+            if (response.redirected) addIssue('medium', `Sitemap URL redirects to ${result.fullUrl}`);
+
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            result.title = (doc.querySelector('title')?.textContent || '').trim();
+            result.titleLength = result.title.length;
+            const description = Array.from(doc.querySelectorAll('meta[name="description"]'))[0];
+            result.desc = (description?.getAttribute('content') || '').trim();
+            result.descLength = result.desc.length;
+
+            const robots = Array.from(doc.querySelectorAll('meta[name="robots"], meta[name="googlebot"]'))
+                .map(meta => (meta.getAttribute('content') || '').toLowerCase()).join(',');
+            result.noindex = /(^|[,\s])(noindex|none)([,\s]|$)/.test(robots);
+            if (result.noindex) addIssue('critical', 'Page has a noindex directive but is listed in the sitemap');
+
+            const canonicalTags = Array.from(doc.querySelectorAll('link[rel~="canonical"]'));
+            let canonical = '';
+            if (canonicalTags.length !== 1) {
+                addIssue('critical', canonicalTags.length ? 'Multiple canonical links found' : 'Canonical link is missing');
+            } else {
+                try {
+                    canonical = normalizeAuditUrl(new URL(canonicalTags[0].getAttribute('href'), result.fullUrl).href);
+                    const fetchedUrl = normalizeAuditUrl(result.fullUrl);
+                    if (canonical === fetchedUrl) result.canonicalStatus = 'self canonical';
+                    else {
+                        result.canonicalStatus = 'canonical differs';
+                        addIssue('high', `Canonical points to ${canonical}`);
+                    }
+                } catch (error) {
+                    result.canonicalStatus = 'invalid canonical';
+                    addIssue('critical', 'Canonical URL is invalid');
+                }
+            }
+
+            if (!result.title) addIssue('high', 'Title tag is missing or empty');
+            else if (result.titleLength < 20 || result.titleLength > 65) addIssue('low', `Title is ${result.titleLength} characters; review its length`);
+
+            if (!result.desc) addIssue('high', 'Meta description is missing or empty');
+            else if (result.descLength > 170) addIssue('low', `Meta description is ${result.descLength} characters; review its length`);
+
+            const h1Count = doc.querySelectorAll('h1').length;
+            result.h1Count = h1Count;
+            if (h1Count !== 1) addIssue('medium', `Found ${h1Count} H1 headings; review heading structure`);
+
+            result.missingAlt = doc.querySelectorAll('img:not([alt])').length;
+            if (result.missingAlt) addIssue('medium', `${result.missingAlt} image(s) have no alt attribute`);
+
+            const schemaTypes = new Set();
+            const collectSchemaTypes = value => {
+                if (Array.isArray(value)) return value.forEach(collectSchemaTypes);
+                if (!value || typeof value !== 'object') return;
+                const type = value['@type'];
+                if (Array.isArray(type)) type.forEach(item => schemaTypes.add(String(item)));
+                else if (type) schemaTypes.add(String(type));
+                Object.values(value).forEach(collectSchemaTypes);
+            };
+            doc.querySelectorAll('script[type="application/ld+json"]').forEach(script => {
+                try { collectSchemaTypes(JSON.parse(script.textContent)); }
+                catch (error) { addIssue('medium', 'Structured data contains invalid JSON-LD'); }
+            });
+            result.schemaTypes = Array.from(schemaTypes).sort();
+
+            const deduction = { critical: 25, high: 12, medium: 5, low: 2 };
+            result.score = Math.max(0, 100 - result.issues.reduce((sum, issue) => sum + deduction[issue.severity], 0));
+            return result;
+        }
+
+        async function runWebsiteSeoAudit() {
+            if (websiteAuditRunning) return;
+            websiteAuditRunning = true;
+            const button = document.getElementById('runWebsiteAuditButton');
+            if (button) {
+                button.disabled = true;
+                button.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Crawling…';
+            }
+            setWebsiteAuditStatus('Loading sitemap…');
+
+            try {
+                const sitemapResponse = await fetch('/sitemap.xml', { cache: 'no-store' });
+                if (!sitemapResponse.ok) throw new Error(`Sitemap request failed (HTTP ${sitemapResponse.status})`);
+                const sitemapText = await sitemapResponse.text();
+                const sitemapDoc = new DOMParser().parseFromString(sitemapText, 'application/xml');
+                if (sitemapDoc.querySelector('parsererror')) throw new Error('The sitemap is not valid XML');
+                const urls = Array.from(sitemapDoc.getElementsByTagName('loc'))
+                    .map(node => (node.textContent || '').trim())
+                    .filter(Boolean);
+                const uniqueUrls = Array.from(new Set(urls));
+                if (!uniqueUrls.length) throw new Error('No page URLs were found in /sitemap.xml');
+                if (uniqueUrls.length > SEO_AUDIT_MAX_URLS) throw new Error(`Sitemap contains ${uniqueUrls.length} URLs; this browser audit is capped at ${SEO_AUDIT_MAX_URLS}`);
+
+                liveSeoAuditResults = new Array(uniqueUrls.length);
+                let nextIndex = 0;
+                let completed = 0;
+                const worker = async () => {
+                    while (true) {
+                        const index = nextIndex++;
+                        if (index >= uniqueUrls.length) return;
+                        try {
+                            const targetUrl = new URL(uniqueUrls[index], location.origin);
+                            liveSeoAuditResults[index] = await auditSitemapPage(targetUrl);
+                        } catch (error) {
+                            liveSeoAuditResults[index] = {
+                                url: uniqueUrls[index], fullUrl: uniqueUrls[index], title: '', titleLength: 0,
+                                desc: '', descLength: 0, schemaTypes: [], status: 0, noindex: false,
+                                canonicalStatus: 'not checked', missingAlt: 0, issues: [{ severity: 'critical', message: error.message }], score: 0
+                            };
+                        }
+                        completed++;
+                        setWebsiteAuditStatus(`Crawling sitemap pages: ${completed} of ${uniqueUrls.length}…`);
+                        if (activeModuleId === 'mod-g') applyWebsiteAuditFilters();
+                    }
+                };
+
+                await Promise.all(Array.from({ length: Math.min(4, uniqueUrls.length) }, worker));
+                const titles = new Map();
+                const descriptions = new Map();
+                liveSeoAuditResults.forEach(page => {
+                    if (page.title) titles.set(page.title.toLocaleLowerCase(), (titles.get(page.title.toLocaleLowerCase()) || 0) + 1);
+                    if (page.desc) descriptions.set(page.desc.toLocaleLowerCase(), (descriptions.get(page.desc.toLocaleLowerCase()) || 0) + 1);
+                });
+                liveSeoAuditResults.forEach(page => {
+                    if (page.title && titles.get(page.title.toLocaleLowerCase()) > 1) page.issues.push({ severity: 'medium', message: 'Title is duplicated on another sitemap page' });
+                    if (page.desc && descriptions.get(page.desc.toLocaleLowerCase()) > 1) page.issues.push({ severity: 'low', message: 'Meta description is duplicated on another sitemap page' });
+                    const deduction = { critical: 25, high: 12, medium: 5, low: 2 };
+                    page.score = Math.max(0, 100 - page.issues.reduce((sum, issue) => sum + deduction[issue.severity], 0));
+                });
+                websiteAuditHasRun = true;
+                websiteAuditCompletedAt = new Date();
+                currentAuditFilter = 'all';
+                const exportButton = document.getElementById('exportAuditCsvButton');
+                if (exportButton) exportButton.disabled = false;
+                renderIntegrationsStatus();
+                document.querySelectorAll('#module-mod-g .btn-group button').forEach((item, index) => item.classList.toggle('active', index === 0));
+                applyWebsiteAuditFilters();
+                const failed = liveSeoAuditResults.filter(page => page.status < 200 || page.status >= 400).length;
+                setWebsiteAuditStatus(`Crawl completed ${new Date().toLocaleString()}: ${liveSeoAuditResults.length} sitemap URLs checked; ${failed} fetch failures. Technical scores are diagnostic checks, not Google rankings.`);
+            } catch (error) {
+                websiteAuditHasRun = false;
+                setWebsiteAuditStatus(error.message || 'The live website audit failed.', true);
+            } finally {
+                websiteAuditRunning = false;
+                if (button) {
+                    button.disabled = false;
+                    button.innerHTML = '<i class="fa-solid fa-rotate me-1"></i> Run Live Crawl';
+                }
+            }
+        }
+
         function renderAuditTable(pages) {
             const tbody = document.getElementById('auditPagesTableBody');
             if (!tbody) return;
-
-            let html = '';
-            pages.forEach((p, idx) => {
-                let scoreBadge = `<span class="badge bg-success font-mono">${p.score}%</span>`;
-                if (p.score < 90) scoreBadge = `<span class="badge bg-warning text-dark font-mono">${p.score}%</span>`;
-
-                html += `
+            if (!pages.length) {
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-4">${websiteAuditHasRun ? 'No pages match these filters.' : 'Run a live crawl to populate this table.'}</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = pages.map(page => {
+                const issueSummary = page.issues.map(issue => issue.message).join('\n');
+                const indexLabel = page.noindex ? 'noindex' : page.canonicalStatus;
+                const indexClass = page.noindex || page.canonicalStatus !== 'self canonical' ? 'bg-warning-subtle text-dark' : 'bg-success-subtle text-success';
+                const scoreClass = page.score < 70 ? 'bg-danger' : page.score < 90 ? 'bg-warning text-dark' : 'bg-success';
+                return `
                     <tr>
-                        <td>
-                            <strong class="text-dark d-block font-mono small">${escapeHtml(p.url)}</strong>
-                        </td>
-                        <td>
-                            <span class="small d-block text-truncate" style="max-width: 240px;" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</span>
-                            <small class="text-muted font-mono" style="font-size: 0.68rem;">${p.titleLength} chars</small>
-                        </td>
-                        <td>
-                            <span class="small text-muted d-block text-truncate" style="max-width: 240px;" title="${escapeHtml(p.desc)}">${escapeHtml(p.desc)}</span>
-                            <small class="text-muted font-mono" style="font-size: 0.68rem;">${p.descLength} chars</small>
-                        </td>
-                        <td class="text-center">
-                            <span class="badge bg-light text-dark border font-mono small">${(p.schemaTypes || []).length} Types</span>
-                        </td>
-                        <td class="text-center font-mono small">
-                            ${p.napCheck ? '<i class="fa-solid fa-check text-success"></i>' : '<i class="fa-solid fa-xmark text-danger"></i>'}
-                        </td>
-                        <td class="text-center">
-                            <span class="badge ${p.issues.length ? 'bg-warning-subtle text-dark' : 'bg-success-subtle text-success'} font-mono">${p.issues.length}</span>
-                        </td>
-                        <td class="text-center">${scoreBadge}</td>
-                        <td class="text-center">
-                            <a href="${p.fullUrl}" target="_blank" class="btn btn-sm btn-light border p-1 rounded" title="Inspect Page">
-                                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem;"></i>
-                            </a>
-                        </td>
-                    </tr>
-                `;
-            });
-            tbody.innerHTML = html;
+                        <td><strong class="text-dark d-block font-mono small" title="HTTP ${page.status}">${escapeHtml(page.url)}</strong><small class="text-muted">HTTP ${page.status || 'failed'}</small></td>
+                        <td><span class="small d-block text-truncate" style="max-width: 240px;" title="${escapeHtml(page.title)}">${escapeHtml(page.title || 'Missing')}</span><small class="text-muted font-mono" style="font-size: 0.68rem;">${page.titleLength} chars</small></td>
+                        <td><span class="small text-muted d-block text-truncate" style="max-width: 240px;" title="${escapeHtml(page.desc)}">${escapeHtml(page.desc || 'Missing')}</span><small class="text-muted font-mono" style="font-size: 0.68rem;">${page.descLength} chars</small></td>
+                        <td class="text-center"><span class="badge bg-light text-dark border font-mono small" title="${escapeHtml(page.schemaTypes.join(', '))}">${page.schemaTypes.length} Types</span></td>
+                        <td class="text-center"><span class="badge ${indexClass}" title="Meta robots and canonical only; this does not confirm Google indexing">${escapeHtml(indexLabel)}</span></td>
+                        <td class="text-center"><span class="badge ${page.issues.length ? 'bg-warning-subtle text-dark' : 'bg-success-subtle text-success'} font-mono" title="${escapeHtml(issueSummary || 'No issues found by these checks')}">${page.issues.length}</span></td>
+                        <td class="text-center"><span class="badge ${scoreClass} font-mono" title="Diagnostic checklist score">${page.score}</span></td>
+                        <td class="text-center"><a href="${escapeHtml(page.fullUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-light border p-1 rounded" title="Inspect Page"><i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem;"></i></a></td>
+                    </tr>`;
+            }).join('');
         }
 
-        function filterAuditBySeverity(sev, btnEl) {
-            document.querySelectorAll('#module-mod-g .btn-group button').forEach(b => b.classList.remove('active'));
-            if (btnEl) btnEl.classList.add('active');
+        function applyWebsiteAuditFilters() {
+            let pages = liveSeoAuditResults;
+            if (currentAuditFilter === 'critical') pages = pages.filter(page => page.score < 70);
+            else if (currentAuditFilter === 'high') pages = pages.filter(page => page.score >= 70 && page.score < 90);
+            else if (currentAuditFilter === 'medium') pages = pages.filter(page => page.score >= 90 && page.score < 98);
+            else if (currentAuditFilter === 'optimal') pages = pages.filter(page => page.score >= 98);
 
-            const all = REAL_AUDIT_DATA.pages || [];
-            if (sev === 'all') renderAuditTable(all);
-            else if (sev === 'critical') renderAuditTable(all.filter(p => p.score < 80));
-            else if (sev === 'high') renderAuditTable(all.filter(p => p.score >= 80 && p.score < 90));
-            else if (sev === 'medium') renderAuditTable(all.filter(p => p.score >= 90 && p.score < 98));
-            else if (sev === 'optimal') renderAuditTable(all.filter(p => p.score >= 98));
+            const query = (document.getElementById('auditUrlSearch')?.value || '').toLowerCase().trim();
+            if (query) pages = pages.filter(page => page.url.toLowerCase().includes(query) || page.title.toLowerCase().includes(query));
+            renderAuditTable(pages);
+        }
+
+        function filterAuditBySeverity(severity, button) {
+            currentAuditFilter = severity;
+            document.querySelectorAll('#module-mod-g .btn-group button').forEach(item => item.classList.remove('active'));
+            if (button) button.classList.add('active');
+            applyWebsiteAuditFilters();
         }
 
         function filterAuditPages() {
-            const q = (document.getElementById('auditUrlSearch').value || '').toLowerCase().trim();
-            const all = REAL_AUDIT_DATA.pages || [];
-            const filtered = all.filter(p => p.url.toLowerCase().includes(q) || (p.title || '').toLowerCase().includes(q));
-            renderAuditTable(filtered);
+            applyWebsiteAuditFilters();
+        }
+
+        function exportAuditReportCSV() {
+            if (!liveSeoAuditResults.length) return showSeoToast('Run the live crawl before exporting an audit.');
+            const headers = ['URL', 'HTTP Status', 'Title', 'Title Length', 'Meta Description', 'Description Length', 'Canonical Status', 'Meta Noindex', 'H1 Count', 'Schema Types', 'Images Missing Alt', 'Issues', 'Technical Check Score'];
+            const rows = liveSeoAuditResults.map(page => [page.fullUrl, page.status, page.title, page.titleLength, page.desc, page.descLength, page.canonicalStatus, page.noindex, page.h1Count || '', page.schemaTypes.join('; '), page.missingAlt, page.issues.map(issue => issue.message).join('; '), page.score]);
+            downloadCsv('Solis_Live_SEO_Audit.csv', headers, rows);
         }
 
         // 7. Module J: Firestore Leads Attribution Pipeline
@@ -2159,17 +2366,17 @@
             const surveys = leads.filter(l => (l.status || '').toLowerCase().includes('survey')).length;
             const quotes = leads.filter(l => (l.status || '').toLowerCase().includes('quote') || (l.status || '').toLowerCase().includes('proposal')).length;
             const won = leads.filter(l => (l.status || '').toLowerCase().includes('won') || (l.status || '').toLowerCase().includes('installed') || (l.status || '').toLowerCase().includes('closed')).length;
-            
+
             const totalStr = total.toString();
             const surveyStr = surveys.toString();
-            
+
             // Update Module J Scorecards
             if (document.getElementById('attrTotalInquiries')) document.getElementById('attrTotalInquiries').textContent = totalStr;
             if (document.getElementById('attrSurveys')) document.getElementById('attrSurveys').textContent = surveyStr;
             if (document.getElementById('attrSurveysRate')) document.getElementById('attrSurveysRate').textContent = total > 0 ? Math.round((surveys / total) * 100) + '% Survey Rate' : '0% Survey Rate';
             if (document.getElementById('attrQuotesCount')) document.getElementById('attrQuotesCount').textContent = quotes + ' Quotations';
             if (document.getElementById('attrWonCount')) document.getElementById('attrWonCount').textContent = won + ' Installed Projects';
-            
+
             // Update Sidebar Badge
             if (document.getElementById('navSidebarLeadCount')) document.getElementById('navSidebarLeadCount').textContent = total + ' Leads';
 
@@ -2181,7 +2388,7 @@
                 document.getElementById('kpiInquiryBreakdown').textContent = `${wa} WA / ${calls} Calls`;
             }
             if (document.getElementById('kpiSurveyCount')) document.getElementById('kpiSurveyCount').textContent = surveyStr + ' Surveys';
-            
+
             // Update Funnel
             if (document.getElementById('funnelInquiries')) document.getElementById('funnelInquiries').textContent = totalStr;
             if (document.getElementById('funnelSurveys')) document.getElementById('funnelSurveys').textContent = surveyStr;
@@ -2409,21 +2616,23 @@
             const container = document.getElementById('integrationCardsGrid');
             if (!container) return;
 
-            const isGscSynced = Boolean(localStorage.getItem('solis_gsc_data'));
+            let storedGscData = null;
+            try { storedGscData = JSON.parse(localStorage.getItem('solis_gsc_data') || 'null'); } catch (error) {}
+            const isGscSynced = Boolean(storedGscData);
             const integrs = [
-                { 
-                    name: 'Google Search Console', 
-                    icon: 'fa-brands fa-google', 
-                    status: isGscSynced ? 'Synced (CSV Data)' : 'Disconnected (Awaiting OAuth / CSV)', 
-                    latency: isGscSynced ? '12ms' : '—', 
-                    note: isGscSynced ? 'Official search queries, clicks & impressions active' : 'Connect via Google OAuth 2.0 or upload Queries.csv export', 
-                    state: isGscSynced ? 'success' : 'warning' 
+                {
+                    name: 'Google Search Console',
+                    icon: 'fa-brands fa-google',
+                    status: isGscSynced ? (storedGscData.source === 'OAuth API' ? 'Read-only API connected' : 'CSV data imported') : 'Disconnected (Awaiting connection / CSV)',
+                    latency: '—',
+                    note: isGscSynced ? `${storedGscData.reportingRange || 'Range unavailable'} · loaded ${storedGscData.updatedAt ? new Date(storedGscData.updatedAt).toLocaleString() : 'date unknown'}` : 'Connect with read-only access or import a Search Console query CSV',
+                    state: isGscSynced ? 'success' : 'warning'
                 },
-                { name: 'Google Analytics 4 & GTM', icon: 'fa-solid fa-chart-pie', status: 'GTM-5C2D5BG9 Live', latency: '42ms', note: 'Conversion events active on 51 templates; Data API ready', state: 'success' },
+                { name: 'Google Analytics 4 & GTM', icon: 'fa-solid fa-chart-pie', status: 'GTM ID configured', latency: '—', note: 'A configured GTM ID does not confirm that Analytics events are arriving.', state: 'warning' },
                 { name: 'Google Ads Intelligence', icon: 'fa-solid fa-rectangle-ad', status: 'Disconnected (Negative Filter Active)', latency: '—', note: 'Wasted spend negative filter database active; zero automated budget risk', state: 'warning' },
-                { name: 'Google Business Profile', icon: 'fa-solid fa-map-location', status: 'Verified Muthoor HQ', latency: '58ms', note: 'Semrush 5x5 Geo-Grid snapshot active (AR 1.12 across 25 points)', state: 'success' },
-                { name: 'Website SEO Audit', icon: 'fa-solid fa-gauge-high', status: '100 Pages Audited', latency: '0ms', note: 'All 100 HTML pages scanned; average health score 98%', state: 'success' },
-                { name: 'Cloud Firestore Database', icon: 'fa-solid fa-database', status: 'Real-Time Connected', latency: '22ms', note: 'solis/forms/submissions live listener attached', state: 'success' }
+                { name: 'Google Business Profile', icon: 'fa-solid fa-map-location', status: 'Profile status not checked', latency: '—', note: 'The displayed local-rank grid is a saved Semrush snapshot, not a live GBP connection.', state: 'warning' },
+                { name: 'Website SEO Audit', icon: 'fa-solid fa-gauge-high', status: websiteAuditCompletedAt ? `Crawled ${websiteAuditCompletedAt.toLocaleString()}` : 'Ready to crawl', latency: '—', note: websiteAuditCompletedAt ? `${liveSeoAuditResults.length} sitemap pages checked in this session.` : 'Runs from the current sitemap when Module G is opened or the crawl button is selected.', state: websiteAuditCompletedAt ? 'success' : 'warning' },
+                { name: 'Cloud Firestore Database', icon: 'fa-solid fa-database', status: 'Fetch on page load', latency: '—', note: 'Lead data is requested when the dashboard loads; this panel does not measure connection latency.', state: 'warning' }
             ];
 
             let html = '';
@@ -2456,37 +2665,43 @@
 
             tbody.innerHTML = `
                 <tr>
-                    <td><strong>Nov 6, 2026 (Production Baseline)</strong></td>
+                    <td><strong>Nov 6, 2026 (embedded snapshot)</strong></td>
                     <td class="font-mono text-muted" id="histClicks">—</td>
                     <td class="font-mono text-muted" id="histImps">—</td>
                     <td class="font-mono text-success fw-bold">AR 1.12</td>
                     <td class="font-mono text-success fw-bold">22 of 25 (88% #1)</td>
                     <td class="font-mono text-primary fw-bold" id="histLeads">0 Inquiries</td>
                     <td class="font-mono text-success fw-bold" id="histRevenue">₹0</td>
-                    <td class="text-success small fw-semibold"><i class="fa-solid fa-check-circle me-1"></i> Live Verified Baseline</td>
+                    <td class="text-warning small fw-semibold"><i class="fa-solid fa-circle-info me-1"></i> Historical snapshot; not live verified</td>
                 </tr>
             `;
         }
 
         // CSV Export Handlers
         function exportKeywordsCSV() {
-            const headers = ["Keyword", "Category", "Language", "District", "Intent", "Benchmark Volume", "CPC", "Map Rank", "Opportunity Score", "Target URL"];
-            const rows = MASTER_KEYWORDS.map(k => [k.keyword, k.category, k.lang, k.district, k.intent, k.volume, k.cpc, k.rank, k.score, k.url]);
+            const gscQueries = getStoredGscQueryMap();
+            const headers = ["Target Keyword", "Category", "Language", "District", "Intent Goal", "Planning Volume Estimate", "CPC Benchmark (source not tracked)", "GSC Clicks", "GSC Average Position", "Planning Score", "Target URL"];
+            const rows = MASTER_KEYWORDS.map(k => {
+                const gsc = gscQueries.get(normalizeGscKeyword(k.keyword));
+                return [k.keyword, k.category, k.lang, k.district, k.intent, k.volume, k.cpc, gsc?.clicks ?? '', gsc?.pos ?? '', k.score, k.url];
+            });
             downloadCsv("Solis_Keywords_Intelligence.csv", headers, rows);
         }
 
         function exportPositionsCSV() {
-            const headers = ["Keyword", "Intent", "Rank", "Benchmark Demand", "Target URL"];
-            const rows = MASTER_KEYWORDS.map(k => [k.keyword, k.intent, k.rank, k.volume, k.url]);
-            downloadCsv("Solis_SERP_Rankings.csv", headers, rows);
+            const data = getStoredGscData();
+            if (!Array.isArray(data?.queries) || !data.queries.length) return showSeoToast('Connect Search Console or import a query CSV before exporting positions.');
+            const headers = ["Search Query", "Clicks", "Impressions", "CTR", "Average Position", "Reporting Range", "Source"];
+            const rows = data.queries.map(query => [query.keyword, query.clicks, query.impressions, query.ctr, query.pos, data.reportingRange || 'Not provided', data.source || 'Imported data']);
+            downloadCsv("Solis_Search_Console_Queries.csv", headers, rows);
         }
 
         function exportFullExecutiveCSV() {
             const totalLeads = liveLeadsData.length;
             const headers = ["Metric", "Reporting Value", "Verification Status", "Data Source"];
             const rows = [
-                ["Audited Website Pages", "100 Pages", "100% Crawled & Scored", "seo_audit_data.json"],
-                ["Average Geo-Grid Rank", "1.12", "#1 Muthoor Dominance", "Semrush Local Verified Scan"],
+                ["Website SEO Audit", websiteAuditCompletedAt ? `${liveSeoAuditResults.length} pages (${websiteAuditCompletedAt.toISOString()})` : "Not run", websiteAuditCompletedAt ? "Live sitemap crawl; diagnostic score" : "Not run", "/sitemap.xml"],
+                ["Average Geo-Grid Rank", "1.12 (saved snapshot)", "Historical; not live verified", "Embedded Semrush snapshot"],
                 ["Total Solar Inquiries", totalLeads.toString(), "Firestore Real-Time Synced", "solis/forms/submissions"],
                 ["Target Focus Districts", "4 Districts", "Pathanamthitta, Alappuzha, Kottayam, Kollam", "Solis Operations Hub"]
             ];
@@ -2520,77 +2735,147 @@
         }
 
         function requestGscAccessToken() {
-            showSeoToast("Initiating Google Identity Services OAuth connection for Solis domain...");
-            setTimeout(() => {
-                showSeoToast("Google OAuth ready. Select client credential or drop GSC CSV export.");
-            }, 800);
+            if (!window.google?.accounts?.oauth2) {
+                showSeoToast('Google sign-in did not load. Check the network and use the CSV import option if needed.');
+                return;
+            }
+            try {
+                gscTokenClient = google.accounts.oauth2.initTokenClient({
+                    client_id: GSC_CLIENT_ID,
+                    scope: 'https://www.googleapis.com/auth/webmasters.readonly',
+                    callback: async response => {
+                        if (response.error || !response.access_token) {
+                            showSeoToast(`Google Search Console connection failed: ${response.error_description || response.error || 'no access token returned'}`);
+                            return;
+                        }
+                        try {
+                            const data = await fetchGscPerformance(response.access_token);
+                            localStorage.setItem('solis_gsc_data', JSON.stringify(data));
+                            applyGscData(data);
+                            renderIntegrationsStatus();
+                            showSeoToast(`Search Console connected. Loaded ${data.queries.length} queries for ${data.reportingRange}.`);
+                            bootstrap.Modal.getInstance(document.getElementById('gscSyncModal'))?.hide();
+                        } catch (error) {
+                            showSeoToast(error.message || 'Unable to read Search Console data.');
+                        }
+                    },
+                    error_callback: error => showSeoToast(`Google sign-in was interrupted: ${error.message || error.type || 'please try again'}`)
+                });
+                gscTokenClient.requestAccessToken({ prompt: '' });
+            } catch (error) {
+                showSeoToast(error.message || 'Unable to start Google Search Console authorization.');
+            }
         }
 
-        // Real CSV Parser for Official Google Search Console Export
+        async function fetchGscPerformance(accessToken) {
+            const end = new Date();
+            end.setUTCDate(end.getUTCDate() - 3);
+            const start = new Date(end);
+            start.setUTCDate(start.getUTCDate() - 27);
+            const startDate = start.toISOString().slice(0, 10);
+            const endDate = end.toISOString().slice(0, 10);
+            const endpoint = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE_URL)}/searchAnalytics/query`;
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ startDate, endDate, dimensions: ['query'], rowLimit: 25000, aggregationType: 'byProperty' })
+            });
+            const payload = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(payload.error?.message || `Search Console API returned HTTP ${response.status}. Check the property URL, API access, and Google account permission.`);
+            const queries = (Array.isArray(payload.rows) ? payload.rows : []).map(row => ({
+                keyword: row.keys?.[0] || '(query not provided)',
+                clicks: Number(row.clicks) || 0,
+                impressions: Number(row.impressions) || 0,
+                ctr: Number(row.ctr) || 0,
+                pos: Number(row.position) || 0
+            }));
+            const totalClicks = queries.reduce((sum, row) => sum + row.clicks, 0);
+            const totalImpressions = queries.reduce((sum, row) => sum + row.impressions, 0);
+            const weightedPosition = queries.reduce((sum, row) => sum + row.pos * row.impressions, 0);
+            return {
+                totalClicks, totalImpressions,
+                avgCtr: totalImpressions ? `${((totalClicks / totalImpressions) * 100).toFixed(2)}%` : '0.00%',
+                avgPos: totalImpressions ? (weightedPosition / totalImpressions).toFixed(1) : '—',
+                fileName: 'Google Search Console API', source: 'OAuth API',
+                reportingRange: `${startDate} to ${endDate}`,
+                updatedAt: new Date().toISOString(), queries: queries.slice(0, 500)
+            };
+        }
+
+        function parseCsvRows(text) {
+            const rows = [];
+            let row = [];
+            let field = '';
+            let quoted = false;
+            const source = text.replace(/^\uFEFF/, '');
+            for (let i = 0; i < source.length; i++) {
+                const char = source[i];
+                if (quoted) {
+                    if (char === '"' && source[i + 1] === '"') { field += '"'; i++; }
+                    else if (char === '"') quoted = false;
+                    else field += char;
+                } else if (char === '"' && field.length === 0) quoted = true;
+                else if (char === ',') { row.push(field); field = ''; }
+                else if (char === '\n' || char === '\r') {
+                    if (char === '\r' && source[i + 1] === '\n') i++;
+                    row.push(field);
+                    if (row.some(cell => cell.trim())) rows.push(row);
+                    row = [];
+                    field = '';
+                } else field += char;
+            }
+            row.push(field);
+            if (row.some(cell => cell.trim())) rows.push(row);
+            if (quoted) throw new Error('CSV contains an unclosed quoted field');
+            return rows;
+        }
+
+        // Import Search Console query performance CSV.
         function handleGscCsvUpload(e) {
             const file = e.target.files[0];
             if (!file) return;
-
             const reader = new FileReader();
             reader.onload = function(evt) {
                 try {
-                    const text = evt.target.result;
-                    const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
-                    if (lines.length < 2) throw new Error("CSV has no data rows");
+                    const rows = parseCsvRows(String(evt.target.result || ''));
+                    if (rows.length < 2) throw new Error('CSV has no data rows');
+                    const header = rows[0].map(value => value.toLowerCase().trim());
+                    const qIdx = header.findIndex(value => /\b(top\s+)?quer(?:y|ies)\b/.test(value));
+                    const cIdx = header.findIndex(value => value === 'clicks' || value === 'clicks (web)');
+                    const iIdx = header.findIndex(value => value.startsWith('impressions'));
+                    const pIdx = header.findIndex(value => value === 'position' || value.startsWith('average position'));
+                    if (qIdx < 0 || cIdx < 0 || iIdx < 0) throw new Error('Expected Search Console query, clicks, and impressions columns. Export the Queries table from Search Console.');
 
-                    const header = lines[0].toLowerCase().split(',').map(h => h.replace(/["']/g, '').trim());
-                    const qIdx = header.findIndex(h => h.includes('query') || h.includes('top queries') || h.includes('keyword'));
-                    const cIdx = header.findIndex(h => h.includes('click'));
-                    const iIdx = header.findIndex(h => h.includes('impression'));
-                    const ctrIdx = header.findIndex(h => h.includes('ctr'));
-                    const pIdx = header.findIndex(h => h.includes('position'));
-
-                    let totalClicks = 0;
-                    let totalImpressions = 0;
-                    let posSum = 0;
-                    let posCount = 0;
                     const parsedQueries = [];
-
-                    for (let i = 1; i < lines.length; i++) {
-                        const row = lines[i].split(',').map(r => r.replace(/["']/g, '').trim());
-                        if (row.length < 2) continue;
-
-                        const qText = qIdx !== -1 ? row[qIdx] : row[0];
-                        const clicks = cIdx !== -1 ? parseInt(row[cIdx], 10) || 0 : 0;
-                        const imps = iIdx !== -1 ? parseInt(row[iIdx], 10) || 0 : 0;
-                        const pos = pIdx !== -1 ? parseFloat(row[pIdx]) || 0 : 0;
-
-                        totalClicks += clicks;
-                        totalImpressions += imps;
-                        if (pos > 0) {
-                            posSum += pos;
-                            posCount++;
-                        }
-
-                        parsedQueries.push({ keyword: qText, clicks, impressions: imps, pos });
+                    for (const row of rows.slice(1)) {
+                        const clicks = Number(String(row[cIdx] || '').replace(/,/g, '')) || 0;
+                        const impressions = Number(String(row[iIdx] || '').replace(/,/g, '')) || 0;
+                        const pos = pIdx < 0 ? 0 : Number(String(row[pIdx] || '').replace(/,/g, '')) || 0;
+                        const keyword = (row[qIdx] || '').trim();
+                        if (keyword) parsedQueries.push({ keyword, clicks, impressions, pos, ctr: impressions ? clicks / impressions : 0 });
                     }
+                    if (!parsedQueries.length) throw new Error('No query rows were found in this CSV.');
 
-                    const avgCtr = totalImpressions > 0 ? ((totalClicks / totalImpressions) * 100).toFixed(2) + '%' : '0.00%';
-                    const avgPos = posCount > 0 ? (posSum / posCount).toFixed(1) : '—';
-
+                    const totalClicks = parsedQueries.reduce((sum, row) => sum + row.clicks, 0);
+                    const totalImpressions = parsedQueries.reduce((sum, row) => sum + row.impressions, 0);
+                    const weightedPosition = parsedQueries.reduce((sum, row) => sum + row.pos * row.impressions, 0);
                     const gscData = {
-                        totalClicks,
-                        totalImpressions,
-                        avgCtr,
-                        avgPos,
-                        fileName: file.name,
-                        updatedAt: new Date().toISOString(),
-                        queries: parsedQueries.slice(0, 50)
+                        totalClicks, totalImpressions,
+                        avgCtr: totalImpressions ? `${((totalClicks / totalImpressions) * 100).toFixed(2)}%` : '0.00%',
+                        avgPos: totalImpressions && pIdx >= 0 ? (weightedPosition / totalImpressions).toFixed(1) : '—',
+                        fileName: file.name, source: 'CSV import', reportingRange: 'Not included in CSV',
+                        updatedAt: new Date().toISOString(), queries: parsedQueries.slice(0, 500)
                     };
-
                     localStorage.setItem('solis_gsc_data', JSON.stringify(gscData));
                     applyGscData(gscData);
                     renderIntegrationsStatus();
-                    showSeoToast(`Parsed GSC CSV '${file.name}'. Loaded ${parsedQueries.length} verified queries.`);
-                    bootstrap.Modal.getInstance(document.getElementById('gscSyncModal')).hide();
+                    showSeoToast(`Imported ${parsedQueries.length} Search Console query rows from '${file.name}'.`);
+                    bootstrap.Modal.getInstance(document.getElementById('gscSyncModal'))?.hide();
                 } catch (err) {
-                    console.error("GSC CSV parse error:", err);
-                    showSeoToast("Error parsing CSV: " + err.message);
+                    console.error('GSC CSV parse error:', err);
+                    showSeoToast(`Error parsing CSV: ${err.message}`);
+                } finally {
+                    e.target.value = '';
                 }
             };
             reader.readAsText(file);
@@ -2610,7 +2895,7 @@
             if (!data) return;
             // Topbar
             const badgeText = document.getElementById('badgeGscSyncStatusText');
-            if (badgeText) badgeText.textContent = `GSC Synced (${data.fileName || 'CSV'})`;
+            if (badgeText) badgeText.textContent = `${data.source || 'Imported'} (${data.reportingRange || data.fileName || 'range unavailable'})`;
             const badge = document.getElementById('badgeGscSyncStatus');
             if (badge) {
                 badge.className = "badge bg-success-subtle text-success border border-success-subtle px-2 py-1 d-none d-sm-inline-flex align-items-center gap-1 cursor-pointer";
@@ -2619,28 +2904,29 @@
             }
 
             // Card 1
-            if (document.getElementById('kpiOrganicClicks')) document.getElementById('kpiOrganicClicks').textContent = data.totalClicks.toLocaleString();
+            const totalClicks = Number(data.totalClicks) || 0;
+            const totalImpressions = Number(data.totalImpressions) || 0;
+            if (document.getElementById('kpiOrganicClicks')) document.getElementById('kpiOrganicClicks').textContent = totalClicks.toLocaleString();
             if (document.getElementById('kpiOrganicSub')) {
                 document.getElementById('kpiOrganicSub').innerHTML = `
-                    <span class="small text-success fw-bold"><i class="fa-solid fa-check me-1"></i> Verified GSC</span>
-                    <span class="small text-muted font-mono" style="font-size: 0.72rem;">${data.totalImpressions.toLocaleString()} Imp • ${data.avgCtr} CTR</span>
+                    <span class="small text-success fw-bold"><i class="fa-solid fa-check me-1"></i> Search Console data</span>
+                    <span class="small text-muted font-mono" style="font-size: 0.72rem;">${totalImpressions.toLocaleString()} Imp • ${escapeHtml(data.avgCtr || '0.00%')} CTR</span>
                 `;
             }
             if (document.getElementById('kpiOrganicNote')) {
-                document.getElementById('kpiOrganicNote').innerHTML = `<i class="fa-solid fa-check-double text-success me-1"></i> Source: ${data.fileName || 'Google Search Console'} (Avg Pos #${data.avgPos})`;
+                const source = escapeHtml(data.fileName || data.source || 'Google Search Console');
+                const range = escapeHtml(data.reportingRange || 'reporting range unavailable');
+                document.getElementById('kpiOrganicNote').innerHTML = `<i class="fa-solid fa-circle-info text-primary me-1"></i> ${source} · ${range} · Avg. position ${escapeHtml(String(data.avgPos ?? '—'))}`;
             }
 
             // Funnel
-            if (document.getElementById('funnelImpressions')) document.getElementById('funnelImpressions').textContent = data.totalImpressions.toLocaleString();
-            if (document.getElementById('funnelClicks')) document.getElementById('funnelClicks').textContent = data.totalClicks.toLocaleString();
+            if (document.getElementById('funnelImpressions')) document.getElementById('funnelImpressions').textContent = totalImpressions.toLocaleString();
+            if (document.getElementById('funnelClicks')) document.getElementById('funnelClicks').textContent = totalClicks.toLocaleString();
 
             // Modal
-            if (document.getElementById('modalExecClicks')) document.getElementById('modalExecClicks').textContent = `${data.totalClicks.toLocaleString()} Clicks`;
-            if (document.getElementById('modalExecClicksSub')) document.getElementById('modalExecClicksSub').textContent = `${data.totalImpressions.toLocaleString()} Imp (${data.avgCtr} CTR)`;
-
-            // Historical Baseline
-            if (document.getElementById('histClicks')) document.getElementById('histClicks').textContent = data.totalClicks.toLocaleString();
-            if (document.getElementById('histImps')) document.getElementById('histImps').textContent = data.totalImpressions.toLocaleString();
+            if (document.getElementById('modalExecClicks')) document.getElementById('modalExecClicks').textContent = `${totalClicks.toLocaleString()} Clicks`;
+            if (document.getElementById('modalExecClicksSub')) document.getElementById('modalExecClicksSub').textContent = `${totalImpressions.toLocaleString()} Imp (${data.avgCtr || '0.00%'} CTR)`;
+            if (typeof MASTER_KEYWORDS !== 'undefined') renderKeywordsTable(MASTER_KEYWORDS);
         }
 
         function showSeoToast(msg) {

@@ -5,6 +5,16 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/residential-solar",
+      "destination": "/services/residential-solar/",
+      "permanent": true
+    },
+    {
+      "source": "/residential-solar/",
+      "destination": "/services/residential-solar/",
+      "permanent": true
+    },
+    {
       "source": "/login",
       "destination": "/Login/",
       "permanent": true
