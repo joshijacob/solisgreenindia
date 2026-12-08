@@ -59,7 +59,7 @@ async function loadStaffAccess(user) {
 function recordStaffSignIn(email) {
     return dbFirestore.collection('staff').doc(String(email).toLowerCase())
         .update({ lastLogin: firebase.firestore.FieldValue.serverTimestamp() })
-        .catch(() => {});
+        .catch(err => console.warn('Sign-in time not recorded:', err.code || err.message));
 }
 
 function storeStaffSession(access) {
