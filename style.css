@@ -534,7 +534,7 @@ header .logo-img {
 .town-hero,
 .district-hero {
   background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
-              url('https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+              url('/images/hero/town-hero-1.webp') center/cover no-repeat;
   padding: 150px 0 100px;
   text-align: center;
   color: var(--white);
@@ -2485,7 +2485,7 @@ p { margin-bottom: 1rem; }
 /* ---------- HERO SECTION (High-Impact) ---------- */
 .hero {
   background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
-              url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=60') center/cover no-repeat;
+              url('/images/hero/town-hero-1.webp') center/cover no-repeat;
   padding: 90px 0;
   color: var(--white);
   text-align: center;
@@ -4145,3 +4145,27 @@ footer a:hover { color: var(--white); }
 .animate-fade-in {
   animation: solisFadeIn 0.4s ease-out forwards;
 }
+
+/* Icons load without blocking the page: keep their space so text does not jump when they appear. */
+i.fa, i.fas, i.far, i.fab, i.fa-solid, i.fa-regular, i.fa-brands { display: inline-block; min-width: 1em; text-align: center; }
+
+/* Town pages: links to the other towns in the district (crawlable internal links). */
+.nearby-towns { background: #fff6ee; padding: 48px 0; }
+.nearby-towns h2 { font-size: 1.6rem; text-align: center; margin-bottom: 0.75rem; }
+.nearby-towns p { text-align: center; color: var(--text-light, #555); }
+.nearby-towns ul { list-style: none; padding: 0; margin: 1.25rem auto; max-width: 900px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.nearby-towns li a { display: block; background: #fff; border-radius: 10px; padding: 10px 14px;
+  text-decoration: none; font-weight: 600; color: var(--text-dark, #222); box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,.08)); }
+.nearby-towns li a:hover { color: var(--solis-orange, #ff7a18); }
+.nearby-towns-more { font-size: 0.95rem; line-height: 1.9; }
+.nearby-towns-more a { color: var(--solis-orange, #ff7a18); font-weight: 600; }
+
+/* Home page: every town, grouped by district. */
+.area-town-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
+  max-width: 1100px; margin: 32px auto 0; text-align: left; }
+.area-town-group { background: #fff; border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,.08)); }
+.area-town-group h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.area-town-group h3 a { color: var(--text-dark, #222); text-decoration: none; }
+.area-town-group p { margin: 0; line-height: 1.9; font-size: 0.95rem; }
+.area-town-group p a { color: var(--solis-orange, #ff7a18); text-decoration: none; font-weight: 500; }

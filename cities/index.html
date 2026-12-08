@@ -17,24 +17,23 @@
     <meta property="og:url" content="https://www.solisgreenindia.in/cities/">
     
     <!-- Preload Critical Assets -->
-    <link rel="preload" href="/images/hero/hero-image-2.webp" as="image" type="image/webp">
     
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-5C2D5BG9'+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5C2D5BG9');</script>
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
     
     <!-- Service Areas Specific Styles -->
     <style>
         /* Service Areas Hero */
         .areas-hero {
             background: linear-gradient(135deg, rgba(31, 41, 51, 0.9), rgba(23, 162, 184, 0.9)),
-                        url('../images/hero/hero-image-2.webp') center/cover no-repeat;
+                        url('/images/hero/town-hero-2.webp') center/cover no-repeat;
             color: var(--white);
             padding: 120px 0 80px;
             margin-top: 80px;
@@ -394,6 +393,7 @@
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": "https://www.solisgreenindia.in/#business",
   "name": "Solis Green Energy Solutions - Service Areas",
   "sameAs": [
     "https://www.facebook.com/solisgreenindia",
@@ -460,6 +460,7 @@
 }
 </script>
 <link rel="canonical" href="https://www.solisgreenindia.in/cities/">
+<link rel="preload" as="image" href="/images/hero/town-hero-2.webp" fetchpriority="high">
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
