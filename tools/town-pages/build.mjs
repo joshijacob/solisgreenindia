@@ -8,6 +8,8 @@ import path from 'path';
 
 const SITE = 'https://www.solisgreenindia.in';
 const PHONE = '8301849474';
+// Google Business Profile rating shown on every page. Update from the profile (last checked Dec 2026).
+const GOOGLE_RATING = { value: '4.4', count: 143, url: 'https://www.google.com/maps/search/?api=1&amp;query=Solis%20Green%20Energy%20Solutions%20Thiruvalla' };
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..');
 
 const dataFile = process.argv[2];
@@ -28,7 +30,7 @@ const PRICES = [
 const business = {
   '@type': 'LocalBusiness', '@id': SITE + '/#business', name: 'Solis Green Energy Solutions', url: SITE + '/',
   telephone: '+91' + PHONE, image: SITE + '/images/logo/logo.png', priceRange: '₹₹',
-  address: { '@type': 'PostalAddress', streetAddress: 'Mini Kristal Arcade, Opposite St. George Orthodox Church, Muthoor Junction, MC Road', addressLocality: 'Thiruvalla', addressRegion: 'Kerala', postalCode: '689107', addressCountry: 'IN' }
+  address: { '@type': 'PostalAddress', streetAddress: 'Mini Kristal Arcade, 264-1/39, Opposite St. George Orthodox Church, Muthoor Junction, MC Road', addressLocality: 'Thiruvalla', addressRegion: 'Kerala', postalCode: '689107', addressCountry: 'IN' }
 };
 
 function nearbyBlock(town, towns) {
@@ -125,6 +127,7 @@ ${json(faq)}
           <li><strong>Up to ₹78,000</strong> PM Surya Ghar subsidy</li>
           <li><strong>KSEB</strong> net metering handled</li>
           <li><strong>5-year</strong> free AMC</li>
+          <li><a class="g-rating-link" href="${GOOGLE_RATING.url}" target="_blank" rel="noopener"><span class="g-star" aria-hidden="true">★</span> <strong>${GOOGLE_RATING.value}</strong> on Google · ${GOOGLE_RATING.count} reviews</a></li>
         </ul>
       </div>
     </section>
