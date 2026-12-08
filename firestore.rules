@@ -115,7 +115,7 @@ service cloud.firestore {
       allow read, delete: if isSuper();
     }
 
-    // ---------- Careers (moved here from studio-4915153616-f59af) ----------
+    // ---------- Careers ----------
     function validApplication(d) {
       return d.keys().hasOnly(['fullName', 'email', 'mobile', 'experience', 'message',
                                'positionAppliedFor', 'resumePath', 'status', 'createdAt'])

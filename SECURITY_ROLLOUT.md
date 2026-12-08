@@ -39,22 +39,16 @@ Until this is done, sales staff may not be able to sign in.
 4. Firestore > Data: delete `solis/alert_config` (it holds the old Telegram bot token).
 5. Turn off Email/Password and Anonymous (see step 1).
 
-## 6. Move Careers into the main project
-Careers (jobs, applications, resumes) now uses the main project `studio-5037599641-c95bb`.
-Access is the Careers permission in Team & Access. The old project `studio-4915153616-f59af`
-is only read once, to copy its data.
-1. Main project: make sure the plan is Blaze (Storage needs it) and set a budget alert.
-2. Main project > Storage > Get started (location asia-south1). Publish `storage.rules`;
-   when asked to let Storage rules read Firestore, allow it.
-3. Main project > Firestore > Rules: publish the updated `firestore.rules`.
-4. Deploy the website.
-5. Copy the old data: download a service account key from each project (Project settings >
-   Service accounts > Generate new private key), keep both in Downloads, and run
-   `node tools/migrate_careers.mjs --old <old key> --new <main key>` to preview,
-   then the same with `--go` to copy.
-6. Check Careers admin, then delete both key files and remove both keys in Google Cloud >
-   IAM > Service accounts > Keys.
-7. Leave the old project unused; delete it later once you are sure nothing is missing.
+## 6. Careers in the main project (done)
+Careers (jobs, applications, resumes) uses the main project `studio-5037599641-c95bb`.
+Access is the Careers permission in Team & Access. Nothing was copied from the old project
+`studio-4915153616-f59af`; Careers starts fresh.
+1. Done: Blaze plan, Storage bucket (us-east1), `storage.rules` and `firestore.rules` published,
+   website deployed.
+2. Set a budget alert on the Blaze plan (Google Cloud > Billing > Budgets & alerts).
+3. Until the first job is added in Careers admin, the careers page shows its built-in list.
+   Once any job is saved, it shows only the saved jobs (plus Solar Sales Person).
+4. The old project is no longer used. Delete it whenever you like (Project settings > Delete project).
 
 ## 7. Check
 - A test enquiry appears in Leads, and an alert email arrives.
