@@ -9,7 +9,7 @@ import path from 'path';
 const SITE = 'https://www.solisgreenindia.in';
 const PHONE = '8301849474';
 // Google Business Profile rating shown on every page. Update from the profile (last checked Dec 2026).
-const GOOGLE_RATING = { value: '4.4', count: 143, url: 'https://www.google.com/maps/search/?api=1&amp;query=Solis%20Green%20Energy%20Solutions%20Thiruvalla' };
+const GOOGLE_RATING = { value: '4.4', count: 143, url: 'https://search.google.com/local/reviews?placeid=ChIJh_tWHDglBjsRKhiGuV2BDU4' };
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..');
 
 const dataFile = process.argv[2];
