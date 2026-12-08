@@ -1,10 +1,5 @@
 import { db, auth, storage } from "../js/firebase-config.js";
-import { 
-    signInWithCustomToken,
-    setPersistence,
-    browserSessionPersistence,
-    signOut 
-} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { 
     collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp 
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -16,6 +11,12 @@ function esc(value) {
     return String(value === undefined || value === null ? '' : value)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function loadErrorText(error, what) {
+    return error && error.code === 'permission-denied'
+        ? `You do not have permission to see ${what}. Ask the owner to turn on Careers for you in Team &amp; Access.`
+        : `Could not load ${what}. Please check your connection and reload.`;
 }
 
 // DOM Elements
@@ -50,21 +51,13 @@ async function initAdminAuth() {
         emailBadge.textContent = email;
     }
 
-    try {
-        const resp = await fetch('/api/careers-token', {
-            method: 'POST',
-            headers: { 'Authorization': 'Bearer ' + await user.getIdToken() }
-        });
-        if (!resp.ok) throw Object.assign(new Error('careers access'), { status: resp.status });
-        const { token } = await resp.json();
-        await setPersistence(auth, browserSessionPersistence);
-        await signInWithCustomToken(auth, token);
-    } catch (err) {
-        console.error('Careers access failed:', err.status || err.code || err.message);
-        const message = err.status === 401 ? 'Your sign-in could not be confirmed. Please sign out and sign in again.'
-            : err.status === 403 ? 'You do not have permission to open Careers. Please contact the Super Admin.'
-            : err.status === 503 ? 'Careers access is not set up on the server yet.'
-            : 'Could not open Careers. Please check your connection and reload.';
+    // Careers now lives in the main project, so the same Google sign-in is used here.
+    // Wait until this page's copy of Firebase has picked up that sign-in.
+    const careersUser = await new Promise(resolve => {
+        const stop = onAuthStateChanged(auth, u => { stop(); resolve(u); });
+    });
+    if (!careersUser || careersUser.email !== user.email) {
+        const message = 'Your sign-in could not be confirmed. Please sign out and sign in again.';
         document.getElementById('jobsTableBody').innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">${message}</td></tr>`;
         document.getElementById('applicantsTableBody').innerHTML = `<tr><td colspan="6" class="text-center py-4 text-danger">${message}</td></tr>`;
         return;
@@ -73,7 +66,7 @@ async function initAdminAuth() {
     loadApplicants();
 }
 
-// Sign out of careers as well when leaving through the Sign Out button.
+// Sign this page's copy of Firebase out too when leaving through the Sign Out button.
 const pageLogout = window.handleLogout;
 window.handleLogout = async () => {
     await signOut(auth).catch(() => {});
@@ -162,7 +155,7 @@ async function loadJobs() {
         attachJobActionListeners();
     } catch (error) {
         console.error("Error loading jobs:", error);
-        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">Error loading jobs. Please check network connection.</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">${loadErrorText(error, 'job postings')}</td></tr>`;
     }
 }
 
@@ -280,7 +273,7 @@ async function loadApplicants() {
         renderApplicantsTable();
     } catch (error) {
         console.error("Error loading applicants:", error);
-        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No applicants found yet or loading error.</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-danger">${loadErrorText(error, 'applications')}</td></tr>`;
     }
 }
 

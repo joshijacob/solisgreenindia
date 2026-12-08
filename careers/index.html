@@ -734,11 +734,12 @@ renderJobs();
 async function fetchFirebaseJobs() {
     try {
         const { db } = await import("./js/firebase-config.js");
-        const { collection, getDocs, query, where, orderBy } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        
-        const q = query(collection(db, "jobs"), where("isActive", "==", true), orderBy("createdAt", "desc"));
+        const { collection, getDocs, query, where } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+
+        // Newest first, sorted here so no extra database index is needed.
+        const q = query(collection(db, "jobs"), where("isActive", "==", true));
         const snapshot = await getDocs(q);
-        
+
         if (!snapshot.empty) {
             const dynamicJobs = [];
             snapshot.forEach(doc => {
@@ -746,6 +747,8 @@ async function fetchFirebaseJobs() {
                 data.id = doc.id;
                 dynamicJobs.push(data);
             });
+            const millis = j => (j.createdAt && j.createdAt.toMillis) ? j.createdAt.toMillis() : 0;
+            dynamicJobs.sort((a, b) => millis(b) - millis(a));
             if (dynamicJobs.length > 0) {
                 // Ensure Solar Sales Person stays at the top if present
                 const salesPersonJob = defaultJobs[0];

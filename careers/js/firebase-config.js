@@ -1,27 +1,21 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { getStorage } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
-// TODO: Replace the following with your app's Firebase project configuration
+// Careers uses the main Solis project (the same one as Leads, Quotes and Team & Access).
+// Staff signed in at /Login/ are recognised here too; access is checked by firestore.rules and storage.rules.
 const firebaseConfig = {
-  apiKey: "AIzaSyBylhq72v6vnC2Eve55Mn6--nmzmddJKfI",
-  authDomain: "studio-4915153616-f59af.firebaseapp.com",
-  databaseURL: "https://studio-4915153616-f59af-default-rtdb.firebaseio.com",
-  projectId: "studio-4915153616-f59af",
-  storageBucket: "studio-4915153616-f59af.firebasestorage.app",
-  messagingSenderId: "691589730779",
-  appId: "1:691589730779:web:2e5384ed3a30d33daa57fe"
+  apiKey: "AIzaSyB8XGJKxo9jTJDB7UtMpQBuoCT_wqHdEfQ",
+  authDomain: "studio-5037599641-c95bb.firebaseapp.com",
+  projectId: "studio-5037599641-c95bb",
+  storageBucket: "studio-5037599641-c95bb.firebasestorage.app",
+  messagingSenderId: "926423630278",
+  appId: "1:926423630278:web:863385eebd09961c49f2c7"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 
-// Initialize Cloud Firestore and get a reference to the service
 export const db = getFirestore(app);
-
-// Initialize Firebase Authentication and get a reference to the service
 export const auth = getAuth(app);
-
-// Initialize Cloud Storage and get a reference to the service
 export const storage = getStorage(app);

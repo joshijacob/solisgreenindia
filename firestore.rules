@@ -115,6 +115,27 @@ service cloud.firestore {
       allow read, delete: if isSuper();
     }
 
+    // ---------- Careers (moved here from studio-4915153616-f59af) ----------
+    function validApplication(d) {
+      return d.keys().hasOnly(['fullName', 'email', 'mobile', 'experience', 'message',
+                               'positionAppliedFor', 'resumePath', 'status', 'createdAt'])
+        && d.keys().hasAll(['fullName', 'mobile', 'resumePath', 'status', 'createdAt'])
+        && d.status == 'Applied'
+        && d.createdAt == request.time
+        && text(d, 'fullName', 120) && text(d, 'email', 160) && text(d, 'mobile', 30)
+        && text(d, 'experience', 120) && text(d, 'message', 5000)
+        && text(d, 'positionAppliedFor', 160) && text(d, 'resumePath', 400)
+        && d.resumePath.matches('^resumes/[^/]+$');
+    }
+    match /jobs/{jobId} {
+      allow read: if can('careers_admin') || resource.data.isActive == true;
+      allow write: if can('careers_admin');
+    }
+    match /applicants/{applicantId} {
+      allow create: if validApplication(request.resource.data) || can('careers_admin');
+      allow read, update, delete: if can('careers_admin');
+    }
+
     // ---------- Pricing, BOM and quotes ----------
     function pricingUser() {
       return can('cost_calculator') || can('quotes_proposals') || can('bom_master');

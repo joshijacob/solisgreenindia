@@ -1,0 +1,29 @@
+rules_version = '2';
+// Project: studio-5037599641-c95bb (main). Publish in Firebase > Storage > Rules.
+// Anything not listed here is denied.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Staff signed in with Google whose Team & Access record allows Careers.
+    function careersStaff() {
+      return request.auth != null
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && (request.auth.token.email == 'solisgreenenergysolutions@gmail.com'
+            || (firestore.exists(/databases/(default)/documents/staff/$(request.auth.token.email))
+                && firestore.get(/databases/(default)/documents/staff/$(request.auth.token.email)).data.status == 'active'
+                && firestore.get(/databases/(default)/documents/staff/$(request.auth.token.email)).data.permissions.get('careers_admin', false) == true));
+    }
+
+    // Resumes sent with job applications.
+    match /resumes/{file} {
+      allow read, delete: if careersStaff();
+      // Anyone may add a new file (the application form), up to 10 MB, documents only.
+      allow create: if request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType in [
+          'application/pdf',
+          'application/msword',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    }
+  }
+}
