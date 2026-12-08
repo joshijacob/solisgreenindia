@@ -1,13 +1,13 @@
 {
   "district": "Kollam",
   "districtSlug": "kollam",
-  "notes": "Facts checked against the Kollam district page (taluks, municipalities, landmarks) or general Kerala solar facts. The Karunagappally project size is shown as 3 kW on /projects/karunagappally/ but 5 kW on the home page, so no size is given here until confirmed. Never add projects, reviews or numbers that did not happen.",
+  "notes": "Facts checked against the Kollam district page (taluks, municipalities, landmarks) or general Kerala solar facts. Never add projects, reviews or numbers that did not happen.",
   "defaultProjectsHeading": "Recent installations in and near Kollam district",
   "defaultProjects": [
     {
-      "title": "Residential rooftop system – Karunagappally",
-      "alt": "Rooftop solar system installed in Karunagappally, Kollam",
-      "image": "/images/projects/karunagappally-5kw.webp",
+      "title": "3 kW residential system – Karunagappally",
+      "alt": "3 kW rooftop solar system installed in Karunagappally, Kollam",
+      "image": "/images/projects/karunagappally-3kw.webp",
       "points": [
         "Adani TOPCon DCR bifacial panels",
         "Enphase IQ8P micro inverters",
@@ -130,9 +130,9 @@
       ],
       "projects": [
         {
-          "title": "Residential rooftop system – Karunagappally",
-          "alt": "Rooftop solar system installed in Karunagappally",
-          "image": "/images/projects/karunagappally-5kw.webp",
+          "title": "3 kW residential system – Karunagappally",
+          "alt": "3 kW rooftop solar system installed in Karunagappally",
+          "image": "/images/projects/karunagappally-3kw.webp",
           "points": [
             "Adani TOPCon DCR bifacial panels",
             "Enphase IQ8P micro inverters",

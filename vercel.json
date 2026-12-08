@@ -338,6 +338,11 @@
       "source": "/solar-company-in-thiruvalla/",
       "destination": "/solar-company-in-pathanamthitta/thiruvalla/",
       "permanent": true
+    },
+    {
+      "source": "/images/projects/karunagappally-5kw.webp",
+      "destination": "/images/projects/karunagappally-3kw.webp",
+      "permanent": true
     }
   ],
   "rewrites": [
