@@ -23,6 +23,87 @@
   ],
   "towns": [
     {
+      "slug": "thiruvalla",
+      "name": "Thiruvalla",
+      "title": "Solar Company in Thiruvalla | Muthoor Office | ₹78,000 Subsidy",
+      "description": "Rooftop solar from our office at Muthoor Junction, Thiruvalla. PM Surya Ghar subsidy up to ₹78,000, 3 kW from about ₹1.17 lakh after subsidy, KSEB net metering, 5-year free AMC. Call 8301849474.",
+      "hero": 2,
+      "tagline": "Our office is at Muthoor Junction on the MC Road – rooftop solar for Thiruvalla homes, from survey to subsidy.",
+      "intro": [
+        "Solis Green Energy Solutions is based in Thiruvalla, at Mini Kristal Arcade, opposite St. George Orthodox Church, Muthoor Junction, on the MC Road. Thiruvalla is a municipality and the headquarters of Thiruvalla taluk, known for the Sree Vallabha Temple, with a railway station on the Kottayam–Chengannur line.",
+        "Because our team is here, Thiruvalla homes get the quickest surveys, installation and after-sales service we offer. You are welcome to visit the office, talk through your KSEB bills with us, and see the panels and inverters we install before you decide."
+      ],
+      "local": [
+        {
+          "icon": "fa-location-dot",
+          "title": "Our home town",
+          "text": "Our office is at Muthoor Junction, so site visits, installation and AMC service in Thiruvalla are fast to arrange."
+        },
+        {
+          "icon": "fa-store",
+          "title": "Visit before you decide",
+          "text": "Drop in at the office to see the panels and inverters we use and get a written quote for your home."
+        },
+        {
+          "icon": "fa-arrow-up",
+          "title": "Flood-safe where needed",
+          "text": "In low-lying parts of the taluk, we mount the inverter, distribution box and any battery above past flood levels."
+        }
+      ],
+      "areas": [
+        "Muthoor",
+        "Kuttoor",
+        "Manjadi",
+        "Kavumbhagom",
+        "Ramanchira",
+        "Pushpagiri",
+        "Kizhakkan Muthoor",
+        "Parumala",
+        "Nedumpuram",
+        "Niranam",
+        "Kadapra",
+        "Peringara",
+        "Kaviyoor"
+      ],
+      "projects": [
+        {
+          "title": "Residential rooftop system – Thiruvalla",
+          "alt": "Rooftop solar system installed in Thiruvalla",
+          "image": "/images/projects/thiruvalla-3kw.webp",
+          "points": [
+            "On-grid system on an RCC roof",
+            "KSEB net metering approved"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Where is your office in Thiruvalla?",
+          "a": "Mini Kristal Arcade, opposite St. George Orthodox Church, Muthoor Junction, MC Road, Thiruvalla 689107. Call 8301849474 before you come so the right person is there to meet you."
+        },
+        {
+          "q": "What does a 3 kW solar system cost in Thiruvalla after subsidy?",
+          "a": "About ₹1,95,000 before subsidy. With the ₹78,000 PM Surya Ghar subsidy the net cost is about ₹1,17,000. A 2 kW system is about ₹80,000 after the ₹60,000 subsidy, and 5 kW about ₹2,32,000. We confirm the price after a free survey."
+        },
+        {
+          "q": "How much will solar save on my KSEB bill?",
+          "a": "A 3 kW system produces about 12–15 units a day and usually saves ₹3,500–4,500 a month for a home using 300–400 units. Your quote shows the estimate for your own roof."
+        },
+        {
+          "q": "How soon can you install in Thiruvalla?",
+          "a": "We can usually survey within a few days of your call, and installation takes one to two days. KSEB feasibility, the net meter and inspection then take a few weeks; we follow each step."
+        },
+        {
+          "q": "Do you service systems you did not install?",
+          "a": "Often, yes – cleaning, health checks and fault finding for existing systems in and around Thiruvalla. Call us with the panel and inverter details."
+        },
+        {
+          "q": "Which areas around Thiruvalla do you cover?",
+          "a": "All of Thiruvalla town and taluk, including Muthoor, Kuttoor, Manjadi, Kavumbhagom, Parumala, Niranam, Kadapra, Peringara and Kaviyoor, plus nearby towns such as Changanacherry, Chengannur and Mallappally."
+        }
+      ]
+    },
+    {
       "slug": "adoor",
       "name": "Adoor",
       "title": "Solar Company in Adoor | ₹78,000 Subsidy | Solis Green",

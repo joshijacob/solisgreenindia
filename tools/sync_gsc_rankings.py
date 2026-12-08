@@ -50,14 +50,14 @@ SAMPLE_TEST_ROWS = [
         "position": 3.0
     },
     {
-        "keys": ["best solar company in thiruvalla", "https://www.solisgreenindia.in/best-solar-installer-in-thiruvalla/"],
+        "keys": ["best solar company in thiruvalla", "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/thiruvalla/"],
         "clicks": 9,
         "impressions": 210,
         "ctr": 0.0428,
         "position": 4.0
     },
     {
-        "keys": ["solar installer in thiruvalla", "https://www.solisgreenindia.in/best-solar-installer-in-thiruvalla/"],
+        "keys": ["solar installer in thiruvalla", "https://www.solisgreenindia.in/solar-company-in-pathanamthitta/thiruvalla/"],
         "clicks": 7,
         "impressions": 190,
         "ctr": 0.0368,

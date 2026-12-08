@@ -311,22 +311,22 @@
     },
     {
       "source": "/solar-installer-in-thiruvalla",
-      "destination": "/best-solar-installer-in-thiruvalla/",
+      "destination": "/solar-company-in-pathanamthitta/thiruvalla/",
       "permanent": true
     },
     {
       "source": "/solar-installer-in-thiruvalla/",
-      "destination": "/best-solar-installer-in-thiruvalla/",
+      "destination": "/solar-company-in-pathanamthitta/thiruvalla/",
       "permanent": true
     },
     {
       "source": "/solar-installer-thiruvalla",
-      "destination": "/best-solar-installer-in-thiruvalla/",
+      "destination": "/solar-company-in-pathanamthitta/thiruvalla/",
       "permanent": true
     },
     {
       "source": "/solar-installation-thiruvalla",
-      "destination": "/best-solar-installer-in-thiruvalla/",
+      "destination": "/solar-company-in-pathanamthitta/thiruvalla/",
       "permanent": true
     },
     {
@@ -342,6 +342,16 @@
     {
       "source": "/images/projects/karunagappally-5kw.webp",
       "destination": "/images/projects/karunagappally-3kw.webp",
+      "permanent": true
+    },
+    {
+      "source": "/best-solar-installer-in-thiruvalla",
+      "destination": "/solar-company-in-pathanamthitta/thiruvalla/",
+      "permanent": true
+    },
+    {
+      "source": "/best-solar-installer-in-thiruvalla/",
+      "destination": "/solar-company-in-pathanamthitta/thiruvalla/",
       "permanent": true
     }
   ],
