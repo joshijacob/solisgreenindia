@@ -184,13 +184,8 @@ if (loadStandardJobsBtn) {
     loadStandardJobsBtn.addEventListener('click', async () => {
         const missing = missingStandardJobs();
         if (!missing.length) return;
-        const names = missing.map(j => '• ' + j.title).join('
-');
-        if (!confirm(`Add these ${missing.length} openings as active job postings?
-
-${names}
-
-You can edit, hide or delete each one afterwards.`)) return;
+        const names = missing.map(j => '• ' + j.title).join('\n');
+        if (!confirm(`Add these ${missing.length} openings as active job postings?\n\n${names}\n\nYou can edit, hide or delete each one afterwards.`)) return;
 
         const label = loadStandardJobsBtn.innerHTML;
         loadStandardJobsBtn.disabled = true;
