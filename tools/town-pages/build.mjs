@@ -64,20 +64,13 @@ function page(town, allTowns) {
     { '@type': 'ListItem', position: 3, name: `Solar Company in ${town.name}`, item: url }] };
   const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: town.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 
+  // A town's own installations; otherwise the district's fallback list from the data file.
   const projects = town.projects && town.projects.length ? town.projects : null;
-  const projectHtml = projects
-    ? projects.map(p => `        <figure class="tp-project">
-          <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" width="640" height="400">
+  const shown = projects || data.defaultProjects || [];
+  const projectHtml = shown.map(p => `        <figure class="tp-project">
+          <img src="${esc(p.image)}" alt="${esc(p.alt || p.title)}" loading="lazy" width="640" height="400">
           <figcaption><strong>${esc(p.title)}</strong>${(p.points || []).map(x => `<span>${esc(x)}</span>`).join('')}</figcaption>
-        </figure>`).join('\n')
-    : `        <figure class="tp-project">
-          <img src="/images/projects/adoor-5kw.webp" alt="5 kW hybrid rooftop solar system installed in Adoor" loading="lazy" width="640" height="400">
-          <figcaption><strong>5 kW hybrid system – Adoor</strong><span>Battery backup for power cuts</span></figcaption>
-        </figure>
-        <figure class="tp-project">
-          <img src="/images/projects/thiruvalla-3kw.webp" alt="Rooftop solar system installed in Thiruvalla" loading="lazy" width="640" height="400">
-          <figcaption><strong>Residential rooftop system – Thiruvalla</strong><span>KSEB net-metered</span></figcaption>
-        </figure>`;
+        </figure>`).join('\n');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -183,7 +176,7 @@ ${PRICES.map(r => `              <tr${r.popular ? ' class="tp-popular"' : ''}><t
 
     <section class="tp-section">
       <div class="container">
-        <h2>${projects ? `Our installations in ${esc(town.name)}` : `Recent installations in ${dn} district`}</h2>
+        <h2>${projects ? `Our installations in ${esc(town.name)}` : esc(data.defaultProjectsHeading || `Recent installations in ${dn} district`)}</h2>
         <div class="tp-projects">
 ${projectHtml}
         </div>

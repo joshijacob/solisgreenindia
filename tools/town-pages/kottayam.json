@@ -1,0 +1,591 @@
+{
+  "district": "Kottayam",
+  "districtSlug": "kottayam",
+  "notes": "Facts checked against the Kottayam district page (taluks, municipalities, landmarks) or general Kerala solar facts. Add real installations to each town's \"projects\" list. Never add projects, reviews or numbers that did not happen.",
+  "defaultProjectsHeading": "Recent installations in and near Kottayam district",
+  "defaultProjects": [
+    {
+      "title": "3 kW residential system – Kottayam",
+      "alt": "3 kW rooftop solar system installed in Kottayam",
+      "image": "/images/projects/kottayam-3kw.webp",
+      "points": [
+        "₹78,000 PM Surya Ghar subsidy received",
+        "Covered by 5-year free AMC"
+      ]
+    },
+    {
+      "title": "Residential rooftop system – Thiruvalla",
+      "alt": "Rooftop solar system installed in Thiruvalla",
+      "image": "/images/projects/thiruvalla-3kw.webp",
+      "points": [
+        "KSEB net-metered",
+        "Installed by our Thiruvalla team"
+      ]
+    }
+  ],
+  "towns": [
+    {
+      "slug": "kottayam-town",
+      "name": "Kottayam Town",
+      "title": "Solar Company in Kottayam Town | ₹78,000 Subsidy | Solis",
+      "description": "Rooftop solar in Kottayam town with PM Surya Ghar subsidy up to ₹78,000, KSEB net metering and 5-year free AMC. Free site survey. Call 8301849474.",
+      "hero": 1,
+      "tagline": "Rooftop solar for homes and offices in Kottayam municipality, with the subsidy and KSEB work handled end to end.",
+      "intro": [
+        "Kottayam is the district headquarters and one of its six municipalities. It was the first town in India to reach full literacy, in 1989, and is home to CMS College, founded in 1815. Homes here range from older tiled houses near the town centre to new RCC houses and apartments in the growing suburbs.",
+        "We start with your last few KSEB bills and a look at your roof, then recommend a size that matches how your household actually uses power. For independent houses, a 3–5 kW on-grid system usually covers most of the bill; for offices and shops with daytime loads, solar pays back even faster."
+      ],
+      "local": [
+        {
+          "icon": "fa-building",
+          "title": "Homes and small offices",
+          "text": "Daytime loads in shops, clinics and offices match solar generation well. We size systems so most of the power is used on site."
+        },
+        {
+          "icon": "fa-house",
+          "title": "RCC, tiled and sheet roofs",
+          "text": "Raised structures for RCC terraces, clamp-and-rail mounting for clay tiles, and direct clamps for metal sheet roofs."
+        },
+        {
+          "icon": "fa-file-signature",
+          "title": "KSEB work handled",
+          "text": "We file your net-metering application with your KSEB electrical section and follow up feasibility, net meter and inspection."
+        }
+      ],
+      "areas": [
+        "Nagampadam",
+        "Kanjikuzhy",
+        "Kodimatha",
+        "Kumaranalloor",
+        "Vijayapuram",
+        "Puthuppally",
+        "Manarcad",
+        "Panachikkad",
+        "Chingavanam",
+        "Pampady"
+      ],
+      "projects": [],
+      "faqs": [
+        {
+          "q": "How much does a 3 kW solar system cost in Kottayam?",
+          "a": "A typical 3 kW on-grid system costs about ₹1,95,000 before subsidy. With the ₹78,000 PM Surya Ghar subsidy, your net cost is about ₹1,17,000. We confirm the exact price after a free site survey."
+        },
+        {
+          "q": "Can I install solar on an apartment in Kottayam?",
+          "a": "Individual flat owners usually cannot use the shared terrace on their own. The housing association can install a common system for lifts, pumps and lighting; we can advise the association."
+        },
+        {
+          "q": "What subsidy do Kottayam homes get?",
+          "a": "₹30,000 per kW for the first 2 kW and ₹18,000 for the third kW – up to ₹78,000 – paid to your bank account after KSEB inspects the system."
+        },
+        {
+          "q": "How long does installation take in Kottayam?",
+          "a": "Installation takes one to two days. With KSEB feasibility, the net meter and inspection, the whole process usually takes a few weeks."
+        },
+        {
+          "q": "Do you service systems in Kottayam after installation?",
+          "a": "Yes. Every system includes 5 years of free AMC – cleaning visits, checks and fault support – from our team."
+        }
+      ]
+    },
+    {
+      "slug": "changanacherry",
+      "name": "Changanacherry",
+      "title": "Solar Company in Changanacherry | ₹78,000 Subsidy | Solis",
+      "description": "Rooftop solar in Changanacherry (Changanassery) with PM Surya Ghar subsidy up to ₹78,000, KSEB net metering and 5-year free AMC. Call 8301849474.",
+      "hero": 2,
+      "tagline": "Rooftop solar for Changanacherry homes on the MC Road, close to our Thiruvalla office.",
+      "intro": [
+        "Changanacherry (officially Changanassery) is a municipality and the headquarters of Changanassery taluk, on the MC Road between Kottayam and Thiruvalla. It is home to SB College and the NSS headquarters, and has long been a busy market town.",
+        "Being next door to our Thiruvalla office means quick surveys and fast service for Changanacherry. We check your roof, shade and bills, and recommend an on-grid system for the best payback – or a hybrid system with a battery if power cuts are a problem on your line."
+      ],
+      "local": [
+        {
+          "icon": "fa-location-dot",
+          "title": "Close to our base",
+          "text": "Changanacherry is a short drive up the MC Road from our Thiruvalla office, so visits and AMC service are easy to arrange."
+        },
+        {
+          "icon": "fa-solar-panel",
+          "title": "Room to grow",
+          "text": "If you may add an AC or an EV later, we choose an inverter that can take extra panels without replacing the whole system."
+        },
+        {
+          "icon": "fa-file-signature",
+          "title": "KSEB and subsidy handled",
+          "text": "We handle the PM Surya Ghar application, KSEB feasibility, net meter and inspection with your electrical section."
+        }
+      ],
+      "areas": [
+        "Changanacherry town",
+        "Vazhappally",
+        "Paippad",
+        "Thrikkodithanam",
+        "Kurichy",
+        "Madappally",
+        "Perunna",
+        "Karukachal",
+        "Vakathanam",
+        "Chethipuzha"
+      ],
+      "projects": [],
+      "faqs": [
+        {
+          "q": "What does a solar system cost in Changanacherry?",
+          "a": "About ₹1,95,000 for a typical 3 kW on-grid system before subsidy, or about ₹1,17,000 after the ₹78,000 PM Surya Ghar subsidy. Larger 5 kW systems cost about ₹3,10,000 before subsidy."
+        },
+        {
+          "q": "Is Changanacherry within your service area?",
+          "a": "Yes. Our office is at Muthoor Junction, Thiruvalla, on the same MC Road, so Changanacherry is one of the areas we reach fastest."
+        },
+        {
+          "q": "On-grid or hybrid – which is better for my home?",
+          "a": "On-grid is cheaper and pays back faster but switches off during power cuts. Hybrid adds a battery for backup and costs more. We show you both prices during the survey."
+        },
+        {
+          "q": "Can I increase the system size later?",
+          "a": "Often, yes. If you plan to add loads, we choose an inverter with spare capacity. Any increase needs fresh KSEB approval, which we can handle."
+        },
+        {
+          "q": "How do I book a free survey in Changanacherry?",
+          "a": "Call or WhatsApp 8301849474, or fill in the form on this page, and we will fix a convenient time."
+        }
+      ]
+    },
+    {
+      "slug": "pala",
+      "name": "Pala",
+      "title": "Solar Company in Pala | ₹78,000 Subsidy | Solis Green",
+      "description": "Rooftop solar in Pala with PM Surya Ghar subsidy up to ₹78,000, KSEB net metering and 5-year free AMC. Free site survey for Pala and Meenachil taluk. Call 8301849474.",
+      "hero": 1,
+      "tagline": "Rooftop solar for homes in Pala and across Meenachil taluk, designed for your roof and your bills.",
+      "intro": [
+        "Pala is a municipality on the Meenachil river and the centre of Meenachil taluk, known for St. Thomas Cathedral and its schools and colleges. Many homes here are large independent houses, often with water pumps and plenty of roof space.",
+        "That makes Pala homes well suited to 3–5 kW rooftop systems. We size each system on your real KSEB usage, including pumps and air conditioners, so the savings are real and you are not paying for panels you do not need."
+      ],
+      "local": [
+        {
+          "icon": "fa-house",
+          "title": "Large independent homes",
+          "text": "Plenty of roof space means we can place panels where they get the most sun, away from shade."
+        },
+        {
+          "icon": "fa-faucet-drip",
+          "title": "Pumps and daytime loads",
+          "text": "Water pumps and other daytime loads run well on solar. We include them when sizing your system."
+        },
+        {
+          "icon": "fa-tree",
+          "title": "Shade-aware design",
+          "text": "Rubber and coconut trees around many Pala homes cast shade. We map it and choose the right inverter type."
+        }
+      ],
+      "areas": [
+        "Pala town",
+        "Bharananganam",
+        "Ramapuram",
+        "Kadanad",
+        "Mutholy",
+        "Kozhuvanal",
+        "Karoor",
+        "Meenachil",
+        "Thalappalam"
+      ],
+      "projects": [],
+      "faqs": [
+        {
+          "q": "How much will solar save for a home in Pala?",
+          "a": "A 3 kW system produces about 12–15 units a day and usually saves ₹3,500–4,500 a month; a 5 kW system saves about ₹6,000–9,000 for homes with higher use. Exact savings depend on your tariff and usage."
+        },
+        {
+          "q": "What is the subsidy for Pala homes?",
+          "a": "Under PM Surya Ghar, ₹30,000 per kW for the first 2 kW and ₹18,000 for the third kW – up to ₹78,000 – paid to your bank account after KSEB inspection."
+        },
+        {
+          "q": "Can solar run my water pump?",
+          "a": "Yes. Pumps usually run in the daytime, when solar produces most. We include the pump in your load calculation."
+        },
+        {
+          "q": "Will trees near my house affect output?",
+          "a": "Shade reduces output, so we measure it during the survey and place panels on the sunniest part of the roof. Where some shade is unavoidable, micro inverters help."
+        },
+        {
+          "q": "Do you cover villages around Pala?",
+          "a": "Yes – Bharananganam, Ramapuram, Kadanad, Mutholy and the rest of Meenachil taluk. Call or WhatsApp 8301849474 to book a visit."
+        }
+      ]
+    },
+    {
+      "slug": "ettumanoor",
+      "name": "Ettumanoor",
+      "title": "Solar Company in Ettumanoor | ₹78,000 Subsidy | Solis Green",
+      "description": "Rooftop solar in Ettumanoor with PM Surya Ghar subsidy up to ₹78,000, KSEB net metering and 5-year free AMC. Free site survey on the MC Road. Call 8301849474.",
+      "hero": 4,
+      "tagline": "Rooftop solar for homes in Ettumanoor municipality and nearby villages, from survey to subsidy.",
+      "intro": [
+        "Ettumanoor is a municipality in Kottayam taluk on the MC Road, known for the Ettumanoor Mahadevar Temple. The town has grown quickly, and many families have built new RCC homes with flat terraces – ideal for rooftop solar.",
+        "We visit, check your terrace and your KSEB bills, and recommend a system size. Then we handle the PM Surya Ghar application, KSEB feasibility, installation, net meter and inspection, so all you do is approve the design."
+      ],
+      "local": [
+        {
+          "icon": "fa-house",
+          "title": "New RCC terraces",
+          "text": "Flat terraces get a raised structure so you can still use the terrace underneath and water drains freely."
+        },
+        {
+          "icon": "fa-sun",
+          "title": "Sized to your bills",
+          "text": "We size the system on your real usage so you get the best payback, not the biggest system."
+        },
+        {
+          "icon": "fa-screwdriver-wrench",
+          "title": "5 years of free AMC",
+          "text": "Cleaning visits, health checks and fault support for 5 years after installation."
+        }
+      ],
+      "areas": [
+        "Ettumanoor town",
+        "Athirampuzha",
+        "Kanakkary",
+        "Neendoor",
+        "Kaipuzha",
+        "Kidangoor",
+        "Peroor",
+        "Thellakom"
+      ],
+      "projects": [],
+      "faqs": [
+        {
+          "q": "What will a rooftop system cost for my Ettumanoor home?",
+          "a": "For a family home a 3 kW system is most common: roughly ₹1.95 lakh, falling to about ₹1.17 lakh once the ₹78,000 subsidy reaches your account. Homes with higher use may need 4–5 kW; we price it after seeing your bills."
+        },
+        {
+          "q": "Can I still use my terrace after installing panels?",
+          "a": "Yes. On flat RCC terraces we use a raised structure, so the space underneath stays usable for drying clothes or storage."
+        },
+        {
+          "q": "How long does it take to get the subsidy?",
+          "a": "The subsidy is released after KSEB fits the net meter and inspects the system. We follow up at each step so there are no delays from paperwork."
+        },
+        {
+          "q": "What size system do I need?",
+          "a": "Most families using 250–400 units a month need about 3 kW. We confirm the right size from your bills during the free survey."
+        },
+        {
+          "q": "How do I contact you from Ettumanoor?",
+          "a": "Call or WhatsApp 8301849474, or use the form on this page."
+        }
+      ]
+    },
+    {
+      "slug": "vaikom",
+      "name": "Vaikom",
+      "title": "Solar Company in Vaikom | ₹78,000 Subsidy | Solis Green",
+      "description": "Rooftop solar in Vaikom with PM Surya Ghar subsidy up to ₹78,000, KSEB net metering and corrosion-resistant mounting for lakeside homes. Call 8301849474.",
+      "hero": 2,
+      "tagline": "Rooftop solar for homes in Vaikom and the villages along Vembanad Lake, built for humid lakeside conditions.",
+      "intro": [
+        "Vaikom is a municipality and the headquarters of Vaikom taluk, on the shore of Vembanad Lake. It is known for the Vaikom Mahadeva Temple, the historic Vaikom Satyagraha, and the boat jetty with its ferry across the lake.",
+        "Homes close to the lake face humid air and, in places, low-lying ground. We use corrosion-resistant structures and fasteners and mount the inverter and wiring safely above ground level, so the system keeps working for its full life."
+      ],
+      "local": [
+        {
+          "icon": "fa-water",
+          "title": "Built for lakeside air",
+          "text": "Hot-dip galvanised or aluminium structures and stainless fasteners resist corrosion from humid lakeside air."
+        },
+        {
+          "icon": "fa-arrow-up",
+          "title": "Electricals kept high",
+          "text": "In low-lying areas, the inverter and distribution box are mounted well above ground level."
+        },
+        {
+          "icon": "fa-file-signature",
+          "title": "KSEB work handled",
+          "text": "We take care of feasibility, net meter and inspection with your KSEB electrical section."
+        }
+      ],
+      "areas": [
+        "Vaikom town",
+        "Thalayolaparambu",
+        "Kaduthuruthy",
+        "Udayanapuram",
+        "T.V. Puram",
+        "Chempu",
+        "Maravanthuruthu",
+        "Vechoor",
+        "Thalayazham"
+      ],
+      "projects": [],
+      "faqs": [
+        {
+          "q": "Does humid lakeside air damage solar panels in Vaikom?",
+          "a": "Panels are sealed and built for outdoor use. The weak point is the mounting structure and fasteners, so we use corrosion-resistant materials and check them during AMC visits."
+        },
+        {
+          "q": "What is the solar subsidy in Vaikom?",
+          "a": "₹30,000 per kW for the first 2 kW and ₹18,000 for the third kW – up to ₹78,000 – paid to your bank account after KSEB inspection."
+        },
+        {
+          "q": "My area floods in heavy rain. Is solar safe?",
+          "a": "Yes, if installed correctly. Panels are on the roof; we mount the inverter, distribution box and any battery above the highest water level your area has seen."
+        },
+        {
+          "q": "How much does a 3 kW system cost in Vaikom?",
+          "a": "About ₹1,95,000 before subsidy and about ₹1,17,000 after the ₹78,000 subsidy. We confirm the price after a free site survey."
+        },
+        {
+          "q": "Do you provide maintenance in Vaikom?",
+          "a": "Yes. Every system includes 5 years of free AMC, including cleaning visits – useful near the lake, where panels collect more grime."
+        }
+      ]
+    },
+    {
+      "slug": "kumarakom",
+      "name": "Kumarakom",
+      "title": "Solar Company in Kumarakom | Homes, Homestays & Resorts | Solis",
+      "description": "Rooftop solar in Kumarakom for homes, homestays and resorts. PM Surya Ghar subsidy up to ₹78,000 for homes, KSEB net metering, lakeside-grade mounting. Call 8301849474.",
+      "hero": 4,
+      "tagline": "Rooftop solar for homes, homestays and resorts in Kumarakom on Vembanad Lake.",
+      "intro": [
+        "Kumarakom sits on the eastern shore of Vembanad Lake in Kottayam taluk and is known for its bird sanctuary and backwater tourism. Alongside family homes, many properties here are homestays and resorts with high daytime power use for air conditioning, pumps and kitchens.",
+        "For homes, the PM Surya Ghar subsidy brings the cost of a 3 kW system down by ₹78,000. For homestays and resorts, a larger commercial system cuts daytime bills directly. In both cases we use mounting and fasteners suited to humid lakeside air."
+      ],
+      "local": [
+        {
+          "icon": "fa-hotel",
+          "title": "Homestays and resorts",
+          "text": "Daytime air-conditioning and pump loads make solar pay back quickly for tourism properties. We size for your real occupancy pattern."
+        },
+        {
+          "icon": "fa-water",
+          "title": "Lakeside-grade build",
+          "text": "Corrosion-resistant structures and stainless fasteners, and electricals mounted high on low-lying plots."
+        },
+        {
+          "icon": "fa-indian-rupee-sign",
+          "title": "Subsidy for homes",
+          "text": "Residential connections get up to ₹78,000 under PM Surya Ghar. We file the application and follow it through."
+        }
+      ],
+      "areas": [
+        "Kumarakom",
+        "Thiruvarpu",
+        "Aymanam",
+        "Chengalam",
+        "Kavanattinkara",
+        "Arpookara"
+      ],
+      "projects": [],
+      "faqs": [
+        {
+          "q": "Can a homestay in Kumarakom get the PM Surya Ghar subsidy?",
+          "a": "The subsidy is for residential electricity connections. If your homestay runs on a residential connection, it may qualify; commercial connections do not get the subsidy but still save on their bills. We check your connection type during the survey."
+        },
+        {
+          "q": "How big a system does a resort need?",
+          "a": "It depends on your daytime load and roof space. We look at 12 months of bills and size the system so most of the power is used on site."
+        },
+        {
+          "q": "Will lakeside humidity affect the system?",
+          "a": "We use hot-dip galvanised or aluminium structures with stainless fasteners, which hold up well in humid air, and check them on AMC visits."
+        },
+        {
+          "q": "How much does a 3 kW home system cost in Kumarakom?",
+          "a": "About ₹1,95,000 before subsidy and about ₹1,17,000 after the ₹78,000 subsidy."
+        },
+        {
+          "q": "How do I get a quote?",
+          "a": "Call or WhatsApp 8301849474 with your recent electricity bill, or use the form on this page."
+        }
+      ]
+    },
+    {
+      "slug": "kuravilangad",
+      "name": "Kuravilangad",
+      "title": "Solar Company in Kuravilangad | ₹78,000 Subsidy | Solis Green",
+      "description": "Rooftop solar in Kuravilangad with PM Surya Ghar subsidy up to ₹78,000, KSEB net metering and 5-year free AMC. Free site survey. Call 8301849474.",
+      "hero": 1,
+      "tagline": "Rooftop solar for homes in Kuravilangad and nearby villages in Meenachil taluk.",
+      "intro": [
+        "Kuravilangad is in Meenachil taluk, north of Ettumanoor, and is known for the Marth Mariam Church, a major pilgrimage centre. Most homes in and around the town are independent houses with their own roofs, many surrounded by rubber and coconut trees.",
+        "We visit every home before quoting to check roof strength and shade, then recommend a size from your KSEB bills. After that we handle the subsidy application, KSEB approval, installation and inspection."
+      ],
+      "local": [
+        {
+          "icon": "fa-tree",
+          "title": "Shade-aware placement",
+          "text": "We map shade from surrounding trees and place panels where they get the most sun."
+        },
+        {
+          "icon": "fa-house",
+          "title": "Independent homes",
+          "text": "Most homes here have enough roof for a 3–5 kW system on RCC or tiled roofs."
+        },
+        {
+          "icon": "fa-screwdriver-wrench",
+          "title": "5 years of free AMC",
+          "text": "Cleaning visits, health checks and fault support for 5 years."
+        }
+      ],
+      "areas": [
+        "Kuravilangad town",
+        "Kanakkary",
+        "Kadaplamattom",
+        "Uzhavoor",
+        "Monippally",
+        "Veliyannoor",
+        "Elackad",
+        "Marangattupilly"
+      ],
+      "projects": [],
+      "faqs": [
+        {
+          "q": "How much does solar cost in Kuravilangad?",
+          "a": "About ₹1,95,000 for a typical 3 kW on-grid system before subsidy, or about ₹1,17,000 after the ₹78,000 PM Surya Ghar subsidy."
+        },
+        {
+          "q": "Will rubber trees around my house reduce output?",
+          "a": "They can, so we measure shade during the survey. Where some shade cannot be avoided, micro inverters keep the other panels producing fully."
+        },
+        {
+          "q": "Do you install solar for churches, schools and institutions in Kuravilangad?",
+          "a": "Yes. Institutions with daytime loads – lights, fans, computers, pumps – save quickly with solar. They do not get the residential PM Surya Ghar subsidy, so we size the system from 12 months of bills to get the best return."
+        },
+        {
+          "q": "Do you install on tiled roofs?",
+          "a": "Yes, with clamp-and-rail mounting that does not break or drill through the tiles."
+        },
+        {
+          "q": "How long does a rooftop solar system last?",
+          "a": "Good panels carry 25-year performance warranties and inverters usually last 10 years or more. Your first 5 years of maintenance are covered by our free AMC."
+        }
+      ]
+    },
+    {
+      "slug": "kanjirappally",
+      "name": "Kanjirappally",
+      "title": "Solar Company in Kanjirappally | ₹78,000 Subsidy | Solis Green",
+      "description": "Rooftop solar in Kanjirappally with PM Surya Ghar subsidy up to ₹78,000, shade-aware design for plantation homes and KSEB net metering. Call 8301849474.",
+      "hero": 4,
+      "tagline": "Rooftop solar for Kanjirappally homes, designed for hilly plots and plantation surroundings.",
+      "intro": [
+        "Kanjirappally is the headquarters of Kanjirappally taluk, on the Kottayam–Kumily road in the eastern, hillier part of the district. Many homes here are on sloping plots among rubber plantations.",
+        "Hills and tall trees make shade the biggest factor for solar here. We study the shade on your roof before quoting and choose string or micro inverters to match, so the system delivers what we promise."
+      ],
+      "local": [
+        {
+          "icon": "fa-mountain",
+          "title": "Hillside homes",
+          "text": "We check access, roof strength and wind exposure on sloping plots and use structures rated for the site."
+        },
+        {
+          "icon": "fa-tree",
+          "title": "Plantation shade",
+          "text": "Rubber trees can shade roofs for part of the day. We map the shade and use the right inverter type."
+        },
+        {
+          "icon": "fa-bolt",
+          "title": "Backup if you need it",
+          "text": "If power cuts are frequent on your line, a hybrid system with a battery keeps essential loads running."
+        }
+      ],
+      "areas": [
+        "Kanjirappally town",
+        "Ponkunnam",
+        "Mundakayam",
+        "Erumely",
+        "Koovappally",
+        "Parathode",
+        "Chirakkadavu",
+        "Elikkulam",
+        "Manimala"
+      ],
+      "projects": [],
+      "faqs": [
+        {
+          "q": "Is solar worth it in Kanjirappally with all the trees?",
+          "a": "For most homes with a roof that gets sun from late morning to afternoon, yes. We measure shade before quoting and tell you honestly if your roof is too shaded."
+        },
+        {
+          "q": "Do you cover Mundakayam and Erumely?",
+          "a": "Yes. We cover Kanjirappally taluk, including Ponkunnam, Mundakayam, Erumely and nearby villages."
+        },
+        {
+          "q": "Can the system handle heavy rain and wind on the hills?",
+          "a": "Yes. Panels are rated for heavy rain, and we use structures and anchoring rated for the wind exposure of your site."
+        },
+        {
+          "q": "Should I choose hybrid solar here?",
+          "a": "Only if power cuts are frequent where you live. Hybrid adds a battery and costs more; on-grid pays back faster. We show both prices."
+        },
+        {
+          "q": "How do I get a quote?",
+          "a": "Call or WhatsApp 8301849474, or use the form on this page."
+        }
+      ]
+    },
+    {
+      "slug": "erattupetta",
+      "name": "Erattupetta",
+      "title": "Solar Company in Erattupetta | ₹78,000 Subsidy | Solis Green",
+      "description": "Rooftop solar in Erattupetta with PM Surya Ghar subsidy up to ₹78,000, KSEB net metering and design for hilly plots. Free site survey. Call 8301849474.",
+      "hero": 2,
+      "tagline": "Rooftop solar for homes in Erattupetta municipality and the hill villages towards Vagamon.",
+      "intro": [
+        "Erattupetta is a municipality in Meenachil taluk, at the foot of the hills on the road up to Vagamon. Homes range from busy town-centre buildings to houses on sloping plots in the villages around it.",
+        "We visit each home to check the roof, shade from the hills and trees, and your KSEB bills, then recommend the right size. We also handle the subsidy application, KSEB approval, installation and inspection."
+      ],
+      "local": [
+        {
+          "icon": "fa-mountain",
+          "title": "Hill-aware design",
+          "text": "Nearby hills can block early-morning or late-afternoon sun. We account for it when placing panels."
+        },
+        {
+          "icon": "fa-house",
+          "title": "Town and hillside homes",
+          "text": "Raised structures for RCC terraces in town; site-rated structures for homes on slopes."
+        },
+        {
+          "icon": "fa-indian-rupee-sign",
+          "title": "Subsidy and finance",
+          "text": "We file your PM Surya Ghar subsidy and can guide you to bank solar loans."
+        }
+      ],
+      "areas": [
+        "Erattupetta town",
+        "Poonjar",
+        "Teekoy",
+        "Thalanad",
+        "Thidanad",
+        "Melukavu",
+        "Moonilavu",
+        "Bharananganam"
+      ],
+      "projects": [],
+      "faqs": [
+        {
+          "q": "What does solar cost for a home in Erattupetta?",
+          "a": "Most homes here choose 3 kW: about ₹1.95 lakh before the subsidy and about ₹1.17 lakh after the ₹78,000 PM Surya Ghar credit. Homes on slopes may need a slightly different structure, which we include in the written quote."
+        },
+        {
+          "q": "Do hills around Erattupetta reduce solar output?",
+          "a": "They can cut a little morning or evening sun. We check this during the survey and include it in the generation estimate we give you."
+        },
+        {
+          "q": "Do you cover Poonjar and Teekoy?",
+          "a": "Yes, along with Thalanad, Melukavu and other villages around Erattupetta."
+        },
+        {
+          "q": "Can I add a battery later?",
+          "a": "Yes, if we fit a hybrid-ready inverter at the start. Tell us during the survey if you may want backup later and we will plan for it."
+        },
+        {
+          "q": "Is solar useful during the monsoon?",
+          "a": "Output drops on cloudy days but panels still produce. Our savings estimate covers the whole year, including the monsoon months, and surplus units from sunny months are credited under KSEB net-metering rules."
+        }
+      ]
+    }
+  ]
+}
