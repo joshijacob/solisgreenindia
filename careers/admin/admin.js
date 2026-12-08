@@ -1,8 +1,10 @@
 import { db, auth, storage } from "../js/firebase-config.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { 
-    collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp 
+    collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, serverTimestamp,
+    writeBatch, Timestamp
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { defaultJobs } from "../js/default-jobs.js";
 
 import { ref, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
@@ -31,6 +33,7 @@ const jobModal = document.getElementById('jobModal');
 const closeModals = document.querySelectorAll('.close-modal, .close-modal-btn');
 const jobForm = document.getElementById('jobForm');
 const openCreateJobModalBtn = document.getElementById('openCreateJobModal');
+const loadStandardJobsBtn = document.getElementById('loadStandardJobsBtn');
 
 // Data State
 let currentJobs = [];
@@ -122,7 +125,7 @@ async function loadJobs() {
         let html = '';
         
         if (snapshot.empty) {
-            html = '<tr><td colspan="5" class="text-center py-4 text-muted"><i class="fa-solid fa-briefcase fs-3 mb-2 d-block opacity-50"></i>No job postings configured yet. Click "Create New Job Posting" above.</td></tr>';
+            html = '<tr><td colspan="5" class="text-center py-4 text-muted"><i class="fa-solid fa-briefcase fs-3 mb-2 d-block opacity-50"></i>No job postings yet. The careers page is showing its standard openings.<br>Click "Load standard openings" to manage them here, or "Create New Job Posting" to add your own.</td></tr>';
         } else {
             snapshot.forEach(docSnap => {
                 const data = docSnap.data();
@@ -153,10 +156,83 @@ async function loadJobs() {
         }
         tbody.innerHTML = html;
         attachJobActionListeners();
+        updateStandardJobsButton();
     } catch (error) {
         console.error("Error loading jobs:", error);
         tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">${loadErrorText(error, 'job postings')}</td></tr>`;
     }
+}
+
+// ==========================================
+// Standard openings: copy the careers page's built-in list into the database
+// ==========================================
+function missingStandardJobs() {
+    const have = new Set(currentJobs.flatMap(j => [j.slug, j.id]));
+    return defaultJobs.filter(j => !have.has(j.slug));
+}
+
+function updateStandardJobsButton() {
+    if (!loadStandardJobsBtn) return;
+    const missing = missingStandardJobs();
+    loadStandardJobsBtn.style.display = missing.length ? '' : 'none';
+    loadStandardJobsBtn.querySelector('span').textContent = missing.length === defaultJobs.length
+        ? `Load ${missing.length} standard openings`
+        : `Add ${missing.length} missing standard opening${missing.length === 1 ? '' : 's'}`;
+}
+
+if (loadStandardJobsBtn) {
+    loadStandardJobsBtn.addEventListener('click', async () => {
+        const missing = missingStandardJobs();
+        if (!missing.length) return;
+        const names = missing.map(j => '• ' + j.title).join('
+');
+        if (!confirm(`Add these ${missing.length} openings as active job postings?
+
+${names}
+
+You can edit, hide or delete each one afterwards.`)) return;
+
+        const label = loadStandardJobsBtn.innerHTML;
+        loadStandardJobsBtn.disabled = true;
+        loadStandardJobsBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Adding...';
+        try {
+            // Keep the careers page order: the first opening is the newest.
+            const base = Date.now();
+            const batch = writeBatch(db);
+            missing.forEach(job => {
+                const order = defaultJobs.findIndex(j => j.slug === job.slug);
+                batch.set(doc(db, "jobs", job.slug), {
+                    title: job.title,
+                    slug: job.slug,
+                    department: job.department || '',
+                    location: job.location || '',
+                    type: job.type || 'Full Time',
+                    experience: job.experience || '',
+                    qualification: '',
+                    salary: job.salary || '',
+                    description: '',
+                    requirements: '',
+                    responsibilities: '',
+                    benefits: '',
+                    isUrgent: job.isUrgent === true,
+                    isActive: true,
+                    createdAt: Timestamp.fromMillis(base - order * 1000),
+                    updatedAt: serverTimestamp()
+                });
+            });
+            await batch.commit();
+            await loadJobs();
+        } catch (error) {
+            console.error("Error adding standard openings:", error);
+            alert(error && error.code === 'permission-denied'
+                ? 'You do not have permission to add job postings.'
+                : 'Could not add the openings: ' + (error.message || error));
+        } finally {
+            loadStandardJobsBtn.disabled = false;
+            if (loadStandardJobsBtn.innerHTML.includes('fa-spin')) loadStandardJobsBtn.innerHTML = label;
+            updateStandardJobsButton();
+        }
+    });
 }
 
 jobForm.addEventListener('submit', async (e) => {

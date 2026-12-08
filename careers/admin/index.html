@@ -298,9 +298,15 @@
         <div id="jobs-panel" class="admin-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h4 class="fw-bold font-display mb-0 text-dark">Active Job Openings</h4>
-                <button class="btn btn-primary btn-sm fw-bold px-3 rounded-pill" id="openCreateJobModal">
-                    <i class="fas fa-plus me-1"></i> Create New Job Posting
-                </button>
+                <div class="d-flex flex-wrap gap-2 justify-content-end">
+                    <button class="btn btn-outline-primary btn-sm fw-bold px-3 rounded-pill" id="loadStandardJobsBtn" style="display:none;"
+                        title="Add the standard openings from the careers page as job postings you can edit or close">
+                        <i class="fas fa-list-check me-1"></i> <span>Load standard openings</span>
+                    </button>
+                    <button class="btn btn-primary btn-sm fw-bold px-3 rounded-pill" id="openCreateJobModal">
+                        <i class="fas fa-plus me-1"></i> Create New Job Posting
+                    </button>
+                </div>
             </div>
             
             <div class="table-responsive">
