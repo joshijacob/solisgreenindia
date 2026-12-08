@@ -1260,20 +1260,8 @@ function trackPageView(pageType) {
 }
 
 // =========================================================
-// 10. SERVICE WORKER (Optional PWA)
+// 10. SERVICE WORKER: none. The site has no /sw.js, so nothing is registered.
 // =========================================================
-
-if ('serviceWorker' in navigator && window.location.hostname !== 'localhost') {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('/sw.js')
-      .then(function(registration) {
-        console.log('✅ ServiceWorker registered:', registration.scope);
-      })
-      .catch(function(error) {
-        console.log('❌ ServiceWorker registration failed:', error);
-      });
-  });
-}
 
 // =========================================================
 // 11. ERROR HANDLING & DEBUGGING
