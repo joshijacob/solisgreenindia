@@ -5,6 +5,21 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/solar-company-in-thiruvananthapuram",
+      "destination": "/cities/",
+      "permanent": true
+    },
+    {
+      "source": "/solar-company-in-thiruvananthapuram/",
+      "destination": "/cities/",
+      "permanent": true
+    },
+    {
+      "source": "/solar-company-in-thiruvananthapuram/:path*",
+      "destination": "/cities/",
+      "permanent": true
+    },
+    {
       "source": "/residential-solar",
       "destination": "/services/residential-solar/",
       "permanent": true

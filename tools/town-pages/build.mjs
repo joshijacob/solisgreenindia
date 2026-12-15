@@ -35,7 +35,7 @@ const business = {
 
 function nearbyBlock(town, towns) {
   const d = data.districtSlug, dn = data.district;
-  const others = [['pathanamthitta', 'Pathanamthitta'], ['kottayam', 'Kottayam'], ['alappuzha', 'Alappuzha'], ['kollam', 'Kollam'], ['thiruvananthapuram', 'Thiruvananthapuram']]
+  const others = [['pathanamthitta', 'Pathanamthitta'], ['kottayam', 'Kottayam'], ['alappuzha', 'Alappuzha'], ['kollam', 'Kollam']]
     .filter(([k]) => k !== d).map(([k, v]) => `<a href="/solar-company-in-${k}/">${v}</a>`).join(' · ');
   const sib = towns.filter(t => t.slug !== town.slug)
     .map(t => `      <li><a href="/solar-company-in-${d}/${t.slug}/">Solar company in ${esc(t.name)}</a></li>`).join('\n');

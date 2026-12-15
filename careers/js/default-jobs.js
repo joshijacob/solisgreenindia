@@ -20,7 +20,7 @@ export const defaultJobs = [
         title: "Sales Executive",
         slug: "sales-executive",
         department: "Sales",
-        location: "Trivandrum / Kollam / Pathanamthitta",
+        location: "Kollam / Pathanamthitta",
         type: "Full Time",
         experience: "1-3 Years",
         salary: "Fixed Salary + High Incentives",

@@ -77,7 +77,7 @@ jobs = [
         "slug": "sales-executive",
         "department": "Sales",
         "type": "Full Time",
-        "location": "Trivandrum / Kollam / Pathanamthitta",
+        "location": "Kollam / Pathanamthitta",
         "experience": "1-3 Years",
         "qualification": "Any Degree",
         "salary": "Fixed Salary + High Incentives",
