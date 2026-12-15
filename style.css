@@ -4239,3 +4239,11 @@ i.fa, i.fas, i.far, i.fab, i.fa-solid, i.fa-regular, i.fa-brands { display: inli
 .g-rating { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); font-size: .95rem; }
 .g-rating:hover, .g-rating-link:hover { text-decoration: underline; }
 .g-star { color: #fbbf24; }
+
+/* Subsidy status notice (PM Surya Ghar pause, Dec 2026) */
+.subsidy-notice { background: #fff8e1; border-top: 1px solid #f5d77a; border-bottom: 1px solid #f5d77a; padding: 14px 0; }
+.subsidy-notice p { margin: 0; color: #5d4500; line-height: 1.6; font-size: .97rem; }
+.subsidy-notice i { color: #d99a00; margin-right: 4px; }
+.projects-grid > a.project-card { text-decoration: none; color: inherit; display: block; }
+.projects-grid > a.project-card h3, .projects-grid > a.project-card p { text-decoration: none; padding: 0 14px; }
+.projects-grid > a.project-card p { padding-bottom: 14px; }
