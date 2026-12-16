@@ -1408,6 +1408,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <span>Time remaining:</span> <span id="pm-timer-display" class="pm-timer-box">Calculating...</span>
         </p>
         <a href="https://wa.me/918301849474?text=Please%20register%20me%20for%20the%20PM%20Surya%20Ghar%20subsidy%20when%20the%20portal%20reopens" target="_blank" class="pm-banner-btn">Register Your Interest</a>
+        <a href="/non-dcr-solar-panel-price-kerala/" class="pm-banner-btn pm-banner-btn-alt">Install Now: 3kW from ₹1,55,000</a>
       </div>
     `;
     

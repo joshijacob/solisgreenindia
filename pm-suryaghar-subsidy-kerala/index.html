@@ -289,10 +289,10 @@
       </div>
 
       <div class="calc-slider-group">
-        <label for="systemCost">Approximate Gross Cost (₹): <span id="costValue" style="color: #2563eb; font-weight: 700;">₹1,95,000</span></label>
+        <label for="systemCost">Approximate Gross Cost (₹): <span id="costValue" style="color: #2563eb; font-weight: 700;">₹2,00,000</span></label>
         <div class="slider-with-value">
-          <input type="range" id="systemCost" min="70000" max="600000" step="5000" value="195000">
-          <span class="value" id="costDisplay">₹1,95,000</span>
+          <input type="range" id="systemCost" min="70000" max="600000" step="5000" value="200000">
+          <span class="value" id="costDisplay">₹2,00,000</span>
         </div>
       </div>
 
@@ -304,7 +304,7 @@
     <div class="calc-result-card">
       <h3 style="margin-top: 0; color: #0f172a; font-size: 1.15rem;">Central DBT Subsidy</h3>
       <div class="result-amount" id="subsidyAmount">₹78,000</div>
-      <p id="netCost" style="font-size: 1.25rem; font-weight: 800; color: #d97706; margin: 10px 0;">Net Out-of-Pocket: ₹1,17,000</p>
+      <p id="netCost" style="font-size: 1.25rem; font-weight: 800; color: #d97706; margin: 10px 0;">Net Out-of-Pocket: ₹1,22,000</p>
       <p style="color: #64748b; font-size: 0.85rem; margin-top: 15px; border-top: 1px dashed #cbd5e1; padding-top: 15px; line-height: 1.5;">
         *Max residential subsidy is ₹78,000 for 3kW and above. Credited straight to your Aadhaar-linked bank account via DBT.
       </p>
@@ -353,9 +353,9 @@
           <tr style="background: #f0fdf4;">
             <td><strong>3 kW System <span style="background: #16a34a; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin-left: 6px;">Maximum Subsidy</span></strong></td>
             <td>250 – 300 sq. ft.</td>
-            <td>₹1,95,000 – ₹2,10,000</td>
+            <td>₹2,00,000 – ₹2,10,000</td>
             <td class="highlight-cell">₹78,000</td>
-            <td class="net-cost-cell">₹1,17,000 – ₹1,32,000</td>
+            <td class="net-cost-cell">₹1,22,000 – ₹1,32,000</td>
             <td>₹3,500 – ₹4,500</td>
           </tr>
           <tr>
@@ -527,7 +527,7 @@
 <!-- ================= FOOTER ================= -->
 <div id="footer-placeholder"></div>
 
-<script src="/script.js?v=5"></script>
+<script src="/script.js?v=8"></script>
 
 <!-- ================= CALCULATOR SCRIPT ================= -->
 <script>
@@ -571,7 +571,7 @@ document.addEventListener('DOMContentLoaded', function() {
       let s = parseFloat(this.value);
       if (s <= 1.0) costSlider.value = 75000;
       else if (s <= 2.0) costSlider.value = 140000;
-      else if (s <= 3.0) costSlider.value = 195000;
+      else if (s <= 3.0) costSlider.value = 200000;
       else if (s <= 5.0) costSlider.value = 295000;
       else costSlider.value = Math.round(s * 55000);
       calculateSubsidy();

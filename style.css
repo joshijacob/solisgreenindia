@@ -2730,6 +2730,12 @@ footer a:hover { color: var(--white); }
   white-space: nowrap;
 }
 
+.pm-banner-btn-alt {
+  background: #ffeb3b;
+  color: #1a1a1a;
+  margin-left: 6px;
+}
+
 .pm-banner-btn:hover {
   background: #f1f1f1;
   transform: translateY(-1px);

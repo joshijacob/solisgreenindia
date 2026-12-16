@@ -23,7 +23,7 @@ const json = o => JSON.stringify(o, null, 2).replace(/</g, '\\u003c');
 const PRICES = [
   { kw: '1 kW', gross: '₹75,000', subsidy: '₹30,000', net: '₹45,000', units: '4–5', fit: 'Small homes, 100–150 units/month' },
   { kw: '2 kW', gross: '₹1,40,000', subsidy: '₹60,000', net: '₹80,000', units: '8–10', fit: 'Homes using 150–250 units/month' },
-  { kw: '3 kW', gross: '₹1,95,000', subsidy: '₹78,000', net: '₹1,17,000', units: '12–15', fit: 'Most family homes, 250–400 units/month', popular: true },
+  { kw: '3 kW', gross: '₹2,00,000', subsidy: '₹78,000', net: '₹1,22,000', units: '12–15', fit: 'Most family homes, 250–400 units/month', popular: true },
   { kw: '5 kW', gross: '₹3,10,000', subsidy: '₹78,000', net: '₹2,32,000', units: '20–25', fit: 'Larger homes with ACs or pumps' }
 ];
 
@@ -228,7 +228,7 @@ ${town.faqs.map(f => `        <details class="tp-faq"><summary>${esc(f.q)}</summ
 ${nearbyBlock(town, allTowns)}
 
   <div id="footer-placeholder"></div>
-  <script src="/script.js?v=6"></script>
+  <script src="/script.js?v=8"></script>
 </body>
 </html>
 `;
