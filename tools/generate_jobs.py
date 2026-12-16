@@ -317,7 +317,7 @@ template = """<!DOCTYPE html>
 <header class="solis-header">
 <div class="header-inner">
 <div class="header-logo">
-<a href="/"><img src="/images/logo/logo.png" alt="Solis Green Energy Solutions"></a>
+<a href="/"><img src="/images/logo/logo-96.webp" alt="Solis Green Energy Solutions" width="48" height="44"></a>
 </div>
 <nav class="header-menu" id="mainNav">
 <a href="/">Home</a>

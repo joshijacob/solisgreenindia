@@ -4238,3 +4238,20 @@ i.fa, i.fas, i.far, i.fab, i.fa-solid, i.fa-regular, i.fa-brands { display: inli
 .subsidy-table tr:hover { background-color: #f8fafc; }
 .highlight-cell { color: #2e7d32; font-weight: 700; }
 .net-cost-cell { color: #B45309; font-weight: 700; }
+
+/* PM Surya Ghar banner (static in page HTML to avoid layout shift) */
+#pm-surya-banner{background:#b71c1c;color:#fff;padding:8px 16px;font-size:.92rem;line-height:1.4;position:relative;z-index:1001;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#pm-surya-banner p{margin:0;color:#fff;display:block;gap:0}
+#pm-surya-banner strong{color:#fff}
+#pm-surya-banner .pm-timer-box{display:inline-block;background:rgba(0,0,0,.25);border-radius:4px;padding:1px 7px;font-family:monospace;font-weight:700;font-size:.9rem;white-space:nowrap}
+#pm-surya-banner .pm-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#pm-surya-banner .pm-banner-btn{display:inline-block;background:#fff;color:#b71c1c;padding:5px 14px;border-radius:18px;font-size:.85rem;font-weight:600;text-decoration:none;white-space:nowrap;transform:none}
+#pm-surya-banner .pm-banner-btn-alt{background:#ffd54f;color:#1a1a1a}
+#pm-surya-banner .pm-banner-btn:hover{filter:brightness(.95)}
+@media (max-width:600px){
+#pm-surya-banner{padding:7px 10px;font-size:.82rem;gap:6px}
+#pm-surya-banner .pm-hide-mobile{display:none}
+#pm-surya-banner .pm-btns{width:100%;flex-wrap:nowrap}
+#pm-surya-banner p{width:100%}
+#pm-surya-banner .pm-banner-btn{flex:1;padding:6px 8px;font-size:.78rem}
+}

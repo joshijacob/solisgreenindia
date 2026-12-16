@@ -1399,44 +1399,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     href.includes('price') || 
                     href.includes('subsidy');
 
-  if (isAllowed) {
-    // Inject Banner HTML
-    const bannerCSS = `
-      #pm-surya-banner{background:#b71c1c;color:#fff;padding:8px 16px;font-size:.92rem;line-height:1.4;position:relative;z-index:1001;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-      #pm-surya-banner p{margin:0;color:#fff;display:block;gap:0}
-      #pm-surya-banner strong{color:#fff}
-      #pm-surya-banner .pm-timer-box{display:inline-block;background:rgba(0,0,0,.25);border-radius:4px;padding:1px 7px;font-family:monospace;font-weight:700;font-size:.9rem;white-space:nowrap}
-      #pm-surya-banner .pm-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-      #pm-surya-banner .pm-banner-btn{display:inline-block;background:#fff;color:#b71c1c;padding:5px 14px;border-radius:18px;font-size:.85rem;font-weight:600;text-decoration:none;white-space:nowrap;transform:none}
-      #pm-surya-banner .pm-banner-btn-alt{background:#ffd54f;color:#1a1a1a}
-      #pm-surya-banner .pm-banner-btn:hover{filter:brightness(.95)}
-      @media (max-width:600px){
-        #pm-surya-banner{padding:7px 10px;font-size:.82rem;gap:6px}
-        #pm-surya-banner .pm-hide-mobile{display:none}
-        #pm-surya-banner .pm-btns{width:100%;flex-wrap:nowrap}
-        #pm-surya-banner p{width:100%}
-        #pm-surya-banner .pm-banner-btn{flex:1;padding:6px 8px;font-size:.78rem}
-      }`;
-    document.head.insertAdjacentHTML('beforeend', '<style id="pm-banner-css">' + bannerCSS + '</style>');
-
-    const bannerHTML = `
-      <div id="pm-surya-banner" role="region" aria-label="PM Surya Ghar subsidy notice">
-        <p>
-          <strong>PM Surya Ghar:</strong> portal closed for new applications (1 crore registration limit reached).
-          <span class="pm-hide-mobile">Scheme ends <strong>31 March 2027</strong> · <span id="pm-timer-display" class="pm-timer-box">…</span></span>
-        </p>
-        <div class="pm-btns">
-          <a href="https://wa.me/918301849474?text=Please%20register%20me%20for%20the%20PM%20Surya%20Ghar%20subsidy%20when%20the%20portal%20reopens" target="_blank" rel="noopener" class="pm-banner-btn">Register Interest</a>
-          <a href="/non-dcr-solar-panel-price-kerala/" class="pm-banner-btn pm-banner-btn-alt">Install Now: 3kW ₹1,55,000</a>
-        </div>
-      </div>
-    `;
-
-    // Insert at the very top of the body
-    document.body.insertAdjacentHTML('afterbegin', bannerHTML);
+  // The banner is written into the page HTML (no layout shift); here we only position the header and run the timer
+  const pmBanner = document.getElementById('pm-surya-banner');
+  if (pmBanner) {
 
     // Keep the fixed site header visible just below the banner; it moves to the top once the banner scrolls away
-    const pmBanner = document.getElementById('pm-surya-banner');
     const placeHeader = () => {
       const hdr = document.querySelector('header.solis-header, .solis-header');
       if (!hdr || getComputedStyle(hdr).position !== 'fixed') return;
