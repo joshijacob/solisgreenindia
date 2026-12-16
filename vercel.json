@@ -20,6 +20,16 @@
       "permanent": true
     },
     {
+      "source": "/tata-power-solar-kerala",
+      "destination": "/tata-power-solaroof-kerala/",
+      "permanent": true
+    },
+    {
+      "source": "/tata-power-solar-kerala/",
+      "destination": "/tata-power-solaroof-kerala/",
+      "permanent": true
+    },
+    {
       "source": "/services/residential-solar",
       "destination": "/solar-installation-kerala/",
       "permanent": true
