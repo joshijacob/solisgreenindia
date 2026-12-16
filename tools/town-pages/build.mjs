@@ -23,8 +23,8 @@ const json = o => JSON.stringify(o, null, 2).replace(/</g, '\\u003c');
 const PRICES = [
   { kw: '1 kW', gross: '₹75,000', subsidy: '₹30,000', net: '₹45,000', units: '4–5', fit: 'Small homes, 100–150 units/month' },
   { kw: '2 kW', gross: '₹1,40,000', subsidy: '₹60,000', net: '₹80,000', units: '8–10', fit: 'Homes using 150–250 units/month' },
-  { kw: '3 kW', gross: '₹1,95,000', subsidy: '₹78,000', net: '₹1,17,000', units: '12–15', fit: 'Most family homes, 250–400 units/month', popular: true },
-  { kw: '5 kW', gross: '₹3,10,000', subsidy: '₹78,000', net: '₹2,32,000', units: '20–25', fit: 'Larger homes with ACs or pumps' }
+  { kw: '3 kW', gross: '₹1,95,000', subsidy: '₹78,000', net: '₹1,17,000', units: '12–15', fit: 'Most family homes, 250–400 units/month', popular: true, href: '/3kw-solar-system-kerala-price/' },
+  { kw: '5 kW', gross: '₹3,10,000', subsidy: '₹78,000', net: '₹2,32,000', units: '20–25', fit: 'Larger homes with ACs or pumps', href: '/5kw-solar-system-kerala-price/' }
 ];
 
 const business = {
@@ -156,7 +156,7 @@ ${town.local.map(c => `          <div class="tp-card"><i class="fas ${esc(c.icon
           <table class="tp-table">
             <thead><tr><th>System</th><th>Approx. price</th><th>Subsidy</th><th>Your cost</th><th>Units / day</th><th>Good for</th></tr></thead>
             <tbody>
-${PRICES.map(r => `              <tr${r.popular ? ' class="tp-popular"' : ''}><td><strong>${r.kw}</strong>${r.popular ? ' <span>Most chosen</span>' : ''}</td><td>${r.gross}</td><td>${r.subsidy}</td><td><strong>${r.net}</strong></td><td>${r.units}</td><td>${r.fit}</td></tr>`).join('\n')}
+${PRICES.map(r => `              <tr${r.popular ? ' class="tp-popular"' : ''}><td><strong>${r.href ? `<a href="${r.href}">${r.kw}</a>` : r.kw}</strong>${r.popular ? ' <span>Most chosen</span>' : ''}</td><td>${r.gross}</td><td>${r.subsidy}</td><td><strong>${r.net}</strong></td><td>${r.units}</td><td>${r.fit}</td></tr>`).join('\n')}
             </tbody>
           </table>
         </div>
