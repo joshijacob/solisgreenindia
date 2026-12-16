@@ -7,11 +7,11 @@
 /* ---------- CSS VARIABLES (NEW + LEGACY SUPPORT) ---------- */
 :root {
   /* NEW BRAND COLORS */
-  --solis-orange: #FF6A2A;
-  --solis-orange-hover: #FF824C;
+  --solis-orange: #D1450E;
+  --solis-orange-hover: #B53A0B;
   --solis-yellow: #FFC83D;
-  --solis-green: #28A745;
-  --solis-blue: #17A2B8;
+  --solis-green: #15803D;
+  --solis-blue: #0E7490;
   --solis-dark: #1F2933;
   
   /* UI COLORS */
@@ -20,7 +20,7 @@
   --border-color: #E9ECEF;
   --text-dark: #333333;
   --text-medium: #666666;
-  --text-light: #888888;
+  --text-light: #6B6B6B;
   
   /* LEGACY SUPPORT (for district pages) */
   --primary-color: var(--solis-orange);
@@ -194,7 +194,7 @@ p {
 }
 
 .whatsapp-btn {
-  color: #25D366;
+  color: #15803D;
   font-weight: 600;
   text-decoration: none;
   transition: var(--transition);
@@ -282,12 +282,12 @@ header .logo-img {
 }
 
 .btn-whatsapp {
-  background: #25D366;
+  background: #15803D;
   color: var(--white);
 }
 
 .btn-whatsapp:hover {
-  background: #128C7E;
+  background: #116632;
   transform: translateY(-3px);
   box-shadow: 0 0 20px rgba(37, 211, 102, 0.5), 0 0 40px rgba(37, 211, 102, 0.2);
 }
@@ -1490,7 +1490,7 @@ footer {
 }
 
 .sticky-whatsapp {
-  background: #25D366;
+  background: #15803D;
 }
 
 .sticky-quote {
@@ -1974,7 +1974,6 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .benefits-grid,
   .areas-grid,
   .district-summary-stats {
     grid-template-columns: 1fr;
@@ -2259,7 +2258,7 @@ footer {
 .footer-contact-icon.whatsapp-icon {
   background: rgba(37, 211, 102, 0.1);
   border-color: rgba(37, 211, 102, 0.2);
-  color: #25d366;
+  color: #15803D;
 }
 
 .footer-contact-icon.email-icon {
@@ -2447,10 +2446,10 @@ footer {
 
 /* ---------- CSS VARIABLES (Brand Colors Only) ---------- */
 :root {
-  --solis-orange: #FF6A2A;
-  --solis-orange-hover: #FF824C;
-  --solis-green: #28A745;
-  --solis-blue: #17A2B8;
+  --solis-orange: #D1450E;
+  --solis-orange-hover: #B53A0B;
+  --solis-green: #15803D;
+  --solis-blue: #0E7490;
   --white: #FFFFFF;
   --light-bg: #FFF7F2;
   --text-dark: #333333;
@@ -2505,7 +2504,7 @@ p { margin-bottom: 1rem; }
   text-decoration: none; transition: var(--transition); border: none; cursor: pointer;
 }
 .btn-call { background: var(--solis-orange); color: var(--white); }
-.btn-wa { background: #25D366; color: var(--white); }
+.btn-wa { background: #15803D; color: var(--white); }
 .btn-primary { background: var(--solis-orange); color: var(--white); }
 .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
 
@@ -2574,7 +2573,7 @@ form button:hover { background: var(--solis-orange-hover); }
   color: var(--white); display: flex; align-items: center; justify-content: center; gap: 5px;
 }
 .sticky .call { background: var(--solis-orange); }
-.sticky .wa { background: #25D366; }
+.sticky .wa { background: #15803D; }
 
 /* ---------- SIMPLE FOOTER ---------- */
 footer {
@@ -2684,63 +2683,6 @@ footer a:hover { color: var(--white); }
 /* =========================================================
    PM SURYA GHAR GLOBAL URGENCY BANNER
    ========================================================= */
-#pm-surya-banner {
-  background: linear-gradient(90deg, #d32f2f 0%, #ff5722 100%);
-  color: #fff;
-  text-align: center;
-  padding: 10px 15px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  position: relative;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-}
-
-#pm-surya-banner p {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pm-timer-box {
-  background: rgba(0,0,0,0.2);
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-family: monospace;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.pm-banner-btn {
-  background: #fff;
-  color: #d32f2f;
-  padding: 5px 15px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.pm-banner-btn-alt {
-  background: #ffeb3b;
-  color: #1a1a1a;
-  margin-left: 6px;
-}
-
-.pm-banner-btn:hover {
-  background: #f1f1f1;
-  transform: translateY(-1px);
-}
-
 /* ========== PREMIUM CTA COMPONENT ========== */
 .premium-cta-section {
   padding: 60px 0;
@@ -2865,7 +2807,7 @@ footer a:hover { color: var(--white); }
 }
 
 .pcta-btn-green {
-  background-color: #25D366;
+  background-color: #15803D;
   color: var(--white);
 }
 
@@ -2887,7 +2829,7 @@ footer a:hover { color: var(--white); }
 }
 
 .pcta-btn-blue {
-  background-color: #0284c7;
+  background-color: #0369A1;
   color: var(--white);
 }
 
@@ -3039,9 +2981,9 @@ footer a:hover { color: var(--white); }
   margin-top: 2px;
   flex-shrink: 0;
 }
-.prh-num-1 { background-color: #10b981; }
+.prh-num-1 { background-color: #047857; }
 .prh-num-2 { background-color: #3b82f6; }
-.prh-num-3 { background-color: #10b981; }
+.prh-num-3 { background-color: #047857; }
 .prh-num-4 { background-color: #065f46; }
 
 .prh-box-title-area h3 {
@@ -3065,7 +3007,7 @@ footer a:hover { color: var(--white); }
   border-radius: 6px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #10b981;
+  color: #047857;
   text-decoration: none;
   background: white;
   transition: all 0.2s ease;
@@ -3116,7 +3058,7 @@ footer a:hover { color: var(--white); }
   border-radius: 4px;
 }
 .icon-blue { background: #eff6ff; color: #3b82f6; }
-.icon-green { background: #ecfdf5; color: #10b981; }
+.icon-green { background: #ecfdf5; color: #047857; }
 .icon-orange { background: #fff7ed; color: #f97316; }
 .icon-purple { background: #faf5ff; color: #a855f7; }
 
@@ -3154,7 +3096,7 @@ footer a:hover { color: var(--white); }
   font-size: 0.85rem;
 }
 .prh-card:nth-child(1) .prh-feature-list li i { color: #3b82f6; } /* Blue */
-.prh-card:nth-child(2) .prh-feature-list li i { color: #10b981; } /* Green */
+.prh-card:nth-child(2) .prh-feature-list li i { color: #047857; } /* Green */
 .prh-card:nth-child(3) .prh-feature-list li i { color: #f97316; } /* Orange */
 .prh-card:nth-child(4) .prh-feature-list li i { color: #a855f7; } /* Purple */
 
@@ -3176,7 +3118,7 @@ footer a:hover { color: var(--white); }
 
 .btn-blue { background: #2563eb; }
 .btn-green { background: #059669; }
-.btn-orange { background: #ea580c; }
+.btn-orange { background: #C2410C; }
 .btn-purple { background: #7c3aed; }
 
 
@@ -3228,7 +3170,7 @@ footer a:hover { color: var(--white); }
 }
 .prh-link i { margin-left: 5px; font-size: 0.75rem; }
 .prh-link.green-link { color: #059669; }
-.prh-link.orange-link { color: #ea580c; }
+.prh-link.orange-link { color: #C2410C; }
 
 
 /* --- Section 3: Horizontal Solar Calculators --- */
@@ -3257,7 +3199,7 @@ footer a:hover { color: var(--white); }
 
 .prh-calc-icon {
   font-size: 24px;
-  color: #10b981;
+  color: #047857;
   margin-right: 12px;
 }
 
@@ -3315,7 +3257,7 @@ footer a:hover { color: var(--white); }
 .partner-logo-text {
   font-size: 1.2rem;
   font-weight: 800;
-  color: #ea580c;
+  color: #C2410C;
   display: flex;
   align-items: center;
 }
@@ -3340,7 +3282,7 @@ footer a:hover { color: var(--white); }
 
 .prh-security-icon-large {
   font-size: 36px;
-  color: #10b981;
+  color: #047857;
   margin-right: 20px;
 }
 
@@ -3370,7 +3312,7 @@ footer a:hover { color: var(--white); }
 
 .prh-badge-vertical i {
   font-size: 20px;
-  color: #10b981;
+  color: #047857;
   margin-bottom: 5px;
 }
 
@@ -3509,7 +3451,7 @@ footer a:hover { color: var(--white); }
 }
 
 .rc-card-link:focus-visible {
-  outline: 2px solid #ea580c;
+  outline: 2px solid #C2410C;
   outline-offset: 2px;
 }
 
@@ -3541,7 +3483,7 @@ footer a:hover { color: var(--white); }
 }
 
 .rc-read-more {
-  color: #ea580c;
+  color: #C2410C;
   font-weight: 600;
   font-size: 0.95rem;
   transition: transform 250ms ease;
@@ -3581,11 +3523,11 @@ footer a:hover { color: var(--white); }
 }
 
 .rc-resource-link:hover, .rc-resource-link:focus-visible {
-  background: #ea580c;
+  background: #C2410C;
   color: #ffffff;
   transform: translateY(-3px);
   box-shadow: 0 10px 15px -3px rgba(234, 88, 12, 0.2);
-  border-color: #ea580c;
+  border-color: #C2410C;
   outline: none;
 }
 
@@ -3747,7 +3689,7 @@ footer a:hover { color: var(--white); }
   height: 40px;
   border-radius: 50%;
   background: rgba(234, 88, 12, 0.1);
-  color: #ea580c;
+  color: #C2410C;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3763,7 +3705,7 @@ footer a:hover { color: var(--white); }
 .faq-read-more {
   display: inline-flex;
   align-items: center;
-  color: #ea580c;
+  color: #C2410C;
   font-weight: 600;
   text-decoration: none;
   font-size: 0.9rem;
@@ -3826,7 +3768,7 @@ footer a:hover { color: var(--white); }
 }
 
 .planning-btn {
-  background: #ea580c;
+  background: #C2410C;
   color: #fff;
   padding: 10px 20px;
   border-radius: 25px;
@@ -3921,7 +3863,7 @@ footer a:hover { color: var(--white); }
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
-  color: #ea580c;
+  color: #C2410C;
   box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 .feature-item h4 {
@@ -3999,7 +3941,7 @@ footer a:hover { color: var(--white); }
 }
 .trust-shield {
   font-size: 2rem;
-  color: #ea580c;
+  color: #C2410C;
 }
 .trust-text {
   font-size: 0.9rem;
@@ -4133,7 +4075,7 @@ footer a:hover { color: var(--white); }
   opacity: 1;
 }
 
-.notification-success { background: linear-gradient(135deg, #10b981, #059669); }
+.notification-success { background: linear-gradient(135deg, #047857, #059669); }
 .notification-error { background: linear-gradient(135deg, #ef4444, #dc2626); }
 .notification-info { background: linear-gradient(135deg, #3b82f6, #2563eb); }
 .notification-warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
@@ -4158,14 +4100,14 @@ i.fa, i.fas, i.far, i.fab, i.fa-solid, i.fa-regular, i.fa-brands { display: inli
 /* Town pages: links to the other towns in the district (crawlable internal links). */
 .nearby-towns { background: #fff6ee; padding: 48px 0; }
 .nearby-towns h2 { font-size: 1.6rem; text-align: center; margin-bottom: 0.75rem; }
-.nearby-towns p { text-align: center; color: var(--text-light, #555); }
+.nearby-towns p { text-align: center; color: #555; }
 .nearby-towns ul { list-style: none; padding: 0; margin: 1.25rem auto; max-width: 900px;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .nearby-towns li a { display: block; background: #fff; border-radius: 10px; padding: 10px 14px;
   text-decoration: none; font-weight: 600; color: var(--text-dark, #222); box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,.08)); }
 .nearby-towns li a:hover { color: var(--solis-orange, #ff7a18); }
 .nearby-towns-more { font-size: 0.95rem; line-height: 1.9; }
-.nearby-towns-more a { color: var(--solis-orange, #ff7a18); font-weight: 600; }
+.nearby-towns-more a { color: #B53A0B; font-weight: 600; }
 
 /* Home page: every town, grouped by district. */
 .area-town-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
@@ -4253,3 +4195,16 @@ i.fa, i.fas, i.far, i.fab, i.fa-solid, i.fa-regular, i.fa-brands { display: inli
 .projects-grid > a.project-card { text-decoration: none; color: inherit; display: block; }
 .projects-grid > a.project-card h3, .projects-grid > a.project-card p { text-decoration: none; padding: 0 14px; }
 .projects-grid > a.project-card p { padding-bottom: 14px; }
+
+/* ---------- MOBILE: compact benefit cards (2 per row) ---------- */
+@media (max-width: 480px) {
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .benefit-item { padding: 12px 6px; }
+  .benefit-item i { font-size: 1.7rem; margin-bottom: 8px; }
+  .benefit-item h4 { font-size: 1rem; }
+  .benefit-item p { font-size: .8rem; }
+}
+
+/* Sticky Call/WhatsApp bar: colour the links even when they have no class */
+.sticky-contact-bar a[href^="tel:"] { background: var(--solis-orange); color: #fff; }
+.sticky-contact-bar a[href*="wa.me"] { background: #15803D; color: #fff; }

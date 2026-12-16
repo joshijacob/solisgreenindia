@@ -27,7 +27,7 @@
 
     <style>
         :root {
-            --solis-orange: #FF6A2A;
+            --solis-orange: #D1450E;
             --solis-orange-hover: #FF824C;
             --solis-dark: #0f172a;
             --solis-navy: #1e293b;
@@ -205,7 +205,7 @@
             <a class="navbar-brand d-flex align-items-center text-dark text-decoration-none" href="/Login/index.html">
                 <img src="/images/logo/logo.png" alt="Solis Logo" style="height: 38px; width: auto; margin-right: 12px; object-fit: contain;">
                 <div>
-                    <div class="fw-bold font-display fs-6 lh-1 text-dark">SOLIS <span style="color: #FF6A2A;">EPC</span></div>
+                    <div class="fw-bold font-display fs-6 lh-1 text-dark">SOLIS <span style="color: #D1450E;">EPC</span></div>
                     <small class="text-muted fw-semibold" style="font-size: 0.62rem; letter-spacing: 0.05em;">REAL-TIME SITE ACTIVITY & LEADS</small>
                 </div>
             </a>
@@ -304,7 +304,7 @@
                 <div class="stat-card" style="cursor: pointer;" onclick="filterAndScrollToLog('whatsapp_click')" title="Click to view all WhatsApp chats in live log">
                     <div class="d-flex justify-content-between align-items-center">
                         <span class="text-muted small fw-bold text-uppercase">WhatsApp Clicks</span>
-                        <div class="stat-icon" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #15803D 0%, #128C7E 100%);">
                             <i class="fa-brands fa-whatsapp"></i>
                         </div>
                     </div>
@@ -332,11 +332,11 @@
                 <div class="stat-card" style="border-left: 4px solid var(--solis-orange);">
                     <div class="d-flex justify-content-between align-items-center">
                         <span class="text-muted small fw-bold text-uppercase">Total Inquiries</span>
-                        <div class="stat-icon" style="background: linear-gradient(135deg, #FF6A2A 0%, #ea580c 100%);">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #D1450E 0%, #ea580c 100%);">
                             <i class="fa-solid fa-bolt"></i>
                         </div>
                     </div>
-                    <div class="stat-value" style="color: #FF6A2A;" id="stat-total-leads">0</div>
+                    <div class="stat-value" style="color: #D1450E;" id="stat-total-leads">0</div>
                     <div class="d-flex align-items-center justify-content-between">
                         <span class="badge bg-warning-subtle text-warning-emphasis" style="font-size: 0.68rem;">Calls + WA + Forms</span>
                         <small class="text-muted fw-bold" id="stat-conv-rate">0%</small>
@@ -655,7 +655,7 @@
             <div class="modal-content border-0 shadow-lg rounded-4">
                 <div class="modal-header border-bottom py-3 px-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white;">
                     <div class="d-flex align-items-center gap-2">
-                        <div style="width: 38px; height: 38px; background: #FF6A2A; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 38px; height: 38px; background: #D1450E; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
                             <i class="fa-solid fa-bell text-white"></i>
                         </div>
                         <div>
@@ -872,7 +872,7 @@
             const toastEl = document.createElement('div');
             toastEl.id = toastId;
             toastEl.className = 'alert alert-light border shadow-lg rounded-4 p-3 mb-2 animate__animated animate__fadeInDown';
-            toastEl.style.cssText = 'border-left: 5px solid #FF6A2A !important; pointer-events: auto; background: #ffffff;';
+            toastEl.style.cssText = 'border-left: 5px solid #D1450E !important; pointer-events: auto; background: #ffffff;';
             toastEl.innerHTML = `
                 <div class="d-flex align-items-start justify-content-between">
                     <div class="d-flex align-items-center gap-2">
@@ -1288,7 +1288,7 @@ return;
                         {
                             label: 'Phone Calls',
                             data: callsData,
-                            borderColor: '#FF6A2A',
+                            borderColor: '#D1450E',
                             backgroundColor: 'transparent',
                             borderWidth: 2.5,
                             tension: 0.2,
@@ -1343,7 +1343,7 @@ return;
 
             const hasData = (wa + calls + forms) > 0;
             const dataValues = hasData ? [wa, calls, forms] : [1];
-            const bgColors = hasData ? ['#10b981', '#FF6A2A', '#8b5cf6'] : ['#e2e8f0'];
+            const bgColors = hasData ? ['#10b981', '#D1450E', '#8b5cf6'] : ['#e2e8f0'];
             const labels = hasData ? ['WhatsApp Inquiries', 'Phone Calls', 'Web Form Submissions'] : ['No Inquiries Yet'];
 
             chartInstances.channel = new Chart(ctx, {
@@ -1435,8 +1435,8 @@ return;
                         label: datasetLabel,
                         data: data,
                         backgroundColor: (currentDistrictMode === 'leads') 
-                            ? ['#10b981', '#FF6A2A', '#0284c7', '#8b5cf6', '#eab308', '#64748b']
-                            : ['#FF6A2A', '#10b981', '#0284c7', '#8b5cf6', '#eab308', '#64748b'],
+                            ? ['#10b981', '#D1450E', '#0284c7', '#8b5cf6', '#eab308', '#64748b']
+                            : ['#D1450E', '#10b981', '#0284c7', '#8b5cf6', '#eab308', '#64748b'],
                         borderRadius: 4
                     }]
                 },

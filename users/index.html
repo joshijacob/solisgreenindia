@@ -20,7 +20,7 @@
 
     <style>
         :root {
-            --solis-orange: #FF6A2A;
+            --solis-orange: #D1450E;
             --solis-orange-dark: #e65618;
             --ink: #0f172a;
             --muted: #64748b;
@@ -60,7 +60,7 @@
         .role-viewer, .role-custom { background: #f1f5f9; color: #334155; }
         .status { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 600; }
         .status .dot { width: 8px; height: 8px; border-radius: 50%; }
-        .status-active { color: #047857; } .status-active .dot { background: #10b981; }
+        .status-active { color: #047857; } .status-active .dot { background: #047857; }
         .status-suspended { color: #b91c1c; } .status-suspended .dot { background: #ef4444; }
         .never { font-size: 0.74rem; color: #b45309; font-weight: 600; }
 
@@ -435,7 +435,7 @@
             return String(name || '?').trim().split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || '?';
         }
         function avatarColour(email) {
-            const colours = ['#FF6A2A', '#0284c7', '#059669', '#7c3aed', '#db2777', '#d97706', '#0f766e'];
+            const colours = ['#D1450E', '#0284c7', '#059669', '#7c3aed', '#db2777', '#d97706', '#0f766e'];
             let h = 0;
             for (const ch of email) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
             return colours[h % colours.length];

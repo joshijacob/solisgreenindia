@@ -95,9 +95,9 @@
   margin-top: 2px;
   flex-shrink: 0;
 }
-.prh-num-1 { background-color: #10b981; }
+.prh-num-1 { background-color: #047857; }
 .prh-num-2 { background-color: #3b82f6; }
-.prh-num-3 { background-color: #10b981; }
+.prh-num-3 { background-color: #047857; }
 .prh-num-4 { background-color: #065f46; }
 
 .prh-box-title-area h3 {
@@ -121,7 +121,7 @@
   border-radius: 6px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #10b981;
+  color: #047857;
   text-decoration: none;
   background: white;
   transition: all 0.2s ease;
@@ -172,7 +172,7 @@
   border-radius: 4px;
 }
 .icon-blue { background: #eff6ff; color: #3b82f6; }
-.icon-green { background: #ecfdf5; color: #10b981; }
+.icon-green { background: #ecfdf5; color: #047857; }
 .icon-orange { background: #fff7ed; color: #f97316; }
 .icon-purple { background: #faf5ff; color: #a855f7; }
 
@@ -210,7 +210,7 @@
   font-size: 0.85rem;
 }
 .prh-card:nth-child(1) .prh-feature-list li i { color: #3b82f6; } /* Blue */
-.prh-card:nth-child(2) .prh-feature-list li i { color: #10b981; } /* Green */
+.prh-card:nth-child(2) .prh-feature-list li i { color: #047857; } /* Green */
 .prh-card:nth-child(3) .prh-feature-list li i { color: #f97316; } /* Orange */
 .prh-card:nth-child(4) .prh-feature-list li i { color: #a855f7; } /* Purple */
 
@@ -232,7 +232,7 @@
 
 .btn-blue { background: #2563eb; }
 .btn-green { background: #059669; }
-.btn-orange { background: #ea580c; }
+.btn-orange { background: #C2410C; }
 .btn-purple { background: #7c3aed; }
 
 
@@ -284,7 +284,7 @@
 }
 .prh-link i { margin-left: 5px; font-size: 0.75rem; }
 .prh-link.green-link { color: #059669; }
-.prh-link.orange-link { color: #ea580c; }
+.prh-link.orange-link { color: #C2410C; }
 
 
 /* --- Section 3: Horizontal Solar Calculators --- */
@@ -313,7 +313,7 @@
 
 .prh-calc-icon {
   font-size: 24px;
-  color: #10b981;
+  color: #047857;
   margin-right: 12px;
 }
 
@@ -371,7 +371,7 @@
 .partner-logo-text {
   font-size: 1.2rem;
   font-weight: 800;
-  color: #ea580c;
+  color: #C2410C;
   display: flex;
   align-items: center;
 }
@@ -396,7 +396,7 @@
 
 .prh-security-icon-large {
   font-size: 36px;
-  color: #10b981;
+  color: #047857;
   margin-right: 20px;
 }
 
@@ -426,7 +426,7 @@
 
 .prh-badge-vertical i {
   font-size: 20px;
-  color: #10b981;
+  color: #047857;
   margin-bottom: 5px;
 }
 

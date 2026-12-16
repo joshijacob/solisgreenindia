@@ -228,7 +228,7 @@ ${town.faqs.map(f => `        <details class="tp-faq"><summary>${esc(f.q)}</summ
 ${nearbyBlock(town, allTowns)}
 
   <div id="footer-placeholder"></div>
-  <script src="/script.js?v=9"></script>
+  <script src="/script.js?v=10"></script>
 </body>
 </html>
 `;
