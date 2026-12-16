@@ -378,6 +378,46 @@
       "source": "/best-solar-installer-in-thiruvalla/",
       "destination": "/solar-company-in-pathanamthitta/thiruvalla/",
       "permanent": true
+    },
+    {
+      "source": "/learn",
+      "destination": "/useful-resources/",
+      "permanent": true
+    },
+    {
+      "source": "/learn/:path*",
+      "destination": "/useful-resources/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/residential-projects",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/residential-projects.html",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/solar-company-in-kottayam/mundakayam",
+      "destination": "/solar-company-in-kottayam/",
+      "permanent": true
+    },
+    {
+      "source": "/solar-company-in-kottayam/mundakayam.html",
+      "destination": "/solar-company-in-kottayam/",
+      "permanent": true
+    },
+    {
+      "source": "/solar-company-in-kottayam/vakathanam",
+      "destination": "/solar-company-in-kottayam/",
+      "permanent": true
+    },
+    {
+      "source": "/solar-company-in-kottayam/vakathanam.html",
+      "destination": "/solar-company-in-kottayam/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -474,6 +514,24 @@
         {
           "key": "Expires",
           "value": "0"
+        }
+      ]
+    },
+    {
+      "source": "/(header|footer|resources-section)(.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/tools/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }

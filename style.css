@@ -1974,6 +1974,7 @@ footer {
 }
 
 @media (max-width: 480px) {
+  .benefits-grid,
   .areas-grid,
   .district-summary-stats {
     grid-template-columns: 1fr;
@@ -2275,10 +2276,10 @@ footer {
 
 .contact-label {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #5a7a94;
+  color: #8FA9BF;
   margin-bottom: 2px;
 }
 
@@ -4198,7 +4199,7 @@ i.fa, i.fas, i.far, i.fab, i.fa-solid, i.fa-regular, i.fa-brands { display: inli
 
 /* ---------- MOBILE: compact benefit cards (2 per row) ---------- */
 @media (max-width: 480px) {
-  .benefits-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .benefits-bar .benefits-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .benefit-item { padding: 12px 6px; }
   .benefit-item i { font-size: 1.7rem; margin-bottom: 8px; }
   .benefit-item h4 { font-size: 1rem; }
@@ -4208,3 +4209,14 @@ i.fa, i.fas, i.far, i.fab, i.fa-solid, i.fa-regular, i.fa-brands { display: inli
 /* Sticky Call/WhatsApp bar: colour the links even when they have no class */
 .sticky-contact-bar a[href^="tel:"] { background: var(--solis-orange); color: #fff; }
 .sticky-contact-bar a[href*="wa.me"] { background: #15803D; color: #fff; }
+
+/* Project photo galleries (horizontal swipe) */
+.projects-scroll-wrapper { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
+.projects-scroll-wrapper img { flex: 0 0 auto; width: min(85vw, 520px); height: 340px; object-fit: cover; border-radius: 12px; scroll-snap-align: start; }
+@media (max-width: 600px) { .projects-scroll-wrapper img { height: 240px; } }
+
+/* Service page hero (commercial / industrial / maintenance) */
+.service-page-hero { position: relative; overflow: hidden; min-height: 460px; display: flex; align-items: center; padding: 150px 0 90px; background: #1f2933; }
+.service-page-hero > .container { position: relative; z-index: 10; width: 100%; }
+@media (max-width: 768px) { .service-page-hero { min-height: 0; padding: 120px 0 60px; } .service-page-hero .hero-content h1 { font-size: 2rem; } }
+.comparison-grid > img { width: 100%; height: auto; border-radius: 12px; object-fit: cover; }
