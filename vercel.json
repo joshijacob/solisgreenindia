@@ -385,7 +385,7 @@
       "permanent": true
     },
     {
-      "source": "/learn/:path*",
+      "source": "/learn/(.*)",
       "destination": "/useful-resources/",
       "permanent": true
     },
