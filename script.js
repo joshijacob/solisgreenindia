@@ -1404,7 +1404,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const bannerHTML = `
       <div id="pm-surya-banner">
         <p>
-          ⚠️ <strong>PM Surya Ghar:</strong> new applications are temporarily paused (Dec 2026). The scheme ends on <strong>March 31, 2027</strong>.
+          ⚠️ <strong>PM Surya Ghar:</strong> portal closed for new applications – 1 crore registration limit reached. The scheme ends on <strong>March 31, 2027</strong>.
           <span>Time remaining:</span> <span id="pm-timer-display" class="pm-timer-box">Calculating...</span>
         </p>
         <a href="https://wa.me/918301849474?text=Please%20register%20me%20for%20the%20PM%20Surya%20Ghar%20subsidy%20when%20the%20portal%20reopens" target="_blank" class="pm-banner-btn">Register Your Interest</a>
