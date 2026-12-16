@@ -20,13 +20,23 @@
       "permanent": true
     },
     {
+      "source": "/services/residential-solar",
+      "destination": "/solar-installation-kerala/",
+      "permanent": true
+    },
+    {
+      "source": "/services/residential-solar/",
+      "destination": "/solar-installation-kerala/",
+      "permanent": true
+    },
+    {
       "source": "/residential-solar",
-      "destination": "/services/residential-solar/",
+      "destination": "/solar-installation-kerala/",
       "permanent": true
     },
     {
       "source": "/residential-solar/",
-      "destination": "/services/residential-solar/",
+      "destination": "/solar-installation-kerala/",
       "permanent": true
     },
     {
