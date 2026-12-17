@@ -8,3 +8,7 @@ __pycache__/
 
 service_account*.json
 .env*
+
+# Local-only files (not for the website)
+SITE_AUDIT_REPORT.*
+ads/non-dcr-offer/
