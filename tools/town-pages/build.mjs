@@ -127,7 +127,6 @@ ${json(faq)}
           <li><strong>Up to ₹78,000</strong> PM Surya Ghar subsidy</li>
           <li><strong>KSEB</strong> net metering handled</li>
           <li><strong>5-year</strong> free AMC</li>
-          <li><a class="g-rating-link" href="${GOOGLE_RATING.url}" target="_blank" rel="noopener"><span class="g-star" aria-hidden="true">★</span> <strong>${GOOGLE_RATING.value}</strong> on Google · ${GOOGLE_RATING.count} reviews</a></li>
         </ul>
       </div>
     </section>
@@ -201,7 +200,7 @@ ${town.areas.map(a => `            <li>${esc(a)}</li>`).join('\n')}
           <form class="quick-quote-form town-quote-form" id="${town.slug}QuoteForm">
             <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
             <input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" required>
-            <input type="text" name="consumerNumber" placeholder="KSEB consumer no. (13 digits)*" required pattern="[0-9]{10,13}" inputmode="numeric" title="Please enter your 10 to 13 digit KSEB consumer number">
+            <input type="text" name="consumerNumber" placeholder="KSEB consumer no. (optional)" pattern="[0-9]{10,13}" inputmode="numeric" title="Optional: your 10 to 13 digit KSEB consumer number">
             <select name="location" required aria-label="Your area">
               <option value="">Your area</option>
 ${town.areas.map(a => `              <option value="${esc(a)}, ${dn}">${esc(a)}</option>`).join('\n')}
@@ -228,7 +227,7 @@ ${town.faqs.map(f => `        <details class="tp-faq"><summary>${esc(f.q)}</summ
 ${nearbyBlock(town, allTowns)}
 
   <div id="footer-placeholder"></div>
-  <script src="/script.js?v=11"></script>
+  <script src="/script.js?v=12"></script>
 </body>
 </html>
 `;

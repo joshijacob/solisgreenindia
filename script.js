@@ -963,7 +963,7 @@ window.restoreSolisForm = function(formId) {
   }
 };
 
-// Form Validation - Mandatory: Customer Name, Contact Number, KSEB Consumer Number
+// Form Validation - Mandatory: Customer Name, Contact Number (KSEB Consumer Number optional)
 function validateForm(form) {
   let isValid = true;
   form.querySelectorAll('[required]').forEach(field => {
@@ -972,7 +972,7 @@ function validateForm(form) {
     }
   });
 
-  // Strict check on Mandatory Fields: Name, Phone, and Consumer Number
+  // Mandatory fields: Name and Phone. KSEB consumer number is optional but checked if filled
   const nameInput = form.querySelector('input[name="name"], input[name="fullName"], input[placeholder*="Name"]');
   const phoneInput = form.querySelector('input[name="phone"], input[type="tel"], input[placeholder*="Phone"]');
   const consumerInput = form.querySelector('input[name="consumerNumber"], input[name="consumer_no"], input[name="consumerNo"], input[placeholder*="KSEB"]');
@@ -990,8 +990,8 @@ function validateForm(form) {
   }
   if (consumerInput) {
     const cleanCons = consumerInput.value.replace(/\D/g, '');
-    if (!cleanCons || cleanCons.length < 10 || cleanCons.length > 13) {
-      showFieldError(consumerInput, 'KSEB Consumer Number is mandatory (10-13 digits)');
+    if (cleanCons && (cleanCons.length < 10 || cleanCons.length > 13)) {
+      showFieldError(consumerInput, 'KSEB Consumer Number should be 10-13 digits (or leave it blank)');
       isValid = false;
     }
   }

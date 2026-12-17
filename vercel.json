@@ -5,6 +5,16 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/careers/(solar-project-engineer|solar-site-supervisor|electrical-technician|solar-installation-technician|marketing-executive|office-administrator|customer-support-executive|accounts-assistant|store-keeper|internship-program)",
+      "destination": "/careers/",
+      "permanent": true
+    },
+    {
+      "source": "/careers/(solar-project-engineer|solar-site-supervisor|electrical-technician|solar-installation-technician|marketing-executive|office-administrator|customer-support-executive|accounts-assistant|store-keeper|internship-program)/",
+      "destination": "/careers/",
+      "permanent": true
+    },
+    {
       "source": "/solar-company-in-thiruvananthapuram",
       "destination": "/cities/",
       "permanent": true
