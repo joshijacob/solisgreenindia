@@ -48,7 +48,7 @@ template = """<!DOCTYPE html>
 <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
 
-<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/style.min.css?v=1" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
 <style>
@@ -293,7 +293,7 @@ template = """<!DOCTYPE html>
 
 <div id="footer-placeholder"></div>
 
-<script src="/script.js"></script>
+<script src="/script.min.js?v=13"></script>
 
 <!-- Firebase Application Logic -->
 <script type="module">
