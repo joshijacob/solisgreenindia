@@ -103,7 +103,7 @@
         "name": "How is the PM Surya Ghar subsidy claimed in Kerala?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Solis Green registers your 13-digit KSEB consumer number on pmsuryaghar.gov.in and KSEB's reCap portal. Once the plant is commissioned and the bi-directional net meter is installed, MNRE disburses the ₹78,000 directly into your bank account within 30 days."
+          "text": "Solis Green registers your 13-digit KSEB consumer number on pmsuryaghar.gov.in and KSEB's reCap portal. Once the plant is commissioned and the bi-directional net meter is installed, the government pays the approved subsidy (up to ₹78,000) directly into your bank account, usually within about 30 days."
         }
       },
       {
@@ -119,7 +119,7 @@
         "name": "What are the DCR requirements for the PM Surya Ghar subsidy?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "To receive the Central subsidy, the solar panels must be Domestic Content Requirement (DCR) certified, manufactured with solar cells and modules made in India and approved under the ALMM list. Solis Green exclusively supplies Tier-1 DCR ALMM modules."
+          "text": "To receive the Central subsidy, the solar panels must be Domestic Content Requirement (DCR) certified, manufactured with solar cells and modules made in India and approved under the ALMM list. For subsidy installations, Solis Green supplies Tier-1 DCR ALMM modules."
         }
       },
       {
@@ -227,12 +227,14 @@
 <body>
 <div id="pm-surya-banner" role="region" aria-label="PM Surya Ghar subsidy notice">
   <p>
-    <strong>PM Surya Ghar:</strong> portal closed for new applications (1 crore registration limit reached).
-    <span class="pm-hide-mobile">Scheme ends <strong>31 March 2027</strong> · <span id="pm-timer-display" class="pm-timer-box">…</span></span>
+    <strong>PM Surya Ghar:</strong>
+    <span data-portal="before">portal closed to new applications. Announced to reopen on <strong>4 January 2027, 4 PM</strong>.</span>
+    <span data-portal="check" hidden>the portal was announced to reopen on 4 January 2027. Ask us for today's status.</span>
+    <span data-portal="open" hidden>portal open. Slots are limited; installation details are due by <strong>31 March 2027</strong>.</span>
   </p>
   <div class="pm-btns">
-    <a href="https://wa.me/918301849474?text=Please%20register%20me%20for%20the%20PM%20Surya%20Ghar%20subsidy%20when%20the%20portal%20reopens" target="_blank" rel="noopener" class="pm-banner-btn">Register Interest</a>
-    <a href="/non-dcr-solar-panel-price-kerala/" class="pm-banner-btn pm-banner-btn-alt">Install Now: 3kW ₹1,55,000</a>
+    <a href="/pm-suryaghar-subsidy-kerala/#check-my-home" class="pm-banner-btn">Check my home</a>
+    <a href="/non-dcr-solar-panel-price-kerala/" class="pm-banner-btn pm-banner-btn-alt">No subsidy: 3kW from ₹1,55,000</a>
   </div>
 </div>
 
@@ -250,21 +252,60 @@
       </ol>
     </nav>
     <div style="background: #2563eb; color: white; padding: 6px 14px; border-radius: 50px; font-weight: bold; font-size: 0.85rem; display: inline-block; margin-bottom: 15px;">
-      <i class="fas fa-certificate"></i> OFFICIAL MNRE EMPANELLED VENDOR IN KERALA
+      <i class="fas fa-certificate"></i> PRIVATE SOLAR INSTALLER · MNRE EMPANELLED VENDOR
     </div>
     <h1 style="font-size: 2.6rem; margin-bottom: 15px; font-weight: 700;">PM Surya Ghar Muft Bijli Yojana in Kerala</h1>
     <p style="font-size: 1.15rem; max-width: 850px; margin: 0 auto 30px; line-height: 1.7; color: rgba(255,255,255,0.9);">
-      Eligible homes can get up to <strong>₹78,000 Central Government DBT Subsidy</strong> (when the portal is open) and get up to 300 units of free electricity every month. 
-      Solis Green Energy Solutions handles 100% of your National Portal registration, KSEB reCap net-metering approvals, and bank transfer credit.
+      Eligible homes can get up to <strong>₹78,000 Central Government DBT Subsidy</strong> when the portal is open and the application is approved. 
+      Solis Green Energy Solutions is a private solar company, not a government office. We help with the portal application, KSEB net metering and installation.
     </p>
 
     <div class="hero-buttons">
-      <a href="#subsidy-calculator" class="btn btn-primary pulse-animation">
-        <i class="fas fa-calculator"></i> Calculate My Subsidy
+      <a href="#check-my-home" class="btn btn-primary pulse-animation">
+        <i class="fas fa-house"></i> Check My Home
       </a>
-      <a href="https://wa.me/918301849474?text=Hello%20Solis%20Green,%20I%20want%20to%20apply%20for%20PM%20Surya%20Ghar%20Subsidy%20in%20Kerala" class="btn btn-whatsapp" target="_blank">
+      <a href="https://wa.me/917593826673?text=Hello%20Solis%20Green,%20please%20check%20my%20home%20for%20the%20solar%20subsidy" class="btn btn-whatsapp" target="_blank">
         <i class="fab fa-whatsapp"></i> WhatsApp Subsidy Desk
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAMPAIGN FORM ================= -->
+<section id="check-my-home" class="section-light" style="scroll-margin-top:110px">
+  <div class="container" style="max-width:620px">
+    <div class="tp-form">
+      <h3>Check your home for solar</h3>
+      <p style="margin:0 0 14px;color:#475569;font-size:.95rem"><span data-portal="before">Get your roof and documents checked before the portal's announced reopening on 4 January 2027.</span><span data-portal="check" hidden>We will tell you today's portal status and check your roof and documents.</span><span data-portal="open" hidden>Slots are limited. We will check your eligibility, roof and documents.</span></p>
+          <form class="quick-quote-form town-quote-form" id="subsidyCheckForm" data-campaign-form>
+            <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="80" required>
+            <input type="tel" name="phone" placeholder="Mobile number" aria-label="Mobile number" autocomplete="tel" inputmode="tel" maxlength="16" required>
+            <input type="text" name="location" placeholder="Your place" aria-label="Your place" maxlength="80" required>
+            <select name="house_owner" required aria-label="Do you own the house?">
+              <option value="">Do you own the house?</option>
+              <option value="Yes">Yes, I own it</option>
+              <option value="No">No</option>
+            </select>
+            <select name="kseb_bill" required aria-label="Monthly KSEB bill">
+              <option value="">Monthly KSEB bill</option>
+              <option value="Below ₹2,000">Below ₹2,000</option>
+              <option value="₹2,000–₹4,000">₹2,000–₹4,000</option>
+              <option value="Above ₹4,000">Above ₹4,000</option>
+            </select>
+            <select name="service" required aria-label="What would you like?">
+              <option value="">What would you like?</option>
+              <option value="Solar with subsidy, when available">Solar with subsidy, when available</option>
+              <option value="Install now, without subsidy">Install now, without subsidy</option>
+              <option value="Not sure – advise me">Not sure – advise me</option>
+            </select>
+            <input type="hidden" name="message" value="">
+            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><input type="text" name="company_site" tabindex="-1" autocomplete="off"></div>
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:.85rem;line-height:1.45;text-align:left;color:#475569"><input type="checkbox" name="consent" value="Yes" required style="width:18px;height:18px;flex:none;margin-top:2px;padding:0"><span>I agree that Solis Green Energy Solutions may call or WhatsApp me about this enquiry. <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
+            <p class="cf-error" role="alert" hidden style="margin:0;color:#b71c1c;font-size:.9rem;font-weight:600"></p>
+            <button type="submit" class="btn btn-primary">Check my home</button>
+          </form>
+          <p style="margin:12px 0 0;font-size:.82rem;line-height:1.5;color:#64748b">This is not a government application and does not reserve a subsidy slot. We never charge for submitting this form.</p>
+          <p style="margin:8px 0 0;font-size:.95rem">Prefer to talk? <a href="tel:+917593826673"><strong>Call 75938 26673</strong></a> or <a href="https://wa.me/917593826673?text=Hi%2C%20I%27d%20like%20to%20check%20my%20home%20for%20solar." target="_blank" rel="noopener"><strong>WhatsApp</strong></a></p>
     </div>
   </div>
 </section>
@@ -319,7 +360,7 @@
       <p style="color: #64748b; font-size: 0.85rem; margin-top: 15px; border-top: 1px dashed #cbd5e1; padding-top: 15px; line-height: 1.5;">
         *Max residential subsidy is ₹78,000 for 3kW and above. Credited straight to your Aadhaar-linked bank account via DBT.
       </p>
-      <a href="tel:8301849474" class="btn btn-primary" style="margin-top: 15px; width: 100%; display: block; text-align: center;">Lock In Subsidy Today</a>
+      <a href="#check-my-home" class="btn btn-primary" style="margin-top: 15px; width: 100%; display: block; text-align: center;">Check My Home</a>
     </div>
   </div>
 </section>
@@ -497,7 +538,7 @@
 
     <div class="faq-item-card">
       <h3><i class="fas fa-question-circle"></i> How is the PM Surya Ghar subsidy claimed in Kerala?</h3>
-      <p>Solis Green registers your 13-digit KSEB consumer number on pmsuryaghar.gov.in and KSEB's reCap portal. Once the plant is commissioned and the bi-directional net meter is installed, MNRE disburses the ₹78,000 directly into your bank account within 30 days.</p>
+      <p>Solis Green registers your 13-digit KSEB consumer number on pmsuryaghar.gov.in and KSEB's reCap portal. Once the plant is commissioned and the bi-directional net meter is installed, the government pays the approved subsidy (up to ₹78,000) directly into your bank account, usually within about 30 days.</p>
     </div>
 
     <div class="faq-item-card">
@@ -507,7 +548,7 @@
 
     <div class="faq-item-card">
       <h3><i class="fas fa-question-circle"></i> What are the DCR requirements for the PM Surya Ghar subsidy?</h3>
-      <p>To receive the Central subsidy, the solar panels must be Domestic Content Requirement (DCR) certified, manufactured with solar cells and modules made in India and approved under the ALMM list. Solis Green exclusively supplies Tier-1 DCR ALMM modules.</p>
+      <p>To receive the Central subsidy, the solar panels must be Domestic Content Requirement (DCR) certified, manufactured with solar cells and modules made in India and approved under the ALMM list. For subsidy installations, Solis Green supplies Tier-1 DCR ALMM modules.</p>
     </div>
 
     <div class="faq-item-card">
@@ -525,7 +566,7 @@
 <!-- ================= FINAL CTA ================= -->
 <section class="services-cta">
   <div class="container cta-content">
-    <h3>Ready to Claim Your ₹78,000 Solar Subsidy in Kerala?</h3>
+    <h3>Is Your Home Eligible for the Solar Subsidy?</h3>
     <p>Get your free technical site survey and step-by-step KSEB portal assistance from Solis Green Energy Solutions.</p>
     <div class="cta-buttons">
       <a href="tel:8301849474" class="btn btn-primary pulse-btn">Call: 83018 49474</a>
@@ -538,7 +579,8 @@
 <!-- ================= FOOTER ================= -->
 <div id="footer-placeholder"></div>
 
-<script src="/script.min.js?v=13"></script>
+  <script src="/campaign-form.js?v=1"></script>
+<script src="/script.min.js?v=14"></script>
 
 <!-- ================= CALCULATOR SCRIPT ================= -->
 <script>

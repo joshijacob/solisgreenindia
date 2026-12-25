@@ -1567,6 +1567,9 @@
         // Define db instance from firebase-init.js dbFirestore
         const db = (typeof dbFirestore !== 'undefined' && dbFirestore) ? dbFirestore : (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length ? firebase.firestore() : null);
 
+        // The public website skips visit counting in browsers used for the staff portal
+        try { localStorage.setItem('solis_staff_device', '1'); } catch (e) {}
+
         let allLeads = [];
         let filteredLeads = [];
         let activeModalLead = null;
@@ -1576,6 +1579,19 @@
         let currentSortDirection = 'desc'; // 'asc' | 'desc'
 
         // Classification helpers for Dual Trackers
+        // Reads the ad source that the website adds to the end of a lead's message
+        function readLeadSourceLine(message) {
+            const m = String(message || '').match(/\[Came from: ([^|\]]*) \| Campaign: ([^|\]]*) \| Keyword: ([^|\]]*)\]\s*$/);
+            if (!m) return { from: '', campaign: '', keyword: '' };
+            const value = v => (v.trim() === '-' ? '' : v.trim());
+            return { from: value(m[1]), campaign: value(m[2]), keyword: value(m[3]) };
+        }
+
+        function leadOriginText(lead) {
+            const o = readLeadSourceLine(lead.message);
+            return [o.from, o.campaign === 'Organic / Direct' ? '' : o.campaign, o.keyword].filter(Boolean).join(' · ');
+        }
+
         function isWebsiteLead(lead) {
             if (lead.isManual === true) return false;
             const src = (lead.source || lead.leadSource || '').toLowerCase();
@@ -3119,6 +3135,7 @@
                         <!-- Col 7: Lead Source -->
                         <td>
                             ${srcBadge}
+                            ${leadOriginText(lead) ? `<small class="text-muted d-block mt-1" style="font-size: 0.7rem;">${escapeHtml(leadOriginText(lead))}</small>` : ''}
                         </td>
 
                         <!-- Col 8: Lead Handover / Assigned To (1-Click Switcher) -->
@@ -3666,6 +3683,9 @@
                 "Contact Number",
                 "Type of Lead",
                 "Lead Source",
+                "Came From",
+                "Ad Campaign",
+                "Ad Keyword",
                 "Place / Area",
                 "District",
                 "Location (Lat, Long)",
@@ -3687,6 +3707,9 @@
                 cleanCsv(lead.phone),
                 cleanCsv(lead.leadType || lead.service),
                 cleanCsv(lead.source || lead.leadSource),
+                cleanCsv(readLeadSourceLine(lead.message).from),
+                cleanCsv(readLeadSourceLine(lead.message).campaign),
+                cleanCsv(readLeadSourceLine(lead.message).keyword),
                 cleanCsv(lead.place),
                 cleanCsv(lead.district || lead.location),
                 cleanCsv(lead.coordinates || (lead.latitude && lead.longitude ? `${lead.latitude}, ${lead.longitude}` : '')),

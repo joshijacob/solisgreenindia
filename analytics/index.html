@@ -754,7 +754,17 @@
 
     <!-- Analytics Engine Script: 100% REAL DATA ONLY -->
     <script>
+        // The public website skips visit counting in browsers used for the staff portal
+        try { localStorage.setItem('solis_staff_device', '1'); } catch (e) {}
+
         let currentFilter = '30days';
+        const LOG_ROW_LIMIT = 300;
+        const EVENT_LIMIT = 5000;
+        let stopEventsListener = null;
+        let loadedRange = '';
+        let cloudEventsReady = false;
+        let loadedAreLatest500 = false;
+        let isInitialFormsLoaded = false;
         let currentLogFilter = 'all';
         let chartInstances = {};
         let allCloudEvents = [];
@@ -771,6 +781,25 @@
         };
 
         // Event data comes from the public website, so remove anything that could act as HTML.
+        // Reads the ad source that the website adds to the end of a lead's message
+        function readLeadSourceLine(message) {
+            const m = String(message || '').match(/\[Came from: ([^|\]]*) \| Campaign: ([^|\]]*) \| Keyword: ([^|\]]*)\]\s*$/);
+            if (!m) return { from: '', campaign: '', keyword: '' };
+            const value = v => (v.trim() === '-' ? '' : v.trim());
+            return { from: value(m[1]), campaign: value(m[2]), keyword: value(m[3]) };
+        }
+
+        // Local copies of the site and enquiries marked TEST are not real customers
+        function isTestRecord(e) {
+            return /127\.0\.0\.1|localhost|\.vercel\.app/i.test(e.source || '') || /^Lead: TEST\b/i.test(e.title || '');
+        }
+
+        function adPlatform(e) {
+            if (e.source === 'Google Ads' || e.gclid) return 'google';
+            if (e.source === 'Meta Ads') return 'meta';
+            return '';
+        }
+
         function cleanEvent(evt) {
             const out = {};
             Object.keys(evt).forEach(k => {
@@ -1013,8 +1042,22 @@
             
             if (typeof dbFirestore !== 'undefined') {
                 try {
+                    listenToEvents('30days');
+
+                    function listenToEvents(range, latest500Only) {
+                    window.loadEventsForRange = listenToEvents;
+                    if (stopEventsListener) stopEventsListener();
+                    isInitialSnapshotLoaded = false;
+                    loadedRange = range;
                     const eventsRef = dbFirestore.collection('solis').doc('analytics').collection('events');
-                    eventsRef.orderBy('createdAt', 'desc').limit(500).onSnapshot((snapshot) => {
+                    let eventsQuery = eventsRef.orderBy('createdAt', 'desc');
+                    if (latest500Only) {
+                        eventsQuery = eventsQuery.limit(500);
+                    } else {
+                        if (range !== 'all') eventsQuery = eventsQuery.where('createdAt', '>=', new Date(Date.now() - 31 * 864e5).toISOString());
+                        eventsQuery = eventsQuery.limit(EVENT_LIMIT);
+                    }
+                    stopEventsListener = eventsQuery.onSnapshot((snapshot) => {
                         const fetched = [];
                         snapshot.forEach(doc => {
                             const d = doc.data();
@@ -1050,20 +1093,28 @@
 
                         allCloudEvents = fetched;
                         isInitialSnapshotLoaded = true;
+                        cloudEventsReady = true;
+                        loadedAreLatest500 = Boolean(latest500Only) && fetched.length >= 500;
 
                         if (statusBadge) {
                             const totalItems = allCloudEvents.length + allCloudForms.length;
-                            statusBadge.innerHTML = '<span class="live-dot"></span> Cloud Firestore Live (' + totalItems + ' records)';
+                            statusBadge.innerHTML = '<span class="live-dot"></span> Cloud Firestore Live (' + totalItems + ' records' + (loadedAreLatest500 ? ', latest visits only' : '') + ')';
                             statusBadge.className = 'badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill d-none d-lg-inline-flex align-items-center';
                         }
                         renderDashboard();
                     }, (err) => {
                         console.warn("Firestore onSnapshot error:", err);
+                        // If the database refuses the longer list, use the newest 500 as before
+                        if (!latest500Only) {
+                            listenToEvents(range, true);
+                            return;
+                        }
                         if (statusBadge) {
                             statusBadge.innerHTML = '<i class="fa-solid fa-cloud-arrow-up text-primary me-1"></i> Cloud Connected (Local Cache Mode)';
                         }
                         renderDashboard();
                     });
+                    }
                     
                     // Listen to dedicated Form Submissions Backend Collection (solis/forms/submissions)
                     const formsRef = dbFirestore.collection('solis').doc('forms').collection('submissions');
@@ -1071,6 +1122,9 @@
                         const fetchedForms = [];
                         snapshot.forEach(doc => {
                             const d = doc.data();
+                            // Leads typed in by staff belong to the Leads Tracker, not to website activity
+                            if (d.isManual === true || String(d.page || '').startsWith('/manual-')) return;
+                            const cameFrom = readLeadSourceLine(d.message);
                             const consumerBadge = d.consumerNumber ? ` | KSEB #${d.consumerNumber}` : '';
                             const formObj = {
                                 id: doc.id,
@@ -1080,19 +1134,22 @@
                                 consumerNumber: d.consumerNumber || '',
                                 url: d.page || '/contact/',
                                 device: d.device || 'Mobile',
-                                source: d.source || 'Website Form',
-                                campaign: d.campaign || '',
+                                source: cameFrom.from || 'Website Form (source not recorded)',
+                                campaign: cameFrom.campaign,
+                                utm_term: cameFrom.keyword,
+                                isLeadRecord: true,
                                 location: d.location || 'Kerala, India',
                                 timestamp: d.createdAt || new Date().toISOString()
                             };
 
-                            if (isInitialSnapshotLoaded && !seenEventIds.has(doc.id)) {
+                            if (isInitialFormsLoaded && !seenEventIds.has(doc.id)) {
                                 triggerLiveLeadAlert(formObj);
                             }
                             seenEventIds.add(doc.id);
                             fetchedForms.push(formObj);
                         });
                         allCloudForms = fetchedForms;
+                        isInitialFormsLoaded = true;
                         renderDashboard();
                     }, (err) => {
                         console.debug("Forms listener notice:", err);
@@ -1123,13 +1180,14 @@ return;
             const mergedMap = new Map();
             allCloudEvents.forEach(e => mergedMap.set(e.id, e));
             (allCloudForms || []).forEach(f => mergedMap.set(f.id, f));
-            local.forEach(e => {
+            // This browser's own copy is only a fallback; adding it to cloud data counts visits twice
+            if (!cloudEventsReady) local.forEach(e => {
                 if (!mergedMap.has(e.id)) {
                     mergedMap.set(e.id, e);
                 }
             });
 
-            const allItems = Array.from(mergedMap.values()).map(cleanEvent);
+            const allItems = Array.from(mergedMap.values()).map(cleanEvent).filter(e => !isTestRecord(e));
             
             // Deduplicate multi-logged submissions (cloud lead document + tracker event stream)
             const deduplicated = [];
@@ -1137,8 +1195,8 @@ return;
             
             // Sort so richest records (form submissions with KSEB/location details) are processed first
             allItems.sort((a, b) => {
-                const isFormA = (a.source === 'Website Form' || (a.details && a.details.includes('KSEB #'))) ? 1 : 0;
-                const isFormB = (b.source === 'Website Form' || (b.details && b.details.includes('KSEB #'))) ? 1 : 0;
+                const isFormA = (a.isLeadRecord || (a.details && a.details.includes('KSEB #'))) ? 1 : 0;
+                const isFormB = (b.isLeadRecord || (b.details && b.details.includes('KSEB #'))) ? 1 : 0;
                 if (isFormA !== isFormB) return isFormB - isFormA;
                 return new Date(b.timestamp) - new Date(a.timestamp);
             });
@@ -1528,7 +1586,8 @@ return;
                     }
                 }
 
-                const key = campName;
+                const platform = adPlatform(e);
+                const key = platform + '|' + campName;
                 if (!campMap[key]) {
                     campMap[key] = {
                         name: campName,
@@ -1538,8 +1597,8 @@ return;
                         calls: 0,
                         whatsapp: 0,
                         forms: 0,
-                        isGoogle: source === 'Google Ads' || Boolean(e.gclid) || campName.toLowerCase().includes('google'),
-                        isMeta: source === 'Meta Ads' || campName.toLowerCase().includes('meta') || campName.toLowerCase().includes('facebook') || campName.toLowerCase().includes('instagram')
+                        isGoogle: platform === 'google',
+                        isMeta: platform === 'meta'
                     };
                 }
 
@@ -1810,7 +1869,7 @@ return;
                 return;
             }
 
-            filtered.forEach(evt => {
+            filtered.slice(0, LOG_ROW_LIMIT).forEach(evt => {
                 let typeBadge = '';
                 if (evt.type === 'call_click') {
                     typeBadge = '<span class="badge type-badge-call px-2 py-1"><i class="fa-solid fa-phone me-1"></i> Call Made</span>';
@@ -1827,8 +1886,8 @@ return;
                 // Source & Campaign Presentation
                 let sourceCampaignDisplay = '';
                 if (evt.campaign && evt.campaign !== 'Organic / Direct') {
-                    const isGoogle = (evt.source === 'Google Ads') || (evt.campaign && evt.campaign.toLowerCase().includes('google'));
-                    const isMeta = (evt.source === 'Meta Ads') || (evt.campaign && evt.campaign.toLowerCase().includes('meta'));
+                    const isGoogle = adPlatform(evt) === 'google';
+                    const isMeta = adPlatform(evt) === 'meta';
                     const badgeClass = isGoogle ? 'bg-primary-subtle text-primary border border-primary-subtle' : (isMeta ? 'bg-info-subtle text-info-emphasis border border-info-subtle' : 'bg-warning-subtle text-warning-emphasis border border-warning-subtle');
                     const icon = isGoogle ? '<i class="fa-brands fa-google me-1"></i>' : (isMeta ? '<i class="fa-brands fa-facebook me-1"></i>' : '<i class="fa-solid fa-bullseye me-1"></i>');
                     
@@ -1902,6 +1961,8 @@ return;
         // Filter Handlers
         function applyTimeFilter(range) {
             currentFilter = range;
+            // Older visits are downloaded only when All Time is chosen
+            if (range === 'all' && loadedRange !== 'all' && window.loadEventsForRange) window.loadEventsForRange('all');
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
             event.target.classList.add('active');
             renderDashboard();

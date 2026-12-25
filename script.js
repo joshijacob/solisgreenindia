@@ -867,7 +867,8 @@ URGENT: Please contact for solar installation quote.`;
 // Form Success Handler & Thank You Note Renderer
 function handleFormSuccess(submitBtn, originalText, form, data) {
   submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully!';
-  showNotification('Thank you! We will contact you within 30 minutes.', 'success');
+  const callTime = form.hasAttribute('data-campaign-form') ? 'during working hours' : 'within 30 minutes';
+  showNotification('Thank you! We will contact you ' + callTime + '.', 'success');
   
   // Track successful submission in Analytics & Meta Pixel
   trackEvent('Conversion', 'form_success', data.location || 'general', 1.0);
@@ -891,7 +892,7 @@ function handleFormSuccess(submitBtn, originalText, form, data) {
           <i class="fas fa-bolt me-1"></i> Your Solar Enquiry Has Been Successfully Received
         </p>
         <p class="text-muted mb-4" style="max-width: 480px; font-size: 0.95rem; line-height: 1.6;">
-          Our senior solar engineering team in Thiruvalla has received your details. We will call you at <strong style="color: #0f172a;">${data.phone}</strong> within 30 minutes to discuss your rooftop capacity, subsidy eligibility, and free site survey.
+          Our senior solar engineering team in Thiruvalla has received your details. We will call you at <strong style="color: #0f172a;">${data.phone}</strong> ${callTime} to discuss your rooftop capacity, subsidy eligibility, and free site survey.
         </p>
 
         <div class="p-3 bg-light rounded-3 mb-4 w-100 text-start" style="max-width: 440px; border: 1px dashed #cbd5e1; font-size: 0.88rem; background-color: #f8fafc;">
@@ -1502,16 +1503,19 @@ document.addEventListener('DOMContentLoaded', function() {
     const utmContent = urlParams.get('utm_content');
     const gclid = urlParams.get('gclid');
     const fbclid = urlParams.get('fbclid');
+    // iPhone visits from Google Ads carry gbraid or wbraid instead of gclid
+    const googleAdClick = gclid || urlParams.get('gbraid') || urlParams.get('wbraid');
 
-    if (utmSource || utmCampaign || gclid || fbclid) {
+    if (utmSource || utmCampaign || googleAdClick || fbclid) {
       const defaultGoogleCamp = (utmMedium === 'display' || (utmCampaign && utmCampaign.toLowerCase().includes('display'))) 
         ? 'Google Display Campaign' 
         : 'Google Ads Search Campaign';
 
       campaignInfo = {
-        source: utmSource || (gclid ? 'google' : (fbclid ? 'facebook' : '')),
-        medium: utmMedium || (gclid ? 'cpc' : (fbclid ? 'paid_social' : '')),
-        campaign: utmCampaign || (gclid ? defaultGoogleCamp : (fbclid ? 'Meta Ads Campaign' : '')),
+        // Facebook adds fbclid to unpaid links as well, so on its own it is not an ad click
+        source: utmSource || (googleAdClick ? 'google' : (fbclid ? 'facebook' : '')),
+        medium: utmMedium || (googleAdClick ? 'cpc' : (fbclid ? 'social' : '')),
+        campaign: utmCampaign || (googleAdClick ? defaultGoogleCamp : ''),
         term: utmTerm || '',
         content: utmContent || '',
         gclid: gclid || '',
@@ -1524,6 +1528,23 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   } catch(e) {}
 
+  function isSolisHost(host) {
+    return /(^|\.)solisgreenindia\.in$/i.test(host || '');
+  }
+
+  // Do not count test copies of the site or browsers that staff use for the portal
+  function isTestVisit() {
+    if (!isSolisHost(window.location.hostname)) return true;
+    try { return localStorage.getItem('solis_staff_device') === '1'; } catch(e) { return false; }
+  }
+
+  // One line added to the lead's message, read by the Leads and Analytics pages.
+  // It stays inside the existing message field, so firestore.rules need no change.
+  function getLeadSourceLine() {
+    const clean = v => String(v || '').replace(/[\[\]|<>"'`\r\n]/g, ' ').trim().slice(0, 100);
+    return '[Came from: ' + clean(getTrafficSource()) + ' | Campaign: ' + clean(getCampaignName()) + ' | Keyword: ' + (clean(campaignInfo.term) || '-') + ']';
+  }
+
   function getDeviceType() {
     const width = window.innerWidth;
     if (width < 768) return 'Mobile';
@@ -1532,20 +1553,33 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function getTrafficSource() {
-    // 1. Google Ads Detection (gclid or utm_source=google & cpc)
-    if (campaignInfo.gclid || (campaignInfo.source && campaignInfo.source.toLowerCase() === 'google' && (campaignInfo.medium === 'cpc' || campaignInfo.medium === 'ad'))) {
+    const src = (campaignInfo.source || '').toLowerCase();
+    const paid = /^(cpc|ppc|ad|ads|paid|paid[_-]?social|paidsocial|display)$/i.test(campaignInfo.medium || '');
+    // 1. Google Ads: ad click ID, or google with a paid medium
+    if (campaignInfo.gclid || (src === 'google' && paid)) {
       return 'Google Ads';
     }
-    // 2. Meta Ads Detection (fbclid or facebook/instagram cpc)
-    if (campaignInfo.fbclid || ((campaignInfo.source === 'facebook' || campaignInfo.source === 'instagram' || campaignInfo.source === 'meta') && (campaignInfo.medium === 'cpc' || campaignInfo.medium === 'paid_social'))) {
+    // 2. Meta Ads: Facebook or Instagram with a paid medium
+    if (paid && /^(facebook|instagram|meta|fb|ig)$/.test(src)) {
       return 'Meta Ads';
     }
     // 3. Other UTM Source
     if (campaignInfo.source) {
       return campaignInfo.source.charAt(0).toUpperCase() + campaignInfo.source.slice(1);
     }
-    // 4. Referrer Detection
-    const ref = document.referrer ? document.referrer.toLowerCase() : '';
+    // 4. Referrer Detection. On later pages the referrer is this site, so reuse the first source.
+    let ref = document.referrer ? document.referrer.toLowerCase() : '';
+    try {
+      if (ref && isSolisHost(new URL(ref).hostname)) {
+        return sessionStorage.getItem('solis_first_source') || 'Direct / Organic';
+      }
+    } catch(e) {}
+    const source = getReferrerSource(ref);
+    try { sessionStorage.setItem('solis_first_source', source); } catch(e) {}
+    return source;
+  }
+
+  function getReferrerSource(ref) {
     if (!ref) return 'Direct / Organic';
     if (ref.includes('google')) return 'Google Search';
     if (ref.includes('whatsapp') || ref.includes('wa.me')) return 'WhatsApp';
@@ -1563,7 +1597,6 @@ document.addEventListener('DOMContentLoaded', function() {
   function getCampaignName() {
     if (campaignInfo.campaign) return campaignInfo.campaign;
     if (campaignInfo.gclid) return 'Google Ads Campaign';
-    if (campaignInfo.fbclid) return 'Meta Ads Campaign';
     return 'Organic / Direct';
   }
 
@@ -1614,6 +1647,8 @@ document.addEventListener('DOMContentLoaded', function() {
   // Direct Cloud Backend Lead Collection Handler
   window.saveLeadToFirestore = async function(data) {
     try {
+      const sourceLine = getLeadSourceLine();
+      const leadMessage = clip(data.message || '', 2600);
       const timestampIso = new Date().toISOString();
       const doc = {
         fields: {
@@ -1623,7 +1658,7 @@ document.addEventListener('DOMContentLoaded', function() {
           email: { stringValue: clip(data.email || '', 160) },
           service: { stringValue: clip(data.service || 'Solar Installation', 120) },
           location: { stringValue: clip(data.location || detectLocationFromPage() || 'Kerala', 160) },
-          message: { stringValue: clip(data.message || '', 3000) },
+          message: { stringValue: (leadMessage ? leadMessage + '\n\n' : '') + sourceLine },
           page: { stringValue: clip(data.page || window.location.pathname, 300) },
           device: { stringValue: clip(data.device || (typeof getDeviceType === 'function' ? getDeviceType() : 'Desktop'), 40) },
           status: { stringValue: 'New' },
@@ -1646,6 +1681,7 @@ document.addEventListener('DOMContentLoaded', function() {
   };
 
   window.recordSolisEvent = function(type, details) {
+    if (isTestVisit()) return;
     try {
       const cleanTitle = (document.title || 'Solis Solar Kerala').split('|')[0].trim();
       const pageUrl = window.location.pathname || '/';
@@ -1769,7 +1805,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (href.startsWith('tel:')) {
       const phoneNumber = href.replace('tel:', '').trim();
       recordSolisEvent('call_click', 'Phone call clicked: ' + (phoneNumber || '+91 83018 49474'));
-    } else if (href.includes('wa.me') || href.includes('whatsapp.com') || link.classList.contains('whatsapp-btn') || link.classList.contains('pm-banner-btn')) {
+    } else if (href.includes('wa.me') || href.includes('whatsapp.com') || link.classList.contains('whatsapp-btn')) {
       recordSolisEvent('whatsapp_click', 'WhatsApp chat inquiry initiated');
     }
   }, true);
