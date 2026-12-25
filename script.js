@@ -1528,44 +1528,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   } catch(e) {}
 
-  // Visitors from Facebook or Instagram see only the Meta number, 75938 26673.
-  // campaignInfo is kept for the whole visit, so this also works on the next pages they open.
-  function isMetaVisitor() {
-    if (/^(facebook|instagram|meta|fb|ig)$/i.test(campaignInfo.source || '')) return true;
-    return !campaignInfo.source && !!campaignInfo.fbclid;
-  }
-
-  function showMetaNumber(root) {
-    const links = root.querySelectorAll ? Array.from(root.querySelectorAll('a[href*="8301849474"]')) : [];
-    if (root.matches && root.matches('a[href*="8301849474"]')) links.push(root);
-    links.forEach(a => a.setAttribute('href', a.getAttribute('href').replace(/8301849474/g, '7593826673')));
-
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let node = root.nodeType === 3 ? root : walker.nextNode();
-    while (node) {
-      const tag = node.parentNode ? node.parentNode.nodeName : '';
-      if (tag !== 'SCRIPT' && tag !== 'STYLE' && /83018\s?49474/.test(node.nodeValue)) {
-        node.nodeValue = node.nodeValue.replace(/83018(\s?)49474/g, (m, gap) => '75938' + gap + '26673');
-      }
-      node = walker.nextNode();
-    }
-  }
-
-  if (isMetaVisitor()) {
-    CONFIG.WHATSAPP_NUMBER = '917593826673';
-    const startMetaNumber = function() {
-      showMetaNumber(document.body);
-      // The header, footer and thank-you message are added later
-      new MutationObserver(changes => {
-        changes.forEach(c => c.addedNodes.forEach(n => {
-          if (n.nodeType === 1 || n.nodeType === 3) showMetaNumber(n);
-        }));
-      }).observe(document.body, { childList: true, subtree: true });
-    };
-    if (document.body) startMetaNumber();
-    else document.addEventListener('DOMContentLoaded', startMetaNumber);
-  }
-
   function isSolisHost(host) {
     return /(^|\.)solisgreenindia\.in$/i.test(host || '');
   }
